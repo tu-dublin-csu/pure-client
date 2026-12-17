@@ -1,6 +1,6 @@
 {
     "name": "pure-client",
-    "version": "0.0.9-beta",
+    "version": "0.0.10",
     "description": "A TypeScript client to interact with the PURE API",
     "main": "./dist/index.cjs",
     "type": "module",
@@ -20,7 +20,8 @@
         "docs": "jsdoc -c jsdoc.json",
         "types:generate": "node scripts/generate-client.mjs",
         "types:check": "node scripts/check-openapi-types.js",
-        "audit:service-coverage": "node scripts/audit-service-coverage.js"
+        "audit:service-coverage": "node scripts/audit-service-coverage.js",
+        "smoke:openapi": "tsx scripts/smoke-openapi.ts"
     },
     "repository": {
         "type": "git",
