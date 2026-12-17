@@ -9,7 +9,7 @@ const steps = [
         command: 'npx',
         args: [
             'openapi-typescript',
-            'openapi/pure.yaml',
+            'openapi/openapi.yaml',
             '--output',
             'src/generated/pure.ts'
         ]
@@ -28,6 +28,11 @@ const steps = [
         label: 'Regenerate service config',
         command: 'npx',
         args: ['tsx', 'scripts/build-service-config.ts']
+    },
+    {
+        label: 'Generate missing service wrapper methods',
+        command: process.execPath,
+        args: [resolve('scripts/generate-service-wrappers.mjs')]
     }
 ]
 

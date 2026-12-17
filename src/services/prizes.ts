@@ -3,6 +3,12 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationPathParams,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, prizesServiceConfig } from './service-config'
 
 export type Prize = components['schemas']['Prize']
@@ -56,9 +62,11 @@ export class PrizesService {
     }
 
     /**
-     * Query operation for prizes
+     * DEPRECATED - use '/filter' - Query operation for prizes
      *
-     * Lists prizes in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists prizes in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated Use the corresponding filter operation instead.
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -598,5 +606,76 @@ export class PrizesService {
      */
     async getOrderings(config?: AxiosRequestConfig): Promise<OrderingsList> {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, { config })
+    }
+    /**
+     * Filter operation for prizes
+     *
+     * Lists prizes in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'prize_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'prize_filter'>> {
+        return invokeOperation<OperationResponse<'prize_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /prizes/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'prize_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'prize_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Lists all dependents to a prize
+     *
+     * Lists all dependents to a prize with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the prize
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
+     * @param config Axios request configuration overrides.
+     */
+    async listDependents(
+        uuid: OperationPathParams<'prize_dependents'>['uuid'],
+        params?: OperationQuery<'prize_dependents'>,
+        config?: AxiosRequestConfig,
+    ): Promise<OperationResponse<'prize_dependents'>> {
+        return invokeOperation<OperationResponse<'prize_dependents'>>(
+            this.client,
+            this.basePath,
+            this.operations.listDependents,
+            { pathParams: { 'uuid': uuid }, query: params, config }
+        )
+    }
+
+    /**
+     * Look up prizes by identifier
+     *
+     * Returns a single prize matching a specific identifier.Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /prizes/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /prizes/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params?: OperationQuery<'prize_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'prize_lookup'>> {
+        return invokeOperation<OperationResponse<'prize_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

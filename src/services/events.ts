@@ -3,6 +3,12 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationPathParams,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { eventsServiceConfig, invokeOperation } from './service-config'
 
 export type Event = components['schemas']['Event']
@@ -55,9 +61,11 @@ export class EventsService {
     }
 
     /**
-     * Query operation for events
+     * DEPRECATED - use '/filter' - Query operation for events
      *
-     * Lists events in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists events in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated Use the corresponding filter operation instead.
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -472,5 +480,76 @@ export class EventsService {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, {
             config
         })
+    }
+    /**
+     * Filter operation for events
+     *
+     * Lists events in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'event_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'event_filter'>> {
+        return invokeOperation<OperationResponse<'event_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /events/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'event_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'event_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Lists all dependents to an event
+     *
+     * Lists all dependents to an event with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the event
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
+     * @param config Axios request configuration overrides.
+     */
+    async listDependents(
+        uuid: OperationPathParams<'event_dependents'>['uuid'],
+        params?: OperationQuery<'event_dependents'>,
+        config?: AxiosRequestConfig,
+    ): Promise<OperationResponse<'event_dependents'>> {
+        return invokeOperation<OperationResponse<'event_dependents'>>(
+            this.client,
+            this.basePath,
+            this.operations.listDependents,
+            { pathParams: { 'uuid': uuid }, query: params, config }
+        )
+    }
+
+    /**
+     * Look up events by identifier
+     *
+     * Returns a single event matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /events/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /events/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params?: OperationQuery<'event_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'event_lookup'>> {
+        return invokeOperation<OperationResponse<'event_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

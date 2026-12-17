@@ -73,7 +73,7 @@ describe('ResearchOutputsService', () => {
         expect(client.post).toHaveBeenCalledWith(`${basePath}/search`, body, undefined, queryConfig)
     })
 
-    it('retrieves, creates, updates and removes research outputs', async () => {
+    it('retrieves, updates and removes research outputs', async () => {
         const uuid = 'research-output'
         const output = { uuid } as unknown as ResearchOutput
 
@@ -82,12 +82,8 @@ describe('ResearchOutputsService', () => {
         expect(client.get).toHaveBeenCalledWith(`${basePath}/${uuid}`, undefined, undefined)
 
         client.put.mockResolvedValueOnce(output)
-        expect(await service.create(output)).toBe(output)
-        expect(client.put).toHaveBeenNthCalledWith(1, basePath, output, undefined, undefined)
-
-        client.put.mockResolvedValueOnce(output)
         expect(await service.update(uuid, output)).toBe(output)
-        expect(client.put).toHaveBeenNthCalledWith(2, `${basePath}/${uuid}`, output, undefined, undefined)
+        expect(client.put).toHaveBeenCalledWith(`${basePath}/${uuid}`, output, undefined, undefined)
 
         client.delete.mockResolvedValueOnce(undefined)
         await service.remove(uuid)

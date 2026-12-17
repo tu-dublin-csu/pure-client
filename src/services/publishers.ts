@@ -3,6 +3,11 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, publishersServiceConfig } from './service-config'
 
 export type Publisher = components['schemas']['Publisher']
@@ -66,9 +71,11 @@ export class PublishersService {
     }
 
     /**
-     * Query operation for publishers
+     * DEPRECATED - use '/filter' - Query operation for publishers
      *
-     * Lists publishers in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists publishers in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated Use the corresponding filter operation instead.
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -178,7 +185,7 @@ export class PublishersService {
      * Lists all dependents to a publisher with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the publisher
-     * @param params Optional query parameters: verbose - boolean, default false. Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution.
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
      * @param config Axios request configuration overrides.
      */
     async listDependents(
@@ -468,5 +475,54 @@ export class PublishersService {
      */
     async getOrderings(config?: AxiosRequestConfig): Promise<OrderingsList> {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, { config })
+    }
+    /**
+     * Filter operation for publishers
+     *
+     * Lists publishers in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'publisher_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'publisher_filter'>> {
+        return invokeOperation<OperationResponse<'publisher_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /publishers/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'publisher_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'publisher_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up publishers by identifier
+     *
+     * Returns a single publisher matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /publishers/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /publishers/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params?: OperationQuery<'publisher_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'publisher_lookup'>> {
+        return invokeOperation<OperationResponse<'publisher_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

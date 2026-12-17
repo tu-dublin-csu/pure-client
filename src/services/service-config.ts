@@ -41,6 +41,12 @@ export const activitiesServiceConfig: ServiceConfig = {
             description: 'Create note and associate it with an activity',
             path: '/{uuid}/notes'
         },
+        filter: {
+            operationId: 'activity_filter',
+            summary: 'Filter operation for activities',
+            description: 'Lists activities in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'activity_get',
             summary: 'Get activity',
@@ -173,6 +179,12 @@ export const activitiesServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'activity_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /activities/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedMembershipPersonRoles: {
             operationId: 'activity_getAllowedMembershipPersonRoles',
             summary: 'A list of allowed membership activity person roles',
@@ -232,6 +244,12 @@ export const activitiesServiceConfig: ServiceConfig = {
             summary: 'Lists all activities',
             description: 'Lists all activities in the Pure instance. If you need to filter the activities returned, see the POST version which supports additional filtering.'
         },
+        listDependents: {
+            operationId: 'activity_dependents',
+            summary: 'Lists all dependents to a activity',
+            description: 'Lists all dependents to a activity with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
         listDisciplineAssociations: {
             operationId: 'activity_listDisciplineAssociations',
             summary: 'Query operation for disciplines associated with activities',
@@ -250,10 +268,16 @@ export const activitiesServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'activity_lookup',
+            summary: 'Look up activities by identifier',
+            description: 'Returns a single activity matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /activities/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'activity_query',
-            summary: 'Query operation for activities',
-            description: 'Lists activities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for activities',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists activities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -303,6 +327,12 @@ export const authorCollaborationsServiceConfig: ServiceConfig = {
             description: 'Create note and associate it with a author collaboration',
             path: '/{uuid}/notes'
         },
+        filter: {
+            operationId: 'authorCollaboration_filter',
+            summary: 'Filter operation for author collaborations',
+            description: 'Lists author collaborations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'authorCollaborations_get',
             summary: 'Get author collaboration',
@@ -314,6 +344,12 @@ export const authorCollaborationsServiceConfig: ServiceConfig = {
             summary: 'A list of allowed locales in localized strings',
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'authorCollaboration_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /author-collaborations/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getAllowedWorkflowSteps: {
             operationId: 'authorCollaborations_getAllowedWorkflowSteps',
@@ -344,10 +380,16 @@ export const authorCollaborationsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'authorCollaboration_lookup',
+            summary: 'Look up author collaborations by identifier',
+            description: 'Returns a single author collaboration matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /author-collaborations/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'authorCollaborations_query',
-            summary: 'Query operation for author-collaborations',
-            description: 'Lists author-collaborations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for author-collaborations',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists author-collaborations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -384,6 +426,12 @@ export const applicationsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with the application',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'application_filter',
+            summary: 'Filter operation for applications',
+            description: 'Lists applications in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'application_get',
@@ -487,6 +535,12 @@ export const applicationsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'application_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /applications/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedNatureTypes: {
             operationId: 'application_getAllowedNatureTypes',
             summary: 'A list of allowed nature types',
@@ -582,10 +636,16 @@ export const applicationsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'application_lookup',
+            summary: 'Look up applications by identifier',
+            description: 'Returns a single application matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /applications/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'application_query',
-            summary: 'Query operation for applications',
-            description: 'Lists applications in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for applications',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists applications in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -640,6 +700,12 @@ export const awardsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with the award',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'award_filter',
+            summary: 'Filter operation for awards',
+            description: 'Lists awards in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'award_get',
@@ -743,6 +809,12 @@ export const awardsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'award_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /awards/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedNatureTypes: {
             operationId: 'award_getAllowedNatureTypes',
             summary: 'A list of allowed nature types',
@@ -785,12 +857,6 @@ export const awardsServiceConfig: ServiceConfig = {
             description: 'Get the award cluster for the award with the specified UUID.',
             path: '/{uuid}/cluster'
         },
-        getMilestones: {
-            operationId: 'award_getMilestones',
-            summary: 'Get milestones for the award',
-            description: 'Get milestones for the award with the specified UUID.',
-            path: '/{uuid}/milestones'
-        },
         getDisciplineAssociation: {
             operationId: 'award_getDisciplineAssociation',
             summary: 'Get disciplines from the discipline scheme associated with the award',
@@ -802,6 +868,18 @@ export const awardsServiceConfig: ServiceConfig = {
             summary: 'Get file from the award',
             description: 'Get file from the award',
             path: '/{uuid}/files/{fileId}'
+        },
+        getFingerprints: {
+            operationId: 'award_getFingerprints',
+            summary: 'Get the fingerprints for the award',
+            description: 'Get the fingerprints for the award with the specified UUID.',
+            path: '/{uuid}/fingerprints'
+        },
+        getMilestones: {
+            operationId: 'award_getMilestones',
+            summary: 'List award milestones on an award',
+            description: 'List award milestones on an award.',
+            path: '/{uuid}/milestones'
         },
         getOrderings: {
             operationId: 'award_getOrderings',
@@ -838,10 +916,16 @@ export const awardsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'award_lookup',
+            summary: 'Look up awards by identifier',
+            description: 'Returns a single award matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /awards/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'award_query',
-            summary: 'Query operation for awards',
-            description: 'Lists awards in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for awards',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists awards in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -891,6 +975,12 @@ export const classificationSchemesServiceConfig: ServiceConfig = {
             summary: 'Create classification scheme',
             description: 'Create classification scheme'
         },
+        filter: {
+            operationId: 'classificationScheme_filter',
+            summary: 'Filter operation for classification schemes',
+            description: 'Lists classification schemes in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'classificationScheme_get',
             summary: 'Get classification scheme',
@@ -909,6 +999,12 @@ export const classificationSchemesServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities. Example usage: Terms of contained classifications must be defined in all these locales.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'classificationScheme_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /classification-schemes/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedTypeClassifications: {
             operationId: 'classificationScheme_getAllowedTypeClassifications',
             summary: 'A list of allowed types of classification schemes',
@@ -925,6 +1021,12 @@ export const classificationSchemesServiceConfig: ServiceConfig = {
             summary: 'Lock the content',
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'classificationScheme_lookup',
+            summary: 'Look up classification schemes by identifier',
+            description: 'Returns a single classification scheme matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /classification-schemes/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
         },
         remove: {
             operationId: 'classificationScheme_delete',
@@ -947,9 +1049,39 @@ export const classificationSchemesServiceConfig: ServiceConfig = {
     }
 }
 
+export const changesServiceConfig: ServiceConfig = {
+    basePath: '/changes',
+    operations: {
+        getAllowedOperations: {
+            operationId: 'changes_getAllowedOperations',
+            summary: 'A list of allowed operations',
+            description: 'Get a list of valid operations that can be used for filtering.',
+            path: '/allowed-operations'
+        },
+        getAllowedSystemNames: {
+            operationId: 'changes_getAllowedSystemNames',
+            summary: 'A list of allowed system names',
+            description: 'Get a list of valid system names that can be used for filtering.',
+            path: '/allowed-system-names'
+        },
+        getChanges: {
+            operationId: 'changes_getChanges',
+            summary: 'Get changes',
+            description: 'Start with a UTC date (yyyy-MM-dd) or date and time (yyyy-MM-dd_HH-mm-ss). Start dates older than 30 days are rejected by default. Process the returned changes, then pass the resumptionToken from each response as tokenOrDate to continue. Continue while moreChanges is true; otherwise save the token and poll with it later. The size parameter is a maximum, so use moreChanges rather than the item count to decide whether to continue. Response timestamps include the Pure installation\'s configured timezone offset.',
+            path: '/{tokenOrDate}'
+        }
+    }
+}
+
 export const conceptsServiceConfig: ServiceConfig = {
     basePath: '/concepts',
     operations: {
+        filter: {
+            operationId: 'concept_filter',
+            summary: 'Filter operation for concepts',
+            description: 'Lists concepts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'concept_get',
             summary: 'Get concept',
@@ -962,16 +1094,574 @@ export const conceptsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'concept_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /concepts/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         list: {
             operationId: 'concept_list',
             summary: 'Lists all concept',
             description: 'Lists all concept in the Pure instance. If you need to filter the concept returned, see the POST version which supports additional filtering.'
         },
+        lookup: {
+            operationId: 'concept_lookup',
+            summary: 'Look up concepts by identifier',
+            description: 'Returns a single concept matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /concepts/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'concept_query',
-            summary: 'Query operation for concept',
-            description: 'Lists concept in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for concept',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists concept in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
+        }
+    }
+}
+
+export const conferenceSeriesServiceConfig: ServiceConfig = {
+    basePath: '/conference-series',
+    operations: {
+        create: {
+            operationId: 'conferenceSeries_create',
+            summary: 'Create conference series',
+            description: 'Create conference series'
+        },
+        createNote: {
+            operationId: 'conferenceSeries_createNote',
+            summary: 'Create note',
+            description: 'Create note and associate it with a conferenceSeries',
+            path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'conferenceSeries_filter',
+            summary: 'Filter operation for conference series',
+            description: 'Lists conference series in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'conferenceSeries_get',
+            summary: 'Get conference series',
+            description: 'Get conference series with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedKeywordGroupConfigurationClassifications: {
+            operationId: 'conferenceSeries_getAllowedKeywordGroupConfigurationClassifications',
+            summary: 'A list of allowed classifications for the specified keyword group',
+            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
+            path: '/allowed-keyword-group-configurations/{id}/classifications'
+        },
+        getAllowedKeywordGroupConfigurations: {
+            operationId: 'conferenceSeries_getAllowedKeywordGroupConfigurations',
+            summary: 'A list of keyword group configurations',
+            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
+            path: '/allowed-keyword-group-configurations'
+        },
+        getAllowedLocales: {
+            operationId: 'conferenceSeries_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'conferenceSeries_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /conference-series/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedMetricCollections: {
+            operationId: 'conferenceSeries_getAllowedMetricCollections',
+            summary: 'A list of allowed metric collections',
+            description: 'Get a list of metric collections allowed on conference series',
+            path: '/allowed-metric-collections'
+        },
+        getAllowedTypes: {
+            operationId: 'conferenceSeries_getAllowedTypes',
+            summary: 'A list of allowed classifications for the type property',
+            description: 'Get a list of classifications that can be used when submitting a type.',
+            path: '/allowed-types'
+        },
+        getOrderings: {
+            operationId: 'conferenceSeries_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the conference series endpoint. These values can be used by the order parameter when listing conference series.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'conferenceSeries_list',
+            summary: 'Lists all conference series',
+            description: 'Lists all conference series in the Pure instance. If you need to filter the conference series returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'conferenceSeries_dependents',
+            summary: 'Lists all dependents to the conference series',
+            description: 'Lists all dependents to the conference series with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        listMetricsFromCollection: {
+            operationId: 'conferenceSeries_listMetricsFromCollection',
+            summary: 'Lists metrics with collection id',
+            description: 'Lists metrics from a specific metrics collection that associated with a conference series.',
+            path: '/{uuid}/metrics/{collection-id}'
+        },
+        listNotes: {
+            operationId: 'conferenceSeries_listNotes',
+            summary: 'Lists notes',
+            description: 'Lists notes associated with a conferenceSeries ordered by date (nulls last)',
+            path: '/{uuid}/notes'
+        },
+        lock: {
+            operationId: 'conferenceSeries_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'conferenceSeries_lookup',
+            summary: 'Look up conference series by identifier',
+            description: 'Returns a single conference series matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /conference-series/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'conferenceSeries_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for conference series',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists conference series in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'conferenceSeries_delete',
+            summary: 'Delete conference series',
+            description: 'Delete conference series with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'conferenceSeries_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'conferenceSeries_update',
+            summary: 'Update conference series',
+            description: 'Update conference series with specific UUID.',
+            path: '/{uuid}'
+        }
+    }
+}
+
+export const contractsServiceConfig: ServiceConfig = {
+    basePath: '/contracts',
+    operations: {
+        create: {
+            operationId: 'contract_create',
+            summary: 'Create contract',
+            description: 'Create contract'
+        },
+        createNote: {
+            operationId: 'contract_createNote',
+            summary: 'Create note',
+            description: 'Create note and associate it with a student thesis',
+            path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'contract_filter',
+            summary: 'Filter operation for contracts',
+            description: 'Lists contracts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'contract_get',
+            summary: 'Get contract',
+            description: 'Get contract with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedClassifiedIdentifierTypes: {
+            operationId: 'contract_getAllowedClassifiedIdentifierTypes',
+            summary: 'A list of allowed classified identifier types',
+            description: 'Get a list of allowed classified identifier types that can be used for the \'identifiers.type\' attribute of contracts',
+            path: '/allowed-classified-identifier-types'
+        },
+        getAllowedCollaboratorTypes: {
+            operationId: 'contract_getAllowedCollaboratorTypes',
+            summary: 'A list of allowed contract collaborator types',
+            description: 'Get a list of allowed collaborator types that can be used for the \'type\' attribute of contracts.collaborators',
+            path: '/allowed-collaborator-types'
+        },
+        getAllowedDescriptionTypes: {
+            operationId: 'contract_getAllowedDescriptionTypes',
+            summary: 'A list of allowed description types',
+            description: 'Get a list of classifications that can be used when submitting a description.',
+            path: '/allowed-description-types'
+        },
+        getAllowedDocumentLicenses: {
+            operationId: 'contract_getAllowedDocumentLicenses',
+            summary: 'A list of allowed document licenses',
+            description: 'Get a list of allowed license types for documents on activities',
+            path: '/allowed-document-licenses'
+        },
+        getAllowedDocumentTypes: {
+            operationId: 'contract_getAllowedDocumentTypes',
+            summary: 'A list of allowed document types',
+            description: 'Get a list of allowed license types that can be used for the \'documents.type\' attribute of contracts',
+            path: '/allowed-document-types'
+        },
+        getAllowedDocumentVersionTypes: {
+            operationId: 'contract_getAllowedDocumentVersionTypes',
+            summary: 'A list of allowed document version types',
+            description: 'Get a list of allowed version types for documents on contract',
+            path: '/allowed-document-version-types'
+        },
+        getAllowedKeywordGroupConfigurationClassifications: {
+            operationId: 'contract_getAllowedKeywordGroupConfigurationClassifications',
+            summary: 'A list of allowed classifications for the specified keyword group',
+            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
+            path: '/allowed-keyword-group-configurations/{id}/classifications'
+        },
+        getAllowedKeywordGroupConfigurations: {
+            operationId: 'contract_getAllowedKeywordGroupConfigurations',
+            summary: 'A list of keyword group configurations',
+            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
+            path: '/allowed-keyword-group-configurations'
+        },
+        getAllowedLinkTypes: {
+            operationId: 'contract_getAllowedLinkTypes',
+            summary: 'A list of allowed link types',
+            description: 'Get a list of allowed link types that can be used for the \'links.linkType\' attribute of contracts',
+            path: '/allowed-link-types'
+        },
+        getAllowedLocales: {
+            operationId: 'contract_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'contract_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /contracts/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedNatureTypes: {
+            operationId: 'contract_getAllowedNatureTypes',
+            summary: 'A list of allowed nature types',
+            description: 'Get a list of allowed nature types that can be used for the \'natureTypes\' attribute of contracts',
+            path: '/allowed-nature-types'
+        },
+        getAllowedPersonsRoles: {
+            operationId: 'contract_getAllowedPersonsRoles',
+            summary: 'A list of allowed person roles',
+            description: 'Get a list of allowed person roles that can be used for the \'persons.role\' attribute of the contract.',
+            path: '/allowed-persons-roles'
+        },
+        getAllowedReplies: {
+            operationId: 'contract_getAllowedReplies',
+            summary: 'A list of allowed reply values',
+            description: 'Get a list of allowed replies that can be used for the \'reply\' attribute of contracts',
+            path: '/allowed-replies'
+        },
+        getAllowedRequirements: {
+            operationId: 'contract_getAllowedRequirements',
+            summary: 'A list of allowed requirement values',
+            description: 'Get a list of allowed requirements that can be used for the \'requirement\' attribute of contracts',
+            path: '/allowed-requirements'
+        },
+        getAllowedTypes: {
+            operationId: 'contract_getAllowedTypes',
+            summary: 'A list of allowed contract types',
+            description: 'Get a list of allowed types that can be used for the \'type\' attribute of contracts',
+            path: '/allowed-types'
+        },
+        getAllowedWorkflowSteps: {
+            operationId: 'contract_getAllowedWorkflowSteps',
+            summary: 'A list of allowed workflow steps',
+            description: 'Get a list of allowed workflow steps that can be used for the \'workflow\' attribute of contracts',
+            path: '/allowed-workflow-steps'
+        },
+        getFile: {
+            operationId: 'contract_getFile',
+            summary: 'Get file from the contract',
+            description: 'Get file from the contract',
+            path: '/{uuid}/files/{fileId}'
+        },
+        getMilestones: {
+            operationId: 'contract_getMilestones',
+            summary: 'List contract milestones on an contract',
+            description: 'List contract milestones on an contract.',
+            path: '/{uuid}/milestones'
+        },
+        getOrderings: {
+            operationId: 'contract_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the contracts endpoint. These values can be used by the order parameter when listing contracts.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'contract_list',
+            summary: 'Lists all contracts',
+            description: 'Lists all contracts in the Pure instance. If you need to filter the contracts returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'contract_dependents',
+            summary: 'Lists all dependents to a contract',
+            description: 'Lists all dependents to a contract with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        listNotes: {
+            operationId: 'contract_listNotes',
+            summary: 'Lists notes',
+            description: 'Lists notes associated with a student thesis ordered by date (nulls last)',
+            path: '/{uuid}/notes'
+        },
+        lock: {
+            operationId: 'contract_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'contract_lookup',
+            summary: 'Look up contracts by identifier',
+            description: 'Returns a single contract matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /contracts/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'contract_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for contracts',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists contracts in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'contract_delete',
+            summary: 'Delete contract',
+            description: 'Delete contract with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'contract_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'contract_update',
+            summary: 'Update contract',
+            description: 'Update contract with specific UUID.',
+            path: '/{uuid}'
+        },
+        uploadFile: {
+            operationId: 'contract_fileUploads',
+            summary: 'Upload file for a specific contract',
+            description: 'Uploads file for the contract',
+            path: '/file-uploads'
+        }
+    }
+}
+
+export const coursesServiceConfig: ServiceConfig = {
+    basePath: '/courses',
+    operations: {
+        create: {
+            operationId: 'course_create',
+            summary: 'Create course',
+            description: 'Create course'
+        },
+        createNote: {
+            operationId: 'course_createNote',
+            summary: 'Create note',
+            description: 'Create note and associate it with a course',
+            path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'course_filter',
+            summary: 'Filter operation for courses',
+            description: 'Lists courses in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'course_get',
+            summary: 'Get course',
+            description: 'Get course with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedClassifiedIdentifierTypes: {
+            operationId: 'course_getAllowedClassifiedIdentifierTypes',
+            summary: 'A list of allowed classified identifier types',
+            description: 'Get a list of allowed classified identifier types that can be used for the \'identifiers.type\' attribute of courses',
+            path: '/allowed-classified-identifier-types'
+        },
+        getAllowedCourseFileAccessTypes: {
+            operationId: 'course_getAllowedCourseFileAccessTypes',
+            summary: 'A list of allowed access types for course files',
+            description: 'Get a list of allowed course files access types on course',
+            path: '/allowed-course-file-access-types'
+        },
+        getAllowedCourseFileLicenseTypes: {
+            operationId: 'course_getAllowedCourseFileLicenseTypes',
+            summary: 'A list of allowed license types for course files',
+            description: 'Get a list of allowed course files license types on course',
+            path: '/allowed-course-file-license-types'
+        },
+        getAllowedCourseFileTypes: {
+            operationId: 'course_getAllowedCourseFileTypes',
+            summary: 'A list of allowed file types for course files',
+            description: 'Get a list of allowed course file types on course',
+            path: '/allowed-course-file-types'
+        },
+        getAllowedCourseOccurrenceLecturerRoleTypes: {
+            operationId: 'course_getAllowedCourseOccurrenceLecturerRoleTypes',
+            summary: 'A list of allowed role types for course lecturers on a given course occurrence',
+            description: 'Get a list of allowed lecturer role types on course occurrence',
+            path: '/allowed-course-occurrence-lecturer-role-types'
+        },
+        getAllowedCourseOccurrenceSemesterTypes: {
+            operationId: 'course_getAllowedCourseOccurrenceSemesterTypes',
+            summary: 'A list of allowed semester types for course occurrences',
+            description: 'Get a list of allowed course occurrence semester types on course',
+            path: '/allowed-course-occurrence-semester-types'
+        },
+        getAllowedCreditTypes: {
+            operationId: 'course_getAllowedCreditTypes',
+            summary: 'A list of allowed credit types',
+            description: 'Get a list of allowed credit types on courses',
+            path: '/allowed-credit-types'
+        },
+        getAllowedCustomDefinedFieldClassifications: {
+            operationId: 'course_getAllowedCustomDefinedFieldClassifications',
+            summary: 'Get allowed classifications for the custom-defined field associated with the course',
+            description: 'Get allowed classifications for the custom-defined field associated with the course.',
+            path: '/allowed-custom-defined-field-values/{propertyName}/classifications'
+        },
+        getAllowedDescriptionTypes: {
+            operationId: 'course_getAllowedDescriptionTypes',
+            summary: 'A list of allowed description types',
+            description: 'Get a list of allowed types for descriptions on courses',
+            path: '/allowed-description-types'
+        },
+        getAllowedFormats: {
+            operationId: 'course_getAllowedFormats',
+            summary: 'A list of allowed formats',
+            description: 'Get a list of allowed formats on courses',
+            path: '/allowed-formats'
+        },
+        getAllowedImageTypes: {
+            operationId: 'course_getAllowedImageTypes',
+            summary: 'A list of allowed image types',
+            description: 'Get a list of allowed image types that can be used for the \'images.type\' attribute of courses',
+            path: '/allowed-image-types'
+        },
+        getAllowedKeywordGroupConfigurationClassifications: {
+            operationId: 'course_getAllowedKeywordGroupConfigurationClassifications',
+            summary: 'A list of allowed classifications for the specified keyword group',
+            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
+            path: '/allowed-keyword-group-configurations/{id}/classifications'
+        },
+        getAllowedKeywordGroupConfigurations: {
+            operationId: 'course_getAllowedKeywordGroupConfigurations',
+            summary: 'A list of keyword group configurations',
+            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
+            path: '/allowed-keyword-group-configurations'
+        },
+        getAllowedLanguages: {
+            operationId: 'course_getAllowedLanguages',
+            summary: 'A list of allowed languages',
+            description: 'Get a list of allowed languages on courses',
+            path: '/allowed-languages'
+        },
+        getAllowedLevels: {
+            operationId: 'course_getAllowedLevels',
+            summary: 'A list of allowed levels',
+            description: 'Get a list of allowed levels on courses',
+            path: '/allowed-levels'
+        },
+        getAllowedLinkTypes: {
+            operationId: 'course_getAllowedLinkTypes',
+            summary: 'A list of allowed link types',
+            description: 'Get a list of allowed link types that can be used for the \'links.linkType\' attribute of courses',
+            path: '/allowed-link-types'
+        },
+        getAllowedLocales: {
+            operationId: 'course_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'course_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /courses/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedTypes: {
+            operationId: 'course_getAllowedTypes',
+            summary: 'A list of allowed course types',
+            description: 'Get a list of allowed types that can be used for the \'type\' attribute of courses',
+            path: '/allowed-types'
+        },
+        getAllowedWorkflowSteps: {
+            operationId: 'course_getAllowedWorkflowSteps',
+            summary: 'A list of allowed workflow steps in localized strings',
+            description: 'Get a list of allowed workflow steps.',
+            path: '/allowed-workflow-steps'
+        },
+        getFile: {
+            operationId: 'course_getFile',
+            summary: 'Get file from the course',
+            description: 'Get file from the course',
+            path: '/{uuid}/files/{fileId}'
+        },
+        list: {
+            operationId: 'course_list',
+            summary: 'Lists all courses',
+            description: 'Lists all courses in the Pure instance. If you need to filter the courses returned, see the POST version which supports additional filtering.'
+        },
+        listNotes: {
+            operationId: 'course_listNotes',
+            summary: 'Lists notes',
+            description: 'Lists notes associated with a course ordered by date (nulls last)',
+            path: '/{uuid}/notes'
+        },
+        lock: {
+            operationId: 'course_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'course_lookup',
+            summary: 'Look up courses by identifier',
+            description: 'Returns a single course matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /courses/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'course_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for courses',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists courses in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'course_delete',
+            summary: 'Delete course',
+            description: 'Delete course with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'course_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'course_update',
+            summary: 'Update courses',
+            description: 'Update courses with specific UUID.',
+            path: '/{uuid}'
+        },
+        uploadFile: {
+            operationId: 'course_fileUploads',
+            summary: 'Upload file to a specific course',
+            description: 'Uploads file for the course',
+            path: '/file-uploads'
         }
     }
 }
@@ -989,6 +1679,12 @@ export const dataSetsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with a data set',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'dataSet_filter',
+            summary: 'Filter operation for data sets',
+            description: 'Lists data sets in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'dataSet_get',
@@ -1086,6 +1782,12 @@ export const dataSetsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'dataSet_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /data-sets/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedNatureTypes: {
             operationId: 'dataSet_getAllowedNatureTypes',
             summary: 'A list of allowed nature types',
@@ -1133,6 +1835,12 @@ export const dataSetsServiceConfig: ServiceConfig = {
             summary: 'Lists all data sets',
             description: 'Lists all data sets in the Pure instance. If you need to filter the data sets returned, see the POST version which supports additional filtering.'
         },
+        listDependents: {
+            operationId: 'dataSet_dependents',
+            summary: 'Lists all dependents to a  data set',
+            description: 'Lists all dependents to a data set with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
         listNotes: {
             operationId: 'dataSet_listNotes',
             summary: 'Lists notes',
@@ -1145,10 +1853,16 @@ export const dataSetsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'dataSet_lookup',
+            summary: 'Look up data sets by identifier',
+            description: 'Returns a single data set matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /data-sets/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'dataSet_query',
-            summary: 'Query operation for data sets',
-            description: 'Lists data sets in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for data sets',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists data sets in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -1178,6 +1892,136 @@ export const dataSetsServiceConfig: ServiceConfig = {
     }
 }
 
+export const educationsServiceConfig: ServiceConfig = {
+    basePath: '/educations',
+    operations: {
+        create: {
+            operationId: 'education_create',
+            summary: 'Create education',
+            description: 'Create education'
+        },
+        createNote: {
+            operationId: 'education_createNote',
+            summary: 'Create note',
+            description: 'Create note and associate it with an education',
+            path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'education_filter',
+            summary: 'Filter operation for educations',
+            description: 'Lists educations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'education_get',
+            summary: 'Get education',
+            description: 'Get education with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedEducationTypes: {
+            operationId: 'education_getAllowedEducationTypes',
+            summary: 'A list of allowed funding classifications',
+            description: 'Get a list of allowed education types for property \'educationType\' on educations',
+            path: '/allowed-education-types'
+        },
+        getAllowedKeywordGroupConfigurationClassifications: {
+            operationId: 'education_getAllowedKeywordGroupConfigurationClassifications',
+            summary: 'A list of allowed classifications for the specified keyword group',
+            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
+            path: '/allowed-keyword-group-configurations/{id}/classifications'
+        },
+        getAllowedKeywordGroupConfigurations: {
+            operationId: 'education_getAllowedKeywordGroupConfigurations',
+            summary: 'A list of keyword group configurations',
+            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
+            path: '/allowed-keyword-group-configurations'
+        },
+        getAllowedLinkTypes: {
+            operationId: 'education_getAllowedLinkTypes',
+            summary: 'A list of allowed link types',
+            description: 'Get a list of allowed link types that can be used for the \'links.linkType\' attribute of education',
+            path: '/allowed-link-types'
+        },
+        getAllowedLocales: {
+            operationId: 'education_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'education_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /educations/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedTypes: {
+            operationId: 'education_getAllowedTypes',
+            summary: 'A list of allowed education types',
+            description: 'Get a list of allowed types that can be used for the \'type\' attribute of education',
+            path: '/allowed-types'
+        },
+        getOrderings: {
+            operationId: 'education_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the education endpoint. These values can be used by the order parameter.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'education_list',
+            summary: 'Lists all educations',
+            description: 'Lists all educations in the Pure instance. If you need to filter the educations returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'education_dependents',
+            summary: 'Lists all dependents to the education',
+            description: 'Lists all dependents to the education with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        listNotes: {
+            operationId: 'education_listNotes',
+            summary: 'Lists notes',
+            description: 'Lists notes associated with an education ordered by date (nulls last)',
+            path: '/{uuid}/notes'
+        },
+        lock: {
+            operationId: 'education_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'education_lookup',
+            summary: 'Look up educations by identifier',
+            description: 'Returns a single education matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /educations/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'education_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for education',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists educations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'education_delete',
+            summary: 'Delete education',
+            description: 'Delete education with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'education_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'education_update',
+            summary: 'Update education',
+            description: 'Update education with specific UUID.',
+            path: '/{uuid}'
+        }
+    }
+}
+
 export const equipmentServiceConfig: ServiceConfig = {
     basePath: '/equipment',
     operations: {
@@ -1191,6 +2035,12 @@ export const equipmentServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with the equipment',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'equipment_filter',
+            summary: 'Filter operation for equipment',
+            description: 'Lists equipment in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'equipment_get',
@@ -1276,6 +2126,12 @@ export const equipmentServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'equipment_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /equipment/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedPersonsRoles: {
             operationId: 'equipment_getAllowedPersonsRoles',
             summary: 'A list of allowed persons roles',
@@ -1312,10 +2168,22 @@ export const equipmentServiceConfig: ServiceConfig = {
             description: 'Get file from the equipment',
             path: '/{uuid}/files/{fileId}'
         },
+        getFingerprints: {
+            operationId: 'equipment_getFingerprints',
+            summary: 'Get the fingerprints for the equipment',
+            description: 'Get the fingerprints for the equipment with the specified UUID.',
+            path: '/{uuid}/fingerprints'
+        },
         list: {
             operationId: 'equipment_list',
             summary: 'Lists all equipment',
             description: 'Lists all equipment in the Pure instance. If you need to filter the equipment returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'equipment_dependents',
+            summary: 'Lists all dependents to a piece of equipment',
+            description: 'Lists all dependents to a piece of equipment with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
         },
         listNotes: {
             operationId: 'equipment_listNotes',
@@ -1329,10 +2197,16 @@ export const equipmentServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'equipment_lookup',
+            summary: 'Look up equipment by identifier',
+            description: 'Returns a single equipment matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /equipment/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'equipment_query',
-            summary: 'Query operation for equipment',
-            description: 'Lists equipment in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for equipment',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists equipment in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -1362,6 +2236,184 @@ export const equipmentServiceConfig: ServiceConfig = {
     }
 }
 
+export const ethicalReviewsServiceConfig: ServiceConfig = {
+    basePath: '/ethical-reviews',
+    operations: {
+        create: {
+            operationId: 'ethicalReview_create',
+            summary: 'Create ethicalReview',
+            description: 'Create ethicalReview'
+        },
+        createNote: {
+            operationId: 'ethicalReview_createNote',
+            summary: 'Create note',
+            description: 'Create note and associate it with the ethicalReview',
+            path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'ethicalReview_filter',
+            summary: 'Filter operation for ethical reviews',
+            description: 'Lists ethical reviews in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'ethicalReview_get',
+            summary: 'Get ethicalReview',
+            description: 'Get ethicalReview with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedClassifiedIdentifierTypes: {
+            operationId: 'ethicalReview_getAllowedClassifiedIdentifierTypes',
+            summary: 'A list of allowed classified identifier types',
+            description: 'Get a list of allowed classified identifier types that can be used for the \'identifiers.type\' attribute of ethical reviews',
+            path: '/allowed-classified-identifier-types'
+        },
+        getAllowedCustomDefinedFieldClassifications: {
+            operationId: 'ethicalReview_getAllowedCustomDefinedFieldClassifications',
+            summary: 'Get allowed classifications for the custom-defined field associated with the project',
+            description: 'Get allowed classifications for the custom-defined field associated with the project.',
+            path: '/allowed-custom-defined-field-values/{propertyName}/classifications'
+        },
+        getAllowedDescriptionTypes: {
+            operationId: 'ethicalReview_getAllowedDescriptionTypes',
+            summary: 'A list of allowed description types',
+            description: 'Get a list of allowed types for descriptions on ethical reviews',
+            path: '/allowed-description-types'
+        },
+        getAllowedDocumentTypes: {
+            operationId: 'ethicalReview_getAllowedDocumentTypes',
+            summary: 'A list of allowed document types',
+            description: 'Get a list of allowed license types that can be used for the \'documents.type\' attribute of ethicalReviews',
+            path: '/allowed-document-types'
+        },
+        getAllowedKeywordGroupConfigurationClassifications: {
+            operationId: 'ethicalReview_getAllowedKeywordGroupConfigurationClassifications',
+            summary: 'A list of allowed classifications for the specified keyword group',
+            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
+            path: '/allowed-keyword-group-configurations/{id}/classifications'
+        },
+        getAllowedKeywordGroupConfigurations: {
+            operationId: 'ethicalReview_getAllowedKeywordGroupConfigurations',
+            summary: 'A list of keyword group configurations',
+            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
+            path: '/allowed-keyword-group-configurations'
+        },
+        getAllowedLinkTypes: {
+            operationId: 'ethicalReview_getAllowedLinkTypes',
+            summary: 'A list of allowed link types',
+            description: 'Get a list of allowed link types on ethical reviews',
+            path: '/allowed-link-types'
+        },
+        getAllowedLocales: {
+            operationId: 'ethicalReview_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'ethicalReview_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /ethical-reviews/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedPersonsRoles: {
+            operationId: 'ethicalReview_getAllowedPersonsRoles',
+            summary: 'A list of allowed person roles',
+            description: 'Get a list of allowed person roles that can be used for the \'persons.role\' attribute of the ethical review.',
+            path: '/allowed-persons-roles'
+        },
+        getAllowedTypes: {
+            operationId: 'ethicalReview_getAllowedTypes',
+            summary: 'A list of allowed ethical review types',
+            description: 'Get a list of allowed types that can be used for the \'type\' attribute of ethical review',
+            path: '/allowed-types'
+        },
+        getAllowedWorkflowSteps: {
+            operationId: 'ethicalReview_getAllowedWorkflowSteps',
+            summary: 'A list of allowed workflow steps',
+            description: 'Get a list of allowed workflow steps that can be used for the \'workflow\' attribute of ethicalReviews',
+            path: '/allowed-workflow-steps'
+        },
+        getFile: {
+            operationId: 'ethicalReview_getFile',
+            summary: 'Get file from the ethicalReview',
+            description: 'Get file from the ethicalReview',
+            path: '/{uuid}/files/{fileId}'
+        },
+        getMilestones: {
+            operationId: 'ethicalReview_getMilestones',
+            summary: 'List milestones on an ethical review',
+            description: 'List milestones on an ethical review.',
+            path: '/{uuid}/milestones'
+        },
+        getOrderings: {
+            operationId: 'ethicalReview_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the ethicalReviews endpoint. These values can be used by the order parameter when listing ethicalReviews.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'ethicalReview_list',
+            summary: 'Lists all ethicalReviews',
+            description: 'Lists all ethicalReviews in the Pure instance. If you need to filter the ethicalReviews returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'ethicalReview_dependents',
+            summary: 'Lists all dependents to an ethical review',
+            description: 'Lists all dependents to an ethical review with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        listNotes: {
+            operationId: 'ethicalReview_listNotes',
+            summary: 'Lists notes',
+            description: 'Lists notes associated with an ethicalReview ordered by date (nulls last)',
+            path: '/{uuid}/notes'
+        },
+        lock: {
+            operationId: 'ethicalReview_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'ethicalReview_lookup',
+            summary: 'Look up ethical reviews by identifier',
+            description: 'Returns a single ethical review matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /ethical-reviews/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'ethicalReview_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for ethicalReviews',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists ethicalReviews in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'ethicalReview_delete',
+            summary: 'Delete ethicalReview',
+            description: 'Delete ethicalReview with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'ethicalReview_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'ethicalReview_update',
+            summary: 'Update ethicalReview',
+            description: 'Update ethicalReview with specific UUID.',
+            path: '/{uuid}'
+        },
+        uploadFile: {
+            operationId: 'ethicalReview_fileUploads',
+            summary: 'Upload file for a specific ethicalReview',
+            description: 'Uploads file for the ethicalReview',
+            path: '/file-uploads'
+        }
+    }
+}
+
 export const eventsServiceConfig: ServiceConfig = {
     basePath: '/events',
     operations: {
@@ -1375,6 +2427,12 @@ export const eventsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with an event',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'event_filter',
+            summary: 'Filter operation for events',
+            description: 'Lists events in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'event_get',
@@ -1436,6 +2494,12 @@ export const eventsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'event_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /events/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedSubdivisions: {
             operationId: 'event_getAllowedSubdivisions',
             summary: 'A list of allowed subdivisions',
@@ -1471,6 +2535,12 @@ export const eventsServiceConfig: ServiceConfig = {
             summary: 'Lists all events',
             description: 'Lists all events in the Pure instance. If you need to filter the events returned, see the POST version which supports additional filtering.'
         },
+        listDependents: {
+            operationId: 'event_dependents',
+            summary: 'Lists all dependents to an event',
+            description: 'Lists all dependents to an event with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
         listDisciplineAssociations: {
             operationId: 'event_listDisciplineAssociations',
             summary: 'Query operation for disciplines associated with events',
@@ -1489,10 +2559,16 @@ export const eventsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'event_lookup',
+            summary: 'Look up events by identifier',
+            description: 'Returns a single event matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /events/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'events_query',
-            summary: 'Query operation for events',
-            description: 'Lists events in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for events',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists events in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -1535,6 +2611,12 @@ export const externalOrganizationsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with an external organization',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'externalOrganization_filter',
+            summary: 'Filter operation for external organizations',
+            description: 'Lists external organizations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'externalOrganization_get',
@@ -1614,6 +2696,12 @@ export const externalOrganizationsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'externalOrganization_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /external-organizations/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedNatureTypes: {
             operationId: 'externalOrganization_getAllowedNatureTypes',
             summary: 'A list of allowed nature types',
@@ -1679,6 +2767,12 @@ export const externalOrganizationsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'externalOrganization_lookup',
+            summary: 'Look up external organizations by identifier',
+            description: 'Returns a single external organization matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /external-organizations/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         merge: {
             operationId: 'externalOrganization_merge',
             summary: 'Merge external organizations',
@@ -1693,8 +2787,8 @@ export const externalOrganizationsServiceConfig: ServiceConfig = {
         },
         query: {
             operationId: 'externalOrganization_query',
-            summary: 'Query operation for external organizations',
-            description: 'Lists external organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for external organizations',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists external organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -1743,6 +2837,12 @@ export const externalPersonsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with an external person',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'externalPerson_filter',
+            summary: 'Filter operation for external persons',
+            description: 'Lists external persons in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'externalPerson_get',
@@ -1797,6 +2897,12 @@ export const externalPersonsServiceConfig: ServiceConfig = {
             summary: 'A list of allowed locales in localized strings',
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'externalPerson_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /external-persons/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getAllowedTypes: {
             operationId: 'externalPerson_getAllowedTypes',
@@ -1857,10 +2963,16 @@ export const externalPersonsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'externalPerson_lookup',
+            summary: 'Look up external persons by identifier',
+            description: 'Returns a single external person matching a specific identifier. Provide \'idSource\' (id-source name) and \'value\' for primary/secondary source id lookup. Allowed \'idSource\' values can be retrieved from GET /external-persons/allowed-lookup-source-id-names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'externalPerson_query',
-            summary: 'Query operation for external persons',
-            description: 'Lists external persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for external persons',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists external persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -1909,6 +3021,12 @@ export const fundingOpportunitiesServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with a funding opportunity',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'fundingOpportunity_filter',
+            summary: 'Filter operation for funding opportunities',
+            description: 'Lists funding opportunities in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'fundingOpportunity_get',
@@ -1970,6 +3088,12 @@ export const fundingOpportunitiesServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'fundingOpportunity_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /funding-opportunities/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedNatureTypes: {
             operationId: 'fundingOpportunity_getAllowedNatureTypes',
             summary: 'A list of allowed classified identifier types',
@@ -2017,10 +3141,16 @@ export const fundingOpportunitiesServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'fundingOpportunity_lookup',
+            summary: 'Look up funding opportunities by identifier',
+            description: 'Returns a single funding opportunity matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /funding-opportunities/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'fundingOpportunity_query',
-            summary: 'Query operation for funding opportunities',
-            description: 'Lists funding opportunities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for funding opportunities',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists funding opportunities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -2050,6 +3180,35 @@ export const fundingOpportunitiesServiceConfig: ServiceConfig = {
     }
 }
 
+export const fingerprintsServiceConfig: ServiceConfig = {
+    basePath: '/fingerprints',
+    operations: {
+        filter: {
+            operationId: 'fingerprint_filter',
+            summary: 'Filter operation for fingerprints',
+            description: 'Lists fingerprints in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'fingerprint_get',
+            summary: 'Get fingerprint',
+            description: 'Get fingerprint with specific UUID.',
+            path: '/{uuid}'
+        },
+        list: {
+            operationId: 'fingerprint_list',
+            summary: 'Lists all fingerprints',
+            description: 'Lists all fingerprints in the Pure instance. If you need to filter the fingerprints returned, see the POST version which supports additional filtering.'
+        },
+        query: {
+            operationId: 'fingerprint_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for fingerprints',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists fingerprints in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, a JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        }
+    }
+}
+
 export const impactsServiceConfig: ServiceConfig = {
     basePath: '/impacts',
     operations: {
@@ -2063,6 +3222,12 @@ export const impactsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with the impact',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'impact_filter',
+            summary: 'Filter operation for impacts',
+            description: 'Lists impacts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'impact_get',
@@ -2166,6 +3331,12 @@ export const impactsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'impact_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /impacts/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedPersonsCountries: {
             operationId: 'impact_getAllowedPersonsCountries',
             summary: 'A list of allowed impact persons countries',
@@ -2231,10 +3402,16 @@ export const impactsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'impact_lookup',
+            summary: 'Look up impacts by identifier',
+            description: 'Returns a single impact matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /impacts/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'impact_query',
-            summary: 'Query operation for impact',
-            description: 'Lists impact in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for impact',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists impact in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -2283,6 +3460,12 @@ export const journalsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with a journal',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'journal_filter',
+            summary: 'Filter operation for journals',
+            description: 'Lists journals in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'journal_get',
@@ -2337,6 +3520,12 @@ export const journalsServiceConfig: ServiceConfig = {
             summary: 'A list of allowed locales in localized strings',
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'journal_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /journals/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getAllowedMetricCollections: {
             operationId: 'journal_getAllowedMetricCollections',
@@ -2403,10 +3592,16 @@ export const journalsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'journal_lookup',
+            summary: 'Look up journals by identifier',
+            description: 'Returns a single journal matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /journals/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'journal_query',
-            summary: 'Query operation for journals',
-            description: 'Lists journals in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for journals',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists journals in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -2436,6 +3631,266 @@ export const journalsServiceConfig: ServiceConfig = {
     }
 }
 
+export const keywordGroupConfigurationsServiceConfig: ServiceConfig = {
+    basePath: '/keyword-group-configurations',
+    operations: {
+        create: {
+            operationId: 'keywordGroupConfiguration_create',
+            summary: 'Create keyword group configuration',
+            description: 'Create keyword group configuration'
+        },
+        get: {
+            operationId: 'keywordGroupConfiguration_get',
+            summary: 'Get keyword group configuration',
+            description: 'Get keyword group configuration with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedLocales: {
+            operationId: 'keywordGroupConfiguration_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'keywordGroupConfiguration_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /keyword-group-configurations/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedRelationTypes: {
+            operationId: 'keywordGroupConfiguration_getAllowedRelationTypes',
+            summary: 'A map of allowed relation types',
+            description: 'The map key is the target system name and the value is the list of possible values to assign to relation type. Apart from the allowed values here, relation type can also be set to null (see description of relationType on KeywordGroupConfiguration).',
+            path: '/allowed-relation-types'
+        },
+        getAllowedTargetSystemNames: {
+            operationId: 'keywordGroupConfiguration_getAllowedTargetSystemNames',
+            summary: 'A list of allowed target system names',
+            description: 'Get a list of allowed target system names this keyword group configuration is associated with.',
+            path: '/allowed-target-system-names'
+        },
+        list: {
+            operationId: 'keywordGroupConfiguration_list',
+            summary: 'Lists all keyword group configurations',
+            description: 'Lists all keyword group configurations in the Pure instance.'
+        },
+        lock: {
+            operationId: 'keywordGroupConfiguration_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'keywordGroupConfiguration_lookup',
+            summary: 'Look up keyword group configurations by identifier',
+            description: 'Returns a single keyword group configuration matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /keyword-group-configurations/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        remove: {
+            operationId: 'keywordGroupConfiguration_delete',
+            summary: 'Delete keyword group configuration',
+            description: 'Delete keyword group configuration with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'keywordGroupConfiguration_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'keywordGroupConfiguration_update',
+            summary: 'Update keyword group configuration',
+            description: 'Update keyword group configuration with specific UUID.',
+            path: '/{uuid}'
+        }
+    }
+}
+
+export const milestonesServiceConfig: ServiceConfig = {
+    basePath: '/milestones',
+    operations: {
+        create: {
+            operationId: 'milestone_create',
+            summary: 'Create milestone',
+            description: 'Create milestone'
+        },
+        filter: {
+            operationId: 'milestone_filter',
+            summary: 'Filter operation for milestones',
+            description: 'Lists milestones in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'milestone_get',
+            summary: 'Get milestone',
+            description: 'Get milestone with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedAcademicRolesRelatedToApplications: {
+            operationId: 'milestone_getAllowedAcademicRolesRelatedToApplications',
+            summary: 'A list of allowed academic roles for milestones which have a related application',
+            description: 'Get a list of allowed academic role types that can be used for the \'academicRole\' attribute of milestones',
+            path: '/application/allowed-academic-roles'
+        },
+        getAllowedAcademicRolesRelatedToAwards: {
+            operationId: 'milestone_getAllowedAcademicRolesRelatedToAwards',
+            summary: 'A list of allowed academic roles for milestones which have a related award',
+            description: 'Get a list of allowed academic role types that can be used for the \'academicRole\' attribute of milestones',
+            path: '/award/allowed-academic-roles'
+        },
+        getAllowedAcademicRolesRelatedToContract: {
+            operationId: 'milestone_getAllowedAcademicRolesRelatedToContract',
+            summary: 'A list of allowed academic roles for milestones which have a related contract',
+            description: 'Get a list of allowed academic role types that can be used for the \'academicRole\' attribute of milestones',
+            path: '/contract/allowed-academic-roles'
+        },
+        getAllowedAcademicRolesRelatedToEthicalReview: {
+            operationId: 'milestone_getAllowedAcademicRolesRelatedToEthicalReview',
+            summary: 'A list of allowed academic roles for milestones which have a related ethical review',
+            description: 'Get a list of allowed academic role types that can be used for the \'academicRole\' attribute of milestones',
+            path: '/ethical-review/allowed-academic-roles'
+        },
+        getAllowedAcademicRolesRelatedToProjects: {
+            operationId: 'milestone_getAllowedAcademicRolesRelatedToProjects',
+            summary: 'A list of allowed academic roles for milestones which have a related project',
+            description: 'Get a list of allowed academic role types that can be used for the \'academicRole\' attribute of milestones',
+            path: '/project/allowed-academic-roles'
+        },
+        getAllowedAdministrativeRolesRelatedToApplications: {
+            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToApplications',
+            summary: 'A list of allowed administrative roles for milestones which have a related application',
+            description: 'Get a list of allowed administrative role types that can be used for the \'administrativeRole\' attribute of milestones which have a related application',
+            path: '/application/allowed-administrative-roles'
+        },
+        getAllowedAdministrativeRolesRelatedToAwards: {
+            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToAwards',
+            summary: 'A list of allowed administrative roles for milestones which have a related award',
+            description: 'Get a list of allowed administrative role types that can be used for the \'administrativeRole\' attribute of milestones which have a related award',
+            path: '/award/allowed-administrative-roles'
+        },
+        getAllowedAdministrativeRolesRelatedToContract: {
+            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToContract',
+            summary: 'A list of allowed administrative roles for milestones which have a related contract',
+            description: 'Get a list of allowed administrative role types that can be used for the \'administrativeRole\' attribute of milestones which have a related contract',
+            path: '/contract/allowed-administrative-roles'
+        },
+        getAllowedAdministrativeRolesRelatedToEthicalReview: {
+            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToEthicalReview',
+            summary: 'A list of allowed administrative roles for milestones which have a related ethical review',
+            description: 'Get a list of allowed administrative role types that can be used for the \'administrativeRole\' attribute of milestones which have a related ethical review',
+            path: '/ethical-review/allowed-administrative-roles'
+        },
+        getAllowedAdministrativeRolesRelatedToProject: {
+            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToProject',
+            summary: 'A list of allowed administrative roles for milestones which have a related project',
+            description: 'Get a list of allowed administrative role types that can be used for the \'administrativeRole\' attribute of milestones which have a related project',
+            path: '/project/allowed-administrative-roles'
+        },
+        getAllowedCategories: {
+            operationId: 'milestone_getAllowedCategories',
+            summary: 'A list of allowed classifications for the category property',
+            description: 'Get a list of classifications that can be used when submitting a category.',
+            path: '/allowed-categories'
+        },
+        getAllowedCompletionStates: {
+            operationId: 'milestone_getAllowedCompletionStates',
+            summary: 'A list of allowed completion states',
+            description: 'Get a list of allowed completion state types that can be used for the \'completionState\' attribute of milestones',
+            path: '/allowed-completion-states'
+        },
+        getAllowedDocumentTypes: {
+            operationId: 'milestone_getAllowedDocumentTypes',
+            summary: 'A list of allowed document types',
+            description: 'Get a list of allowed license types that can be used for the \'documents.type\' attribute of milestones',
+            path: '/allowed-document-types'
+        },
+        getAllowedLocales: {
+            operationId: 'milestone_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'milestone_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /milestones/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getAllowedMilestoneStates: {
+            operationId: 'milestone_getAllowedMilestoneStates',
+            summary: 'DEPRECATED - A list of milestone states',
+            description: 'DEPRECATED - The \'milestoneState\' attribute is calculated by Pure and is read-only. This endpoint lists the milestone states returned by Pure, but they cannot be used for writing milestones.',
+            path: '/allowed-milestone-states'
+        },
+        getFile: {
+            operationId: 'milestone_getFile',
+            summary: 'Get file from the milestone',
+            description: 'Get file from the milestone',
+            path: '/{uuid}/files/{fileId}'
+        },
+        getOrderings: {
+            operationId: 'milestone_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the milestones endpoint. These values can be used by the order parameter when listing milestones.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'milestone_list',
+            summary: 'Lists all milestones',
+            description: 'Lists all milestones in the Pure instance. If you need to filter the milestones returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'milestone_dependents',
+            summary: 'Lists all dependents to a milestone',
+            description: 'Lists all dependents to a milestone with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        lock: {
+            operationId: 'milestone_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'milestone_lookup',
+            summary: 'Look up milestones by identifier',
+            description: 'Returns a single milestone matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /milestones/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'milestone_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for milestones',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'milestone_delete',
+            summary: 'Delete milestone',
+            description: 'Delete milestone with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'milestone_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'milestone_update',
+            summary: 'Update milestone',
+            description: 'Update milestone with specific UUID.',
+            path: '/{uuid}'
+        },
+        uploadFile: {
+            operationId: 'milestone_fileUploads',
+            summary: 'Upload file for a specific milestone',
+            description: 'Uploads file for the milestone',
+            path: '/file-uploads'
+        }
+    }
+}
+
 export const organizationsServiceConfig: ServiceConfig = {
     basePath: '/organizations',
     operations: {
@@ -2449,6 +3904,12 @@ export const organizationsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with an organization',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'organization_filter',
+            summary: 'Filter operation for organizations',
+            description: 'Lists organizations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'organization_get',
@@ -2482,8 +3943,8 @@ export const organizationsServiceConfig: ServiceConfig = {
         },
         getAllowedClassifiedImageTypes: {
             operationId: 'organization_getAllowedClassifiedImageTypes',
-            summary: 'A list of allowed classified identifier types',
-            description: 'Get a list of allowed classified photo types that can be used for the \'photos.type\' attribute of organizations',
+            summary: 'DEPRECATED - use \'allowed-photo-types\' - A list of allowed classified identifier types',
+            description: 'DEPRECATED - use \'allowed-photo-types\' - Get a list of allowed classified photo types that can be used for the \'photos.type\' attribute of organizations',
             path: '/allowed-classified-file-types'
         },
         getAllowedCostCenters: {
@@ -2540,6 +4001,12 @@ export const organizationsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'organization_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /organizations/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedMainResearchAreas: {
             operationId: 'organization_getAllowedMainResearchAreas',
             summary: 'A list of allowed main research areas',
@@ -2594,6 +4061,12 @@ export const organizationsServiceConfig: ServiceConfig = {
             description: 'Get file from the organization',
             path: '/{uuid}/files/{fileId}'
         },
+        getFingerprints: {
+            operationId: 'organization_getFingerprints',
+            summary: 'Get the fingerprints for the organization',
+            description: 'Get the fingerprints for the organization with the specified UUID.',
+            path: '/{uuid}/fingerprints'
+        },
         getOrderings: {
             operationId: 'organization_getOrderings',
             summary: 'Lists available orderings',
@@ -2629,10 +4102,16 @@ export const organizationsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'organization_lookup',
+            summary: 'Look up organizations by identifier',
+            description: 'Returns a single organization matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /organizations/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'organization_query',
-            summary: 'Query operation for organizations',
-            description: 'Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for organizations',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -2668,6 +4147,76 @@ export const organizationsServiceConfig: ServiceConfig = {
     }
 }
 
+export const personExpertisesServiceConfig: ServiceConfig = {
+    basePath: '/person-expertises',
+    operations: {
+        create: {
+            operationId: 'personExpertise_create',
+            summary: 'Create person expertise',
+            description: 'Create person expertise'
+        },
+        filter: {
+            operationId: 'personExpertise_filter',
+            summary: 'Filter operation for person expertises',
+            description: 'Lists person expertises in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'personExpertise_get',
+            summary: 'Get person expertise',
+            description: 'Get person expertise with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedAreaOfExpertiseClassifications: {
+            operationId: 'personExpertise_getAllowedAreaOfExpertiseClassifications',
+            summary: 'A list of allowed area of expertise classifications',
+            description: 'Get a list of allowed area of expertise classifications that can be used for the \'allowedAreaOfExpertiseClassifications\' attribute of person expertises',
+            path: '/allowed-area-of-expertise-classifications'
+        },
+        getAllowedTypes: {
+            operationId: 'personExpertise_getAllowedTypes',
+            summary: 'A list of allowed classifications for the type property',
+            description: 'Get a list of classifications that can be used when submitting a type.',
+            path: '/allowed-types'
+        },
+        getAllowedWorkflowSteps: {
+            operationId: 'personExpertise_getAllowedWorkflowSteps',
+            summary: 'A list of allowed workflow steps',
+            description: 'Get a list of allowed workflow steps that can be used for the \'workflow\' attribute of person expertises',
+            path: '/allowed-workflow-steps'
+        },
+        getOrderings: {
+            operationId: 'personExpertise_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the person expertises endpoint. These values can be used by the order parameter when listing person expertises.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'personExpertise_list',
+            summary: 'Lists all person expertises',
+            description: 'Lists all person expertises in the Pure instance. If you need to filter the person expertises returned, see the POST version which supports additional filtering.'
+        },
+        query: {
+            operationId: 'personExpertise_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for person expertises',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists person expertises in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'personExpertise_delete',
+            summary: 'Delete person expertise',
+            description: 'Delete person expertise with specific UUID.',
+            path: '/{uuid}'
+        },
+        update: {
+            operationId: 'personExpertise_update',
+            summary: 'Update person expertise',
+            description: 'Update person expertise with specific UUID.',
+            path: '/{uuid}'
+        }
+    }
+}
+
 export const personsServiceConfig: ServiceConfig = {
     basePath: '/persons',
     operations: {
@@ -2681,6 +4230,12 @@ export const personsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with a person',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'person_filter',
+            summary: 'Filter operation for persons',
+            description: 'Lists persons in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'person_get',
@@ -2802,6 +4357,12 @@ export const personsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'person_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /persons/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedMainResearchAreas: {
             operationId: 'person_getAllowedMainResearchAreas',
             summary: 'A list of allowed main research areas',
@@ -2864,8 +4425,8 @@ export const personsServiceConfig: ServiceConfig = {
         },
         getAllowedPrivateAddressCountries: {
             operationId: 'person_getAllowedPrivateAddressCountries',
-            summary: 'A list of allowed country classifications for private address',
-            description: 'Get a list of allowed country classifications for private address on persons',
+            summary: 'DEPRECATED - use \'allowed-address-countries\' - A list of allowed country classifications for private address',
+            description: 'DEPRECATED - use \'allowed-address-countries\' - Get a list of allowed country classifications for private address on persons',
             path: '/allowed-private-address-countries'
         },
         getAllowedProfileInformationTypes: {
@@ -2952,6 +4513,12 @@ export const personsServiceConfig: ServiceConfig = {
             description: 'Get file from the person',
             path: '/{uuid}/files/{fileId}'
         },
+        getFingerprints: {
+            operationId: 'person_getFingerprints',
+            summary: 'Get the fingerprints for the person',
+            description: 'Get the fingerprints for the person with the specified UUID.',
+            path: '/{uuid}/fingerprints'
+        },
         getHighlightedContent: {
             operationId: 'person_getHighlightedContent',
             summary: 'Get highlighted content',
@@ -3005,10 +4572,16 @@ export const personsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'person_lookup',
+            summary: 'Look up persons by identifier',
+            description: 'Returns a single person matching a specific identifier. Provide \'idSource\' (id-source name) and \'value\' for primary/secondary source id lookup. Only primary and secondary source ids are resolved; other identifier types (e.g. ORCID) are not supported. Allowed \'idSource\' values can be retrieved from GET /persons/allowed-lookup-source-id-names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'person_query',
-            summary: 'Query operation for persons',
-            description: 'Lists persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for persons',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -3064,6 +4637,12 @@ export const pressMediaServiceConfig: ServiceConfig = {
             description: 'Create note and associate it with a piece of Press/Media',
             path: '/{uuid}/notes'
         },
+        filter: {
+            operationId: 'pressMedia_filter',
+            summary: 'Filter operation for Press/Media content',
+            description: 'Lists Press/Media content in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'pressmedia_get',
             summary: 'Get specific Press/Media',
@@ -3111,6 +4690,12 @@ export const pressMediaServiceConfig: ServiceConfig = {
             summary: 'A list of allowed locales in localized strings',
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'pressMedia_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /pressmedia/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getAllowedMediaCoveragesCountries: {
             operationId: 'pressMedia_getAllowedMediaCoveragesCountries',
@@ -3189,10 +4774,16 @@ export const pressMediaServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'pressMedia_lookup',
+            summary: 'Look up press/media by identifier',
+            description: 'Returns a single press/media matching a specific identifier. Provide \'idSource\' (an id-source name as returned by GET /pressmedia/allowed-lookup-source-id-names) and \'value\' for primary/secondary source id lookup.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'pressmedia_query',
-            summary: 'Query operation for Press/Media content',
-            description: 'Lists Press/Media content in the Pure instance that matches the provided query. similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for Press/Media content',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists Press/Media content in the Pure instance that matches the provided query. similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -3235,6 +4826,12 @@ export const prizesServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with a prize',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'prize_filter',
+            summary: 'Filter operation for prizes',
+            description: 'Lists prizes in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'prize_get',
@@ -3326,6 +4923,12 @@ export const prizesServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'prize_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /prizes/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedReceiversOfPrizeRoles: {
             operationId: 'prize_getAllowedReceiversOfPrizeRoles',
             summary: 'A list of allowed receiver of prize roles',
@@ -3367,6 +4970,12 @@ export const prizesServiceConfig: ServiceConfig = {
             summary: 'Lists all prizes',
             description: 'Lists all prizes in the Pure instance. If you need to filter the prizes returned, see the POST version which supports additional filtering.'
         },
+        listDependents: {
+            operationId: 'prize_dependents',
+            summary: 'Lists all dependents to a prize',
+            description: 'Lists all dependents to a prize with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
         listDisciplineAssociations: {
             operationId: 'prize_listDisciplineAssociations',
             summary: 'Query operation for disciplines associated with prizes',
@@ -3385,10 +4994,16 @@ export const prizesServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'prize_lookup',
+            summary: 'Look up prizes by identifier',
+            description: 'Returns a single prize matching a specific identifier.Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /prizes/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'prize_query',
-            summary: 'Query operation for prizes',
-            description: 'Lists prizes in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for prizes',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists prizes in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -3437,6 +5052,12 @@ export const projectsServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with the project',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'project_filter',
+            summary: 'Filter operation for projects',
+            description: 'Lists projects in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'project_get',
@@ -3521,6 +5142,12 @@ export const projectsServiceConfig: ServiceConfig = {
             summary: 'A list of allowed locales in localized strings',
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'project_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\'when calling GET /projects/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getAllowedNatureTypes: {
             operationId: 'project_getAllowedNatureTypes',
@@ -3617,10 +5244,16 @@ export const projectsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'project_lookup',
+            summary: 'Look up projects by identifier',
+            description: 'Returns a single project matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /projects/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'project_query',
-            summary: 'Query operation for projects',
-            description: 'Lists projects in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for projects',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists projects in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -3670,6 +5303,12 @@ export const publishersServiceConfig: ServiceConfig = {
             description: 'Create note and associate it with a publisher',
             path: '/{uuid}/notes'
         },
+        filter: {
+            operationId: 'publisher_filter',
+            summary: 'Filter operation for publishers',
+            description: 'Lists publishers in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'publisher_get',
             summary: 'Get publisher',
@@ -3711,6 +5350,12 @@ export const publishersServiceConfig: ServiceConfig = {
             summary: 'A list of allowed locales in localized strings',
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'publisher_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /publishers/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getAllowedTypes: {
             operationId: 'publisher_getAllowedTypes',
@@ -3765,10 +5410,16 @@ export const publishersServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'publisher_lookup',
+            summary: 'Look up publishers by identifier',
+            description: 'Returns a single publisher matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /publishers/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'publisher_query',
-            summary: 'Query operation for publishers',
-            description: 'Lists publishers in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for publishers',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists publishers in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -3801,16 +5452,17 @@ export const publishersServiceConfig: ServiceConfig = {
 export const researchOutputsServiceConfig: ServiceConfig = {
     basePath: '/research-outputs',
     operations: {
-        create: {
-            operationId: 'researchOutput_create',
-            summary: 'Create research output',
-            description: 'Create research output'
-        },
         createNote: {
             operationId: 'researchOutput_createNote',
             summary: 'Create note',
             description: 'Create note and associate it with a research output',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'researchOutput_filter',
+            summary: 'Filter operation for research outputs',
+            description: 'Lists research outputs in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'researchOutput_get',
@@ -4004,6 +5656,12 @@ export const researchOutputsServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'researchOutput_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /research-outputs/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedMainResearchAreas: {
             operationId: 'researchoutput_getAllowedMainResearchAreas',
             summary: 'A list of allowed main research areas',
@@ -4148,6 +5806,12 @@ export const researchOutputsServiceConfig: ServiceConfig = {
             description: 'Get file from the research output',
             path: '/{uuid}/files/{fileId}'
         },
+        getFingerprints: {
+            operationId: 'researchOutput_getFingerprints',
+            summary: 'Get the fingerprints for the research output',
+            description: 'Get the fingerprints for the research output with the specified UUID.',
+            path: '/{uuid}/fingerprints'
+        },
         getOrderings: {
             operationId: 'researchOutput_getOrderings',
             summary: 'Lists available orderings',
@@ -4189,10 +5853,16 @@ export const researchOutputsServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'researchOutput_lookup',
+            summary: 'Look up research outputs by identifier',
+            description: 'Returns a single research output matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /research-outputs/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'researchOutput_query',
-            summary: 'Query operation for research outputs',
-            description: 'Lists research outputs in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for research outputs',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists research outputs in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -4245,6 +5915,372 @@ export const rolesServiceConfig: ServiceConfig = {
     }
 }
 
+export const semestersServiceConfig: ServiceConfig = {
+    basePath: '/semesters',
+    operations: {
+        create: {
+            operationId: 'semester_create',
+            summary: 'Create semester',
+            description: 'Create semester'
+        },
+        filter: {
+            operationId: 'semester_filter',
+            summary: 'Filter operation for semesters',
+            description: 'Lists semesters in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'semester_get',
+            summary: 'Get semester',
+            description: 'Get semester with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedLocales: {
+            operationId: 'semester_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'semester_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /semesters/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getOrderings: {
+            operationId: 'semester_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the semester endpoint. These values can be used by the order parameter.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'semester_list',
+            summary: 'Lists all semesters',
+            description: 'Lists all semesters in the Pure instance. If you need to filter the semesters returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'semester_dependents',
+            summary: 'Lists all dependents to the semester',
+            description: 'Lists all dependents to the semester with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        lock: {
+            operationId: 'semester_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'semester_lookup',
+            summary: 'Look up semesters by identifier',
+            description: 'Returns a single semester matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /semesters/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'semester_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for semester',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists semesters in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'semester_delete',
+            summary: 'Delete semester',
+            description: 'Delete semester with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'semester_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'semester_update',
+            summary: 'Update semester',
+            description: 'Update semester with specific UUID.',
+            path: '/{uuid}'
+        }
+    }
+}
+
+export const specializationsServiceConfig: ServiceConfig = {
+    basePath: '/specializations',
+    operations: {
+        create: {
+            operationId: 'specialization_create',
+            summary: 'Create specialization',
+            description: 'Create specialization'
+        },
+        filter: {
+            operationId: 'specialization_filter',
+            summary: 'Filter operation for specializations',
+            description: 'Lists specializations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'specialization_get',
+            summary: 'Get specialization',
+            description: 'Get specialization with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedLocales: {
+            operationId: 'specialization_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'specialization_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /specializations/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
+        getOrderings: {
+            operationId: 'specialization_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the specialization endpoint. These values can be used by the order parameter.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'specialization_list',
+            summary: 'Lists all specializations',
+            description: 'Lists all specializations in the Pure instance. If you need to filter the specializations returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'specialization_dependents',
+            summary: 'Lists all dependents to the specialization',
+            description: 'Lists all dependents to the specialization with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        lock: {
+            operationId: 'specialization_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'specialization_lookup',
+            summary: 'Look up specializations by identifier',
+            description: 'Returns a single specialization matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /specializations/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
+        query: {
+            operationId: 'specialization_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for specialization',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists specializations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'specialization_delete',
+            summary: 'Delete specialization',
+            description: 'Delete specialization with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'specialization_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'specialization_update',
+            summary: 'Update specialization',
+            description: 'Update specialization with specific UUID.',
+            path: '/{uuid}'
+        }
+    }
+}
+
+export const studentProjectsServiceConfig: ServiceConfig = {
+    basePath: '/student-projects',
+    operations: {
+        create: {
+            operationId: 'studentProject_create',
+            summary: 'Create student project',
+            description: 'Create student project'
+        },
+        createNote: {
+            operationId: 'studentProject_createNote',
+            summary: 'Create note',
+            description: 'Create note and associate it with an student project',
+            path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'studentProject_filter',
+            summary: 'Filter operation for student projects',
+            description: 'Lists student projects in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
+        get: {
+            operationId: 'studentProject_get',
+            summary: 'Get student project',
+            description: 'Get student project with specific UUID.',
+            path: '/{uuid}'
+        },
+        getAllowedAppendixDocumentLicenses: {
+            operationId: 'studentProject_getAllowedAppendixDocumentLicenses',
+            summary: 'A list of allowed document licenses',
+            description: 'Get a list of allowed document licenses for student projects',
+            path: '/allowed-appendix-document-licenses'
+        },
+        getAllowedAppendixDocumentTypes: {
+            operationId: 'studentProject_getAllowedAppendixDocumentTypes',
+            summary: 'A list of allowed document types',
+            description: 'Get a list of allowed types for documents on student projects',
+            path: '/allowed-appendix-document-types'
+        },
+        getAllowedCampuses: {
+            operationId: 'studentProject_getAllowedCampuses',
+            summary: 'A list of allowed campuses',
+            description: 'Get a list of allowed campuses on student projects',
+            path: '/allowed-campuses'
+        },
+        getAllowedDocumentLicenses: {
+            operationId: 'studentProject_getAllowedDocumentLicenses',
+            summary: 'A list of allowed document licenses',
+            description: 'Get a list of allowed document licenses for student projects',
+            path: '/allowed-document-licenses'
+        },
+        getAllowedDocumentTypes: {
+            operationId: 'studentProject_getAllowedDocumentTypes',
+            summary: 'A list of allowed document types',
+            description: 'Get a list of allowed types for documents on student projects',
+            path: '/allowed-document-types'
+        },
+        getAllowedExternalCollaboratorRoles: {
+            operationId: 'studentProject_getAllowedExternalCollaboratorRoles',
+            summary: 'A list of allowed external collaborator rules',
+            description: 'Get a list of allowed external collaborator rules for the \'externalCollaborators\' property on student projects',
+            path: '/allowed-external-collaborator-roles'
+        },
+        getAllowedGroups: {
+            operationId: 'studentProject_getAllowedGroups',
+            summary: 'A list of allowed groups',
+            description: 'Get a list of allowed groups on student projects',
+            path: '/allowed-groups'
+        },
+        getAllowedImageTypes: {
+            operationId: 'studentProject_getAllowedImageTypes',
+            summary: 'A list of allowed image types',
+            description: 'Get a list of allowed image types that can be used for the \'images.type\' attribute of activities',
+            path: '/allowed-image-types'
+        },
+        getAllowedKeywordGroupConfigurationClassifications: {
+            operationId: 'studentProject_getAllowedKeywordGroupConfigurationClassifications',
+            summary: 'A list of allowed classifications for the specified keyword group',
+            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
+            path: '/allowed-keyword-group-configurations/{id}/classifications'
+        },
+        getAllowedKeywordGroupConfigurations: {
+            operationId: 'studentProject_getAllowedKeywordGroupConfigurations',
+            summary: 'A list of keyword group configurations',
+            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
+            path: '/allowed-keyword-group-configurations'
+        },
+        getAllowedLanguages: {
+            operationId: 'studentProject_getAllowedLanguages',
+            summary: 'A list of allowed languages',
+            description: 'Get a list of allowed languages on student projects',
+            path: '/allowed-languages'
+        },
+        getAllowedLinkTypes: {
+            operationId: 'studentProject_getAllowedLinkTypes',
+            summary: 'A list of allowed link types',
+            description: 'Get a list of allowed link types that can be used for the \'links.linkType\' attribute of student project',
+            path: '/allowed-link-types'
+        },
+        getAllowedLocales: {
+            operationId: 'studentProject_getAllowedLocales',
+            summary: 'A list of allowed locales in localized strings',
+            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
+            path: '/allowed-locales'
+        },
+        getAllowedSupervisorTypes: {
+            operationId: 'studentProject_getAllowedSupervisorTypes',
+            summary: 'A list of allowed supervisor types',
+            description: 'Get a list of allowed supervisor types on student projects',
+            path: '/allowed-supervisor-types'
+        },
+        getAllowedTypes: {
+            operationId: 'studentProject_getAllowedTypes',
+            summary: 'A list of allowed student project types',
+            description: 'Get a list of allowed types that can be used for the \'type\' attribute of student project',
+            path: '/allowed-types'
+        },
+        getAllowedWorkflowSteps: {
+            operationId: 'studentProject_getAllowedWorkflowSteps',
+            summary: 'A list of allowed workflow steps in localized strings',
+            description: 'Get a list of allowed workflow steps.',
+            path: '/allowed-workflow-steps'
+        },
+        getFile: {
+            operationId: 'studentProject_getFile',
+            summary: 'Get file from the student project',
+            description: 'Get file from the student project',
+            path: '/{uuid}/files/{fileId}'
+        },
+        getOrderings: {
+            operationId: 'studentProject_getOrderings',
+            summary: 'Lists available orderings',
+            description: 'Lists all orderings available to the student project endpoint. These values can be used by the order parameter.',
+            path: '/orderings'
+        },
+        list: {
+            operationId: 'studentProject_list',
+            summary: 'Lists all student projects',
+            description: 'Lists all student projects in the Pure instance. If you need to filter the student projects returned, see the POST version which supports additional filtering.'
+        },
+        listDependents: {
+            operationId: 'studentProject_dependents',
+            summary: 'Lists all dependents to the student project',
+            description: 'Lists all dependents to the student project with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
+            path: '/{uuid}/dependents'
+        },
+        listNotes: {
+            operationId: 'studentProject_listNotes',
+            summary: 'Lists notes',
+            description: 'Lists notes associated with an student project ordered by date (nulls last)',
+            path: '/{uuid}/notes'
+        },
+        lock: {
+            operationId: 'studentProject_lock',
+            summary: 'Lock the content',
+            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/lock'
+        },
+        query: {
+            operationId: 'studentProject_query',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for student project',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists student projects in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            path: '/search'
+        },
+        remove: {
+            operationId: 'studentProject_delete',
+            summary: 'Delete student project',
+            description: 'Delete student project with specific UUID.',
+            path: '/{uuid}'
+        },
+        unlock: {
+            operationId: 'studentProject_unlock',
+            summary: 'Unlock the content',
+            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
+            path: '/{uuid}/actions/unlock'
+        },
+        update: {
+            operationId: 'studentProject_update',
+            summary: 'Update student project',
+            description: 'Update student project with specific UUID.',
+            path: '/{uuid}'
+        },
+        uploadFile: {
+            operationId: 'studentProject_fileUploads',
+            summary: 'Upload file to a specific student project',
+            description: 'Uploads file for the student project',
+            path: '/file-uploads'
+        }
+    }
+}
+
 export const studentThesesServiceConfig: ServiceConfig = {
     basePath: '/student-theses',
     operations: {
@@ -4258,6 +6294,12 @@ export const studentThesesServiceConfig: ServiceConfig = {
             summary: 'Create note',
             description: 'Create note and associate it with a student thesis',
             path: '/{uuid}/notes'
+        },
+        filter: {
+            operationId: 'studentThesis_filter',
+            summary: 'Filter operation for student theses',
+            description: 'Lists student theses in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
         },
         get: {
             operationId: 'studentThesis_get',
@@ -4343,6 +6385,12 @@ export const studentThesesServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'studentThesis_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /student-theses/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getAllowedSupervisorRoles: {
             operationId: 'studentthesis_getAllowedSupervisorRoles',
             summary: 'A list of allowed supervisor roles',
@@ -4396,10 +6444,16 @@ export const studentThesesServiceConfig: ServiceConfig = {
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
         },
+        lookup: {
+            operationId: 'studentThesis_lookup',
+            summary: 'Look up student theses by identifier',
+            description: 'Returns a single student thesis matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /student-theses/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
+        },
         query: {
             operationId: 'studentThesis_query',
-            summary: 'Query operation for student theses',
-            description: 'Lists student theses in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
+            summary: 'DEPRECATED - use \'/filter\' - Query operation for student theses',
+            description: 'DEPRECATED - use the POST /filter endpoint instead. Lists student theses in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
             path: '/search'
         },
         remove: {
@@ -4444,6 +6498,12 @@ export const thesauriServiceConfig: ServiceConfig = {
             description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
             path: '/allowed-locales'
         },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'thesaurus_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /thesauri/lookup.',
+            path: '/allowed-lookup-source-id-names'
+        },
         getOrderings: {
             operationId: 'thesaurus_getOrderings',
             summary: 'Lists available orderings',
@@ -4454,6 +6514,12 @@ export const thesauriServiceConfig: ServiceConfig = {
             operationId: 'thesaurus_list',
             summary: 'Lists all thesauri',
             description: 'Lists all thesauri in the Pure instance. If you need to filter the thesauri returned, see the POST version which supports additional filtering.'
+        },
+        lookup: {
+            operationId: 'thesaurus_lookup',
+            summary: 'Look up thesauri by identifier',
+            description: 'Returns a single thesaurus matching a specific identifier. Provide \'idSource\' (the id-source name) and \'value\' for primary/secondary source id lookup. Use GET /thesauri/allowed-lookup-source-id-names to retrieve the valid id-source names.',
+            path: '/lookup'
         },
         query: {
             operationId: 'thesaurus_query',
@@ -4472,11 +6538,23 @@ export const usersServiceConfig: ServiceConfig = {
             summary: 'Create user',
             description: 'Create user'
         },
+        filter: {
+            operationId: 'user_filter',
+            summary: 'Filter operation for users',
+            description: 'Lists users in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.',
+            path: '/filter'
+        },
         get: {
             operationId: 'user_get',
             summary: 'Get user',
             description: 'Get user with specific UUID.',
             path: '/{uuid}'
+        },
+        getAllowedLookupSourceIdNames: {
+            operationId: 'user_getAllowedLookupSourceIdNames',
+            summary: 'A list of allowed source-system names for source identifier lookup',
+            description: 'Get a list of allowed source-system names (id-sources) that can be used as \'idSource\' when calling GET /users/lookup.',
+            path: '/allowed-lookup-source-id-names'
         },
         getOrderings: {
             operationId: 'user_getOrderings',
@@ -4500,6 +6578,12 @@ export const usersServiceConfig: ServiceConfig = {
             summary: 'Lock the content',
             description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
             path: '/{uuid}/actions/lock'
+        },
+        lookup: {
+            operationId: 'user_lookup',
+            summary: 'Look up users by identifier',
+            description: 'Returns a single user matching a specific identifier. Provide \'idSource\' (id-source name) and \'value\' for primary/secondary source id lookup. Only primary and secondary source ids are resolved; other identifier types are not supported. Allowed \'idSource\' values can be retrieved from GET /users/allowed-lookup-source-id-names.',
+            path: '/lookup'
         },
         remove: {
             operationId: 'user_delete',
@@ -4534,350 +6618,32 @@ export const usersServiceConfig: ServiceConfig = {
     }
 }
 
-export const ethicalReviewsServiceConfig: ServiceConfig = {
-    basePath: '/ethical-reviews',
-    operations: {
-        create: {
-            operationId: 'ethicalReview_create',
-            summary: 'Create ethical review',
-            description: 'Create ethical review'
-        },
-        createNote: {
-            operationId: 'ethicalReview_createNote',
-            summary: 'Create note',
-            description: 'Create note and associate it with an ethical review',
-            path: '/{uuid}/notes'
-        },
-        get: {
-            operationId: 'ethicalReview_get',
-            summary: 'Get ethical review',
-            description: 'Get ethical review with specific UUID.',
-            path: '/{uuid}'
-        },
-        getAllowedClassifiedIdentifierTypes: {
-            operationId: 'ethicalReview_getAllowedClassifiedIdentifierTypes',
-            summary: 'A list of allowed classified identifier types',
-            description: 'Get a list of allowed classified identifier types that can be used for the \'identifiers.type\' attribute of ethical reviews',
-            path: '/allowed-classified-identifier-types'
-        },
-        getAllowedCustomDefinedFieldClassifications: {
-            operationId: 'ethicalReview_getAllowedCustomDefinedFieldClassifications',
-            summary: 'Get allowed classifications for the custom-defined field associated with the ethical review',
-            description: 'Get allowed classifications for the custom-defined field associated with the ethical review.',
-            path: '/allowed-custom-defined-field-values/{propertyName}/classifications'
-        },
-        getAllowedDescriptionTypes: {
-            operationId: 'ethicalReview_getAllowedDescriptionTypes',
-            summary: 'A list of allowed description types',
-            description: 'Get a list of allowed types for descriptions on ethical reviews',
-            path: '/allowed-description-types'
-        },
-        getAllowedDocumentTypes: {
-            operationId: 'ethicalReview_getAllowedDocumentTypes',
-            summary: 'A list of allowed document types',
-            description: 'Get a list of allowed types for documents on ethical reviews',
-            path: '/allowed-document-types'
-        },
-        getAllowedKeywordGroupConfigurationClassifications: {
-            operationId: 'ethicalReview_getAllowedKeywordGroupConfigurationClassifications',
-            summary: 'A list of allowed classifications for the specified keyword group',
-            description: 'Get a list of allowed classifications that can be used when submitting a specified keyword group.',
-            path: '/allowed-keyword-group-configurations/{id}/classifications'
-        },
-        getAllowedKeywordGroupConfigurations: {
-            operationId: 'ethicalReview_getAllowedKeywordGroupConfigurations',
-            summary: 'A list of keyword group configurations',
-            description: 'Get a list of allowed keyword group configurations that can be used when submitting keyword groups.',
-            path: '/allowed-keyword-group-configurations'
-        },
-        getAllowedLinkTypes: {
-            operationId: 'ethicalReview_getAllowedLinkTypes',
-            summary: 'A list of allowed link types',
-            description: 'Get a list of allowed link types on ethical reviews',
-            path: '/allowed-link-types'
-        },
-        getAllowedLocales: {
-            operationId: 'ethicalReview_getAllowedLocales',
-            summary: 'A list of allowed locales in localized strings',
-            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
-            path: '/allowed-locales'
-        },
-        getAllowedPersonsRoles: {
-            operationId: 'ethicalReview_getAllowedPersonsRoles',
-            summary: 'A list of allowed person roles',
-            description: 'Get a list of allowed roles for persons on ethical reviews',
-            path: '/allowed-persons-roles'
-        },
-        getAllowedTypes: {
-            operationId: 'ethicalReview_getAllowedTypes',
-            summary: 'A list of allowed ethical review types',
-            description: 'Get a list of allowed types that can be used for the \'type\' attribute of ethical reviews',
-            path: '/allowed-types'
-        },
-        getAllowedWorkflowSteps: {
-            operationId: 'ethicalReview_getAllowedWorkflowSteps',
-            summary: 'A list of allowed workflow steps',
-            description: 'Get a list of allowed workflow steps that can be used for the \'workflow\' attribute of ethical reviews',
-            path: '/allowed-workflow-steps'
-        },
-        getFile: {
-            operationId: 'ethicalReview_getFile',
-            summary: 'Get file from the ethical review',
-            description: 'Get file from the ethical review',
-            path: '/{uuid}/files/{fileId}'
-        },
-        getMilestones: {
-            operationId: 'ethicalReview_getMilestones',
-            summary: 'Get milestones for the ethical review',
-            description: 'Get milestones for the ethical review with the specified UUID.',
-            path: '/{uuid}/milestones'
-        },
-        getOrderings: {
-            operationId: 'ethicalReview_getOrderings',
-            summary: 'Lists available orderings',
-            description: 'Lists all orderings available to the ethical review endpoint. These values can be used by the order parameter.',
-            path: '/orderings'
-        },
-        list: {
-            operationId: 'ethicalReview_list',
-            summary: 'Lists all ethical reviews',
-            description: 'Lists all ethical reviews in the Pure instance. If you need to filter the ethical reviews returned, see the POST version which supports additional filtering.'
-        },
-        listDependents: {
-            operationId: 'ethicalReview_dependents',
-            summary: 'Lists all dependents to an ethical review',
-            description: 'Lists all dependents to an ethical review with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
-            path: '/{uuid}/dependents'
-        },
-        listNotes: {
-            operationId: 'ethicalReview_listNotes',
-            summary: 'Lists notes',
-            description: 'Lists notes associated with an ethical review ordered by date (nulls last)',
-            path: '/{uuid}/notes'
-        },
-        lock: {
-            operationId: 'ethicalReview_lock',
-            summary: 'Lock the content',
-            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
-            path: '/{uuid}/actions/lock'
-        },
-        query: {
-            operationId: 'ethicalReview_query',
-            summary: 'Query operation for ethical reviews',
-            description: 'Lists ethical reviews in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
-            path: '/search'
-        },
-        remove: {
-            operationId: 'ethicalReview_delete',
-            summary: 'Delete ethical review',
-            description: 'Delete ethical review with specific UUID.',
-            path: '/{uuid}'
-        },
-        unlock: {
-            operationId: 'ethicalReview_unlock',
-            summary: 'Unlock the content',
-            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
-            path: '/{uuid}/actions/unlock'
-        },
-        update: {
-            operationId: 'ethicalReview_update',
-            summary: 'Update ethical review',
-            description: 'Update ethical review with specific UUID.',
-            path: '/{uuid}'
-        },
-        uploadFile: {
-            operationId: 'ethicalReview_fileUploads',
-            summary: 'File upload endpoint',
-            description: 'Uploads a file for use in ethical reviews',
-            path: '/file-uploads'
-        }
-    }
-}
-
-export const milestonesServiceConfig: ServiceConfig = {
-    basePath: '/milestones',
-    operations: {
-        create: {
-            operationId: 'milestone_create',
-            summary: 'Create milestone',
-            description: 'Create milestone'
-        },
-        get: {
-            operationId: 'milestone_get',
-            summary: 'Get milestone',
-            description: 'Get milestone with specific UUID.',
-            path: '/{uuid}'
-        },
-        getAllowedAcademicRolesRelatedToApplications: {
-            operationId: 'milestone_getAllowedAcademicRolesRelatedToApplications',
-            summary: 'A list of allowed academic roles related to applications',
-            description: 'Get a list of allowed academic roles related to applications.',
-            path: '/application/allowed-academic-roles'
-        },
-        getAllowedAdministrativeRolesRelatedToApplications: {
-            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToApplications',
-            summary: 'A list of allowed administrative roles related to applications',
-            description: 'Get a list of allowed administrative roles related to applications.',
-            path: '/application/allowed-administrative-roles'
-        },
-        getAllowedAcademicRolesRelatedToAwards: {
-            operationId: 'milestone_getAllowedAcademicRolesRelatedToAwards',
-            summary: 'A list of allowed academic roles related to awards',
-            description: 'Get a list of allowed academic roles related to awards.',
-            path: '/award/allowed-academic-roles'
-        },
-        getAllowedAdministrativeRolesRelatedToAwards: {
-            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToAwards',
-            summary: 'A list of allowed administrative roles related to awards',
-            description: 'Get a list of allowed administrative roles related to awards.',
-            path: '/award/allowed-administrative-roles'
-        },
-        getAllowedAcademicRolesRelatedToContract: {
-            operationId: 'milestone_getAllowedAcademicRolesRelatedToContract',
-            summary: 'A list of allowed academic roles related to contracts',
-            description: 'Get a list of allowed academic roles related to contracts.',
-            path: '/contract/allowed-academic-roles'
-        },
-        getAllowedAdministrativeRolesRelatedToContract: {
-            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToContract',
-            summary: 'A list of allowed administrative roles related to contracts',
-            description: 'Get a list of allowed administrative roles related to contracts.',
-            path: '/contract/allowed-administrative-roles'
-        },
-        getAllowedAcademicRolesRelatedToEthicalReview: {
-            operationId: 'milestone_getAllowedAcademicRolesRelatedToEthicalReview',
-            summary: 'A list of allowed academic roles related to ethical reviews',
-            description: 'Get a list of allowed academic roles related to ethical reviews.',
-            path: '/ethical-review/allowed-academic-roles'
-        },
-        getAllowedAdministrativeRolesRelatedToEthicalReview: {
-            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToEthicalReview',
-            summary: 'A list of allowed administrative roles related to ethical reviews',
-            description: 'Get a list of allowed administrative roles related to ethical reviews.',
-            path: '/ethical-review/allowed-administrative-roles'
-        },
-        getAllowedAcademicRolesRelatedToProjects: {
-            operationId: 'milestone_getAllowedAcademicRolesRelatedToProjects',
-            summary: 'A list of allowed academic roles related to projects',
-            description: 'Get a list of allowed academic roles related to projects.',
-            path: '/project/allowed-academic-roles'
-        },
-        getAllowedAdministrativeRolesRelatedToProject: {
-            operationId: 'milestone_getAllowedAdministrativeRolesRelatedToProject',
-            summary: 'A list of allowed administrative roles related to projects',
-            description: 'Get a list of allowed administrative roles related to projects.',
-            path: '/project/allowed-administrative-roles'
-        },
-        getAllowedCategories: {
-            operationId: 'milestone_getAllowedCategories',
-            summary: 'A list of allowed categories',
-            description: 'Get a list of allowed categories for milestones',
-            path: '/allowed-categories'
-        },
-        getAllowedCompletionStates: {
-            operationId: 'milestone_getAllowedCompletionStates',
-            summary: 'A list of allowed completion states',
-            description: 'Get a list of allowed completion states for milestones',
-            path: '/allowed-completion-states'
-        },
-        getAllowedDocumentTypes: {
-            operationId: 'milestone_getAllowedDocumentTypes',
-            summary: 'A list of allowed document types',
-            description: 'Get a list of allowed types for documents on milestones',
-            path: '/allowed-document-types'
-        },
-        getAllowedLocales: {
-            operationId: 'milestone_getAllowedLocales',
-            summary: 'A list of allowed locales in localized strings',
-            description: 'Get a list of allowed locales that can be used when submitting localized string entities.',
-            path: '/allowed-locales'
-        },
-        getAllowedMilestoneStates: {
-            operationId: 'milestone_getAllowedMilestoneStates',
-            summary: 'A list of allowed milestone states',
-            description: 'Get a list of allowed milestone states for milestones',
-            path: '/allowed-milestone-states'
-        },
-        getFile: {
-            operationId: 'milestone_getFile',
-            summary: 'Get file from the milestone',
-            description: 'Get file from the milestone',
-            path: '/{uuid}/files/{fileId}'
-        },
-        getOrderings: {
-            operationId: 'milestone_getOrderings',
-            summary: 'Lists available orderings',
-            description: 'Lists all orderings available to the milestone endpoint. These values can be used by the order parameter.',
-            path: '/orderings'
-        },
-        list: {
-            operationId: 'milestone_list',
-            summary: 'Lists all milestones',
-            description: 'Lists all milestones in the Pure instance. If you need to filter the milestones returned, see the POST version which supports additional filtering.'
-        },
-        listDependents: {
-            operationId: 'milestone_dependents',
-            summary: 'Lists all dependents to a milestone',
-            description: 'Lists all dependents to a milestone with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.',
-            path: '/{uuid}/dependents'
-        },
-        lock: {
-            operationId: 'milestone_lock',
-            summary: 'Lock the content',
-            description: 'Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
-            path: '/{uuid}/actions/lock'
-        },
-        query: {
-            operationId: 'milestone_query',
-            summary: 'Query operation for milestones',
-            description: 'Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.',
-            path: '/search'
-        },
-        remove: {
-            operationId: 'milestone_delete',
-            summary: 'Delete milestone',
-            description: 'Delete milestone with specific UUID.',
-            path: '/{uuid}'
-        },
-        unlock: {
-            operationId: 'milestone_unlock',
-            summary: 'Unlock the content',
-            description: 'Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.',
-            path: '/{uuid}/actions/unlock'
-        },
-        update: {
-            operationId: 'milestone_update',
-            summary: 'Update milestone',
-            description: 'Update milestone with specific UUID.',
-            path: '/{uuid}'
-        },
-        uploadFile: {
-            operationId: 'milestone_fileUploads',
-            summary: 'File upload endpoint',
-            description: 'Uploads a file for use in milestones',
-            path: '/file-uploads'
-        }
-    }
-}
-
 export const serviceConfigRegistry = {
     activities: activitiesServiceConfig,
     authorCollaborations: authorCollaborationsServiceConfig,
     applications: applicationsServiceConfig,
     awards: awardsServiceConfig,
     classificationSchemes: classificationSchemesServiceConfig,
+    changes: changesServiceConfig,
     concepts: conceptsServiceConfig,
+    conferenceSeries: conferenceSeriesServiceConfig,
+    contracts: contractsServiceConfig,
+    courses: coursesServiceConfig,
     dataSets: dataSetsServiceConfig,
+    educations: educationsServiceConfig,
     equipment: equipmentServiceConfig,
-    events: eventsServiceConfig,
     ethicalReviews: ethicalReviewsServiceConfig,
+    events: eventsServiceConfig,
     externalOrganizations: externalOrganizationsServiceConfig,
     externalPersons: externalPersonsServiceConfig,
     fundingOpportunities: fundingOpportunitiesServiceConfig,
+    fingerprints: fingerprintsServiceConfig,
     impacts: impactsServiceConfig,
     journals: journalsServiceConfig,
+    keywordGroupConfigurations: keywordGroupConfigurationsServiceConfig,
     milestones: milestonesServiceConfig,
     organizations: organizationsServiceConfig,
+    personExpertises: personExpertisesServiceConfig,
     persons: personsServiceConfig,
     pressMedia: pressMediaServiceConfig,
     prizes: prizesServiceConfig,
@@ -4885,6 +6651,9 @@ export const serviceConfigRegistry = {
     publishers: publishersServiceConfig,
     researchOutputs: researchOutputsServiceConfig,
     roles: rolesServiceConfig,
+    semesters: semestersServiceConfig,
+    specializations: specializationsServiceConfig,
+    studentProjects: studentProjectsServiceConfig,
     studentTheses: studentThesesServiceConfig,
     thesauri: thesauriServiceConfig,
     users: usersServiceConfig
@@ -4901,12 +6670,7 @@ export interface InvokeOperationArgs {
     readonly config?: AxiosRequestConfig
 }
 
-type PureClientLike = Pick<PureClient, 
-    'get'
-    | 'post'
-    | 'put'
-    | 'delete'
->
+type PureClientLike = Pick<PureClient, 'get' | 'post'> & Partial<Pick<PureClient, 'put' | 'delete'>>
 
 export function resolveOperationPath(basePath: string, relativePath: string | undefined, params: PathParams = {}): string {
     const template = relativePath ?? ""
@@ -4944,8 +6708,14 @@ export async function invokeOperation<TResponse>(
         case 'post':
             return client.post(path, body, query, config) as Promise<TResponse>
         case 'put':
+            if (!client.put) {
+                throw new Error('The HTTP client does not implement PUT')
+            }
             return client.put(path, body, query, config) as Promise<TResponse>
         case 'delete':
+            if (!client.delete) {
+                throw new Error('The HTTP client does not implement DELETE')
+            }
             return client.delete(path, query, config) as Promise<TResponse>
         default:
             throw new Error(`Unsupported HTTP method ${metadata.method}`)
