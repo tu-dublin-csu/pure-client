@@ -1,0 +1,20 @@
+name: Remove stale npm next tag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remove-next-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+      - name: Remove next tag
+        run: npm dist-tag rm pure-client next
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PURE_NPM_TOKEN }}
