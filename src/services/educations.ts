@@ -311,7 +311,7 @@ export class EducationsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /educations/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'education_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'education_lookup'>> {
+    async lookup(params: OperationQuery<'education_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'education_lookup'>> {
         return invokeOperation<OperationResponse<'education_lookup'>>(
             this.client,
             this.basePath,

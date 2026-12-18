@@ -719,7 +719,7 @@ export class ExternalOrganizationsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /external-organizations/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'externalOrganization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'externalOrganization_lookup'>> {
+    async lookup(params: OperationQuery<'externalOrganization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'externalOrganization_lookup'>> {
         return invokeOperation<OperationResponse<'externalOrganization_lookup'>>(
             this.client,
             this.basePath,

@@ -670,7 +670,7 @@ export class PrizesService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /prizes/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'prize_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'prize_lookup'>> {
+    async lookup(params: OperationQuery<'prize_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'prize_lookup'>> {
         return invokeOperation<OperationResponse<'prize_lookup'>>(
             this.client,
             this.basePath,

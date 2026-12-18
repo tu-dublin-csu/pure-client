@@ -565,7 +565,7 @@ export class StudentThesesService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /student-theses/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'studentThesis_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'studentThesis_lookup'>> {
+    async lookup(params: OperationQuery<'studentThesis_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'studentThesis_lookup'>> {
         return invokeOperation<OperationResponse<'studentThesis_lookup'>>(
             this.client,
             this.basePath,

@@ -765,7 +765,7 @@ export class OrganizationsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /organizations/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'organization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'organization_lookup'>> {
+    async lookup(params: OperationQuery<'organization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'organization_lookup'>> {
         return invokeOperation<OperationResponse<'organization_lookup'>>(
             this.client,
             this.basePath,

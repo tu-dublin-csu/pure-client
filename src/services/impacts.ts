@@ -745,7 +745,7 @@ export class ImpactsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /impacts/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'impact_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'impact_lookup'>> {
+    async lookup(params: OperationQuery<'impact_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'impact_lookup'>> {
         return invokeOperation<OperationResponse<'impact_lookup'>>(
             this.client,
             this.basePath,

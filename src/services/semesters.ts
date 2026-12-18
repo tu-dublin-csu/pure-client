@@ -186,7 +186,7 @@ export class SemestersService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /semesters/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'semester_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'semester_lookup'>> {
+    async lookup(params: OperationQuery<'semester_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'semester_lookup'>> {
         return invokeOperation<OperationResponse<'semester_lookup'>>(
             this.client,
             this.basePath,

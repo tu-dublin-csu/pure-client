@@ -508,7 +508,7 @@ export class EthicalReviewsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /ethical-reviews/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'ethicalReview_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'ethicalReview_lookup'>> {
+    async lookup(params: OperationQuery<'ethicalReview_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'ethicalReview_lookup'>> {
         return invokeOperation<OperationResponse<'ethicalReview_lookup'>>(
             this.client,
             this.basePath,

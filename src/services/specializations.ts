@@ -186,7 +186,7 @@ export class SpecializationsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /specializations/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'specialization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'specialization_lookup'>> {
+    async lookup(params: OperationQuery<'specialization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'specialization_lookup'>> {
         return invokeOperation<OperationResponse<'specialization_lookup'>>(
             this.client,
             this.basePath,

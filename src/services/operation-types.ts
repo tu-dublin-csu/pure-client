@@ -26,19 +26,23 @@ export type OperationPathParams<Id extends OperationId> = operations[Id] extends
     : Record<never, never>
 
 export type OperationQuery<Id extends OperationId> = operations[Id] extends {
-    parameters: { query: infer Query }
+    parameters: { query?: infer Query }
 }
-    ? Query
+    ? NonNullable<Query>
     : Record<never, never>
+
+type SuccessResponseKey<Responses> = Extract<keyof Responses, SuccessStatusKey>
+
+type ResponseContent<Response> = ContentValue<Response> extends never
+    ? void
+    : ContentValue<Response>
 
 export type OperationResponse<Id extends OperationId> = operations[Id] extends {
     responses: infer Responses
 }
-    ? Extract<keyof Responses, SuccessStatusKey> extends infer Status
-        ? Status extends keyof Responses
-            ? ContentValue<Responses[Status]> extends never
-                ? void
-                : ContentValue<Responses[Status]>
+    ? [SuccessResponseKey<Responses>] extends [never]
+        ? Responses extends { default: infer DefaultResponse }
+            ? ResponseContent<DefaultResponse>
             : void
-        : void
+        : ResponseContent<Responses[SuccessResponseKey<Responses>]>
     : void

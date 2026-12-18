@@ -291,7 +291,7 @@ export class AuthorCollaborationsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /author-collaborations/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'authorCollaboration_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'authorCollaboration_lookup'>> {
+    async lookup(params: OperationQuery<'authorCollaboration_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'authorCollaboration_lookup'>> {
         return invokeOperation<OperationResponse<'authorCollaboration_lookup'>>(
             this.client,
             this.basePath,

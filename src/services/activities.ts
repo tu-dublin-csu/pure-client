@@ -886,7 +886,7 @@ export class ActivitiesService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /activities/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'activity_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'activity_lookup'>> {
+    async lookup(params: OperationQuery<'activity_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'activity_lookup'>> {
         return invokeOperation<OperationResponse<'activity_lookup'>>(
             this.client,
             this.basePath,

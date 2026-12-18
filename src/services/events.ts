@@ -544,7 +544,7 @@ export class EventsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /events/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'event_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'event_lookup'>> {
+    async lookup(params: OperationQuery<'event_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'event_lookup'>> {
         return invokeOperation<OperationResponse<'event_lookup'>>(
             this.client,
             this.basePath,

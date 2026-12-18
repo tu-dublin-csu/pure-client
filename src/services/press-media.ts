@@ -552,7 +552,7 @@ export class PressMediaService {
      * @param params Required query parameters: idSource - string. Id-source name, as returned by GET /pressmedia/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'pressMedia_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'pressMedia_lookup'>> {
+    async lookup(params: OperationQuery<'pressMedia_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'pressMedia_lookup'>> {
         return invokeOperation<OperationResponse<'pressMedia_lookup'>>(
             this.client,
             this.basePath,

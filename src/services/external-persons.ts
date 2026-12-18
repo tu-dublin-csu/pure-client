@@ -601,7 +601,7 @@ export class ExternalPersonsService {
      * @param params Required query parameters: idSource - string. Id-source name. Allowed values can be retrieved from GET /external-persons/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'externalPerson_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'externalPerson_lookup'>> {
+    async lookup(params: OperationQuery<'externalPerson_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'externalPerson_lookup'>> {
         return invokeOperation<OperationResponse<'externalPerson_lookup'>>(
             this.client,
             this.basePath,

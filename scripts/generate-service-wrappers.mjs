@@ -55,6 +55,12 @@ $&`
         existing = withImports
     }
 
+    for (const { name, operationId } of operations) {
+        const synchronized = syncRequiredQueryParameter(existing, name, operationId)
+        if (synchronized !== existing) changedImports = true
+        existing = synchronized
+    }
+
     const missing = operations.filter(({ name }) => !existing.includes(`this.operations.${name}`))
 
     if (missing.length === 0) {
@@ -127,7 +133,8 @@ function generateMethod(name, operationId) {
     }
 
     if (queryParameters.length > 0) {
-        args.push(`params?: OperationQuery<'${operationId}'>`)
+        const optional = queryParameters.some((parameter) => parameter.required) ? '' : '?'
+        args.push(`params${optional}: OperationQuery<'${operationId}'>`)
     }
 
     args.push('config?: AxiosRequestConfig')
@@ -184,4 +191,23 @@ function pruneOperationTypeImports(content) {
 
 function normalizeEndOfFile(content) {
     return `${content.trimEnd()}\n`
+}
+
+function syncRequiredQueryParameter(content, name, operationId) {
+    const operation = operationsById.get(operationId)
+    if (!operation) return content
+
+    const hasRequiredQuery = operation.parameters.some(
+        (parameter) => parameter.in === 'query' && parameter.required
+    )
+    if (!hasRequiredQuery) return content
+
+    const methodPattern = new RegExp(
+        `(async ${name}\\b[\\s\\S]*?params)\\?:( OperationQuery<'${escapeRegExp(operationId)}'>)`
+    )
+    return content.replace(methodPattern, '$1:$2')
+}
+
+function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }

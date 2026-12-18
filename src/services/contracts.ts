@@ -510,7 +510,7 @@ export class ContractsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /contracts/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'contract_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'contract_lookup'>> {
+    async lookup(params: OperationQuery<'contract_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'contract_lookup'>> {
         return invokeOperation<OperationResponse<'contract_lookup'>>(
             this.client,
             this.basePath,

@@ -4,8 +4,9 @@ import path from 'path'
 import { parse } from 'yaml'
 
 import { operationMetadata, type OperationMetadata } from '../../src/generated/operation-map'
+import type { PersonsService } from '../../src/services/persons'
 import { serviceConfigRegistry } from '../../src/services/service-config'
-import type { OperationResponse } from '../../src/services/operation-types'
+import type { OperationQuery, OperationResponse } from '../../src/services/operation-types'
 
 type OpenApiOperation = {
     operationId?: string
@@ -42,6 +43,29 @@ describe('OpenAPI contract coverage', () => {
         const responseIsNever: IsNever<OperationResponse<'activity_list'>> = false
 
         expect(responseIsNever).toBe(false)
+    })
+
+    it('preserves optional query objects and default-only upload responses', () => {
+        const changeQuery: OperationQuery<'changes_getChanges'> = { size: 1 }
+        type IsNever<Value> = [Value] extends [never] ? true : false
+        const uploadResponseIsNever: IsNever<OperationResponse<'course_fileUploads'>> = false
+
+        expect(changeQuery.size).toBe(1)
+        expect(uploadResponseIsNever).toBe(false)
+    })
+
+    it('requires query parameters mandated by the contract', () => {
+        type LookupArgument = Parameters<PersonsService['lookup']>[0]
+        type LookupParams = NonNullable<LookupArgument>
+        type HasRequiredIdSource = LookupParams extends { idSource: infer IdSource }
+            ? undefined extends IdSource
+                ? false
+                : true
+            : false
+        type ArgumentIsRequired = undefined extends LookupArgument ? false : true
+        const lookupHasRequiredIdSource: HasRequiredIdSource & ArgumentIsRequired = true
+
+        expect(lookupHasRequiredIdSource).toBe(true)
     })
 
     it('exposes every configured operation through a service method', () => {

@@ -135,7 +135,7 @@ export class ConceptsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /concepts/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'concept_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'concept_lookup'>> {
+    async lookup(params: OperationQuery<'concept_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'concept_lookup'>> {
         return invokeOperation<OperationResponse<'concept_lookup'>>(
             this.client,
             this.basePath,

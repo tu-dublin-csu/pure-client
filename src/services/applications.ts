@@ -864,7 +864,7 @@ export class ApplicationsService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /applications/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'application_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'application_lookup'>> {
+    async lookup(params: OperationQuery<'application_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'application_lookup'>> {
         return invokeOperation<OperationResponse<'application_lookup'>>(
             this.client,
             this.basePath,

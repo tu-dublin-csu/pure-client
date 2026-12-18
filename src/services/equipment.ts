@@ -638,7 +638,7 @@ export class EquipmentService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /equipment/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'equipment_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'equipment_lookup'>> {
+    async lookup(params: OperationQuery<'equipment_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'equipment_lookup'>> {
         return invokeOperation<OperationResponse<'equipment_lookup'>>(
             this.client,
             this.basePath,

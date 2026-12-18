@@ -1239,7 +1239,7 @@ export class PersonsService {
      * @param params Required query parameters: idSource - string. Id-source name. Allowed values can be retrieved from GET /persons/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'person_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'person_lookup'>> {
+    async lookup(params: OperationQuery<'person_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'person_lookup'>> {
         return invokeOperation<OperationResponse<'person_lookup'>>(
             this.client,
             this.basePath,

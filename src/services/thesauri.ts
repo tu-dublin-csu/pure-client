@@ -121,7 +121,7 @@ export class ThesauriService {
      * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /thesauri/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
      * @param config Axios request configuration overrides.
      */
-    async lookup(params?: OperationQuery<'thesaurus_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'thesaurus_lookup'>> {
+    async lookup(params: OperationQuery<'thesaurus_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'thesaurus_lookup'>> {
         return invokeOperation<OperationResponse<'thesaurus_lookup'>>(
             this.client,
             this.basePath,
