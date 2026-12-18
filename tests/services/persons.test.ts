@@ -187,7 +187,7 @@ describe('PersonsService', () => {
 
         client.get.mockResolvedValueOnce(supervisees)
         expect(await service.listSupervisees(uuid)).toBe(supervisees)
-        expect(client.get).toHaveBeenCalledWith(`${basePath}/${uuid}/supervisees`, undefined, undefined)
+        expect(client.get).toHaveBeenCalledWith(`${basePath}/${uuid}/supervisee`, undefined, undefined)
     })
 
     it('retrieves orderings', async () => {
@@ -258,22 +258,22 @@ describe('PersonsService', () => {
         expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-nationalities`, undefined, undefined)
 
         expect(await service.getAllowedPersonOrganizationAssociationsEmailTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations/email-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations-email-types`, undefined, undefined)
 
         expect(await service.getAllowedPersonOrganizationAssociationsEmploymentTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations/employment-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations-employment-types`, undefined, undefined)
 
         expect(await service.getAllowedPersonOrganizationAssociationsJobTitles()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations/job-titles`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations-job-titles`, undefined, undefined)
 
         expect(await service.getAllowedPersonOrganizationAssociationsPhoneNumberTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations/phone-number-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations-phonenumber-types`, undefined, undefined)
 
         expect(await service.getAllowedPersonOrganizationAssociationsSupervisorRoles()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations/supervisor-roles`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations-supervisor-roles`, undefined, undefined)
 
         expect(await service.getAllowedPersonOrganizationAssociationsWebAddressTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations/web-address-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-person-organization-associations-webaddress-types`, undefined, undefined)
 
         expect(await service.getAllowedPrivateAddressCountries()).toBe(classification)
         expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-private-address-countries`, undefined, undefined)
@@ -285,13 +285,13 @@ describe('PersonsService', () => {
         expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-profile-photo-types`, undefined, undefined)
 
         expect(await service.getAllowedStaffOrganizationAssociationsContractTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-staff-organization-associations/contract-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-staff-organization-associations-contract-types`, undefined, undefined)
 
         expect(await service.getAllowedStaffOrganizationAssociationsStaffTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-staff-organization-associations/staff-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-staff-organization-associations-staff-types`, undefined, undefined)
 
         expect(await service.getAllowedStudentOrganizationAssociationsAttendanceStatus()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-student-organization-associations/attendance-status`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-student-organization-associations-attendance-status-types`, undefined, undefined)
 
         expect(await service.getAllowedStudentAssociationsEmploymentTypes()).toBe(classification)
         expect(client.get).toHaveBeenLastCalledWith(
@@ -325,7 +325,7 @@ describe('PersonsService', () => {
         expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-titles-types`, undefined, undefined)
 
         expect(await service.getAllowedVisitingScholarAssociationsEmploymentTypes()).toBe(classification)
-        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-visiting-scholar-associations/employment-types`, undefined, undefined)
+        expect(client.get).toHaveBeenLastCalledWith(`${basePath}/allowed-visiting-scholar-organization-associations-employment-types`, undefined, undefined)
     })
 
     it('retrieves keyword, locale, metric and workflow metadata', async () => {

@@ -4391,37 +4391,37 @@ export const personsServiceConfig: ServiceConfig = {
             operationId: 'person_getAllowedPersonOrganizationAssociationsEmailTypes',
             summary: 'A list of allowed email types',
             description: 'Get a list of allowed email types for person organization associations on persons',
-            path: '/allowed-person-organization-associations/email-types'
+            path: '/allowed-person-organization-associations-email-types'
         },
         getAllowedPersonOrganizationAssociationsEmploymentTypes: {
             operationId: 'person_getAllowedPersonOrganizationAssociationsEmploymentTypes',
             summary: 'A list of allowed employment types',
             description: 'Get a list of allowed employment types for person organization associations on persons',
-            path: '/allowed-person-organization-associations/employment-types'
+            path: '/allowed-person-organization-associations-employment-types'
         },
         getAllowedPersonOrganizationAssociationsJobTitles: {
             operationId: 'person_getAllowedPersonOrganizationAssociationsJobTitles',
             summary: 'A list of allowed job titles',
             description: 'Get a list of allowed job titles for person organization associations on persons',
-            path: '/allowed-person-organization-associations/job-titles'
+            path: '/allowed-person-organization-associations-job-titles'
         },
         getAllowedPersonOrganizationAssociationsPhoneNumberTypes: {
             operationId: 'person_getAllowedPersonOrganizationAssociationsPhoneNumberTypes',
             summary: 'A list of allowed phone number types',
             description: 'Get a list of allowed phone numbers types for person organization associations on persons',
-            path: '/allowed-person-organization-associations/phone-number-types'
+            path: '/allowed-person-organization-associations-phonenumber-types'
         },
         getAllowedPersonOrganizationAssociationsSupervisorRoles: {
             operationId: 'person_getAllowedPersonOrganizationAssociationsSupervisorRoles',
             summary: 'A list of allowed supervisor roles',
             description: 'Get a list of allowed supervisor roles for person organization associations on persons',
-            path: '/allowed-person-organization-associations/supervisor-roles'
+            path: '/allowed-person-organization-associations-supervisor-roles'
         },
         getAllowedPersonOrganizationAssociationsWebAddressTypes: {
             operationId: 'person_getAllowedPersonOrganizationAssociationsWebAddressTypes',
             summary: 'A list of allowed web address types',
             description: 'Get a list of allowed web address types for person organization associations on persons',
-            path: '/allowed-person-organization-associations/web-address-types'
+            path: '/allowed-person-organization-associations-webaddress-types'
         },
         getAllowedPrivateAddressCountries: {
             operationId: 'person_getAllowedPrivateAddressCountries',
@@ -4445,13 +4445,13 @@ export const personsServiceConfig: ServiceConfig = {
             operationId: 'person_getAllowedStaffOrganizationAssociationsContractTypes',
             summary: 'A list of allowed contract types',
             description: 'Get a list of allowed contract types for staff organization associations on persons',
-            path: '/allowed-staff-organization-associations/contract-types'
+            path: '/allowed-staff-organization-associations-contract-types'
         },
         getAllowedStaffOrganizationAssociationsStaffTypes: {
             operationId: 'person_getAllowedStaffOrganizationAssociationsStaffTypes',
             summary: 'A list of allowed staff types',
             description: 'Get a list of allowed staff types for staff organization associations on persons',
-            path: '/allowed-staff-organization-associations/staff-types'
+            path: '/allowed-staff-organization-associations-staff-types'
         },
         getAllowedStudentAssociationsEmploymentTypes: {
             operationId: 'person_getAllowedStudentAssociationsEmploymentTypes',
@@ -4463,7 +4463,7 @@ export const personsServiceConfig: ServiceConfig = {
             operationId: 'person_getAllowedStudentOrganizationAssociationsAttendanceStatus',
             summary: 'A list of allowed student attendance status types',
             description: 'Get a list of allowed student attendance status types for student organization associations on persons',
-            path: '/allowed-student-organization-associations/attendance-status'
+            path: '/allowed-student-organization-associations-attendance-status-types'
         },
         getAllowedStudentOrganizationAssociationsGetStudentCountryOfDomiciles: {
             operationId: 'person_getAllowedStudentOrganizationAssociationsGetStudentCountryOfDomiciles',
@@ -4493,7 +4493,7 @@ export const personsServiceConfig: ServiceConfig = {
             operationId: 'person_getAllowedVisitingScholarAssociationsEmploymentTypes',
             summary: 'A list of allowed employment types',
             description: 'Get a list of allowed employment types for visiting scholar organization associations on persons',
-            path: '/allowed-visiting-scholar-associations/employment-types'
+            path: '/allowed-visiting-scholar-organization-associations-employment-types'
         },
         getAllowedWorkflowSteps: {
             operationId: 'person_getAllowedWorkflowSteps',
@@ -4564,7 +4564,7 @@ export const personsServiceConfig: ServiceConfig = {
             operationId: 'person_supervisee',
             summary: 'person supervisees',
             description: 'Find supervisees of a person by their specific UUID.',
-            path: '/{uuid}/supervisees'
+            path: '/{uuid}/supervisee'
         },
         lock: {
             operationId: 'person_lock',

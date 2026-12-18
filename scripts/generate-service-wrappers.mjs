@@ -140,7 +140,7 @@ function generateMethod(name, operationId) {
 
     const formattedArgs = formatArguments(args)
     const docs = operation.deprecated
-        ? `    /** @deprecated Use the corresponding filter operation instead. */\n`
+        ? `    /** @deprecated */\n`
         : ''
 
     return `${docs}    async ${name}(${formattedArgs}): Promise<OperationResponse<'${operationId}'>> {

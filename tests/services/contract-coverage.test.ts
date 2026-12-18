@@ -5,6 +5,7 @@ import { parse } from 'yaml'
 
 import { operationMetadata, type OperationMetadata } from '../../src/generated/operation-map'
 import { serviceConfigRegistry } from '../../src/services/service-config'
+import type { OperationResponse } from '../../src/services/operation-types'
 
 type OpenApiOperation = {
     operationId?: string
@@ -36,12 +37,23 @@ describe('OpenAPI contract coverage', () => {
         }
     })
 
+    it('derives success response types from generated operation status keys', () => {
+        type IsNever<Value> = [Value] extends [never] ? true : false
+        const responseIsNever: IsNever<OperationResponse<'activity_list'>> = false
+
+        expect(responseIsNever).toBe(false)
+    })
+
     it('exposes every configured operation through a service method', () => {
         const configuredOperationIds = new Set<string>()
 
         for (const [serviceName, config] of Object.entries(serviceConfigRegistry)) {
-            for (const { operationId } of Object.values(config.operations)) {
+            for (const { operationId, path: configuredPath } of Object.values(config.operations)) {
+                const metadata = operationMetadata[operationId] as OperationMetadata
+
                 configuredOperationIds.add(operationId)
+                expect(config.basePath).toBe(metadata.basePath)
+                expect(configuredPath).toBe(metadata.path)
             }
 
             const fileName = serviceName.replace(/([A-Z])/g, '-$1').toLowerCase() + '.ts'

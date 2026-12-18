@@ -67,7 +67,7 @@ export class OrganizationsService {
      *
      * DEPRECATED - use the POST /filter endpoint instead. Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
      *
-     * @deprecated Use the corresponding filter operation instead.
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -452,7 +452,7 @@ export class OrganizationsService {
      *
      * DEPRECATED - use 'allowed-photo-types' - Get a list of allowed classified photo types that can be used for the 'photos.type' attribute of organizations
      *
-     * @deprecated Use the corresponding filter operation instead.
+     * @deprecated
      *
      * @param config Axios request configuration overrides.
      */

@@ -88,11 +88,11 @@ function extractOperations(serviceBlock) {
     }
 
     const operationsBlock = serviceBlock.slice(braceStart + 1, endIndex)
-    const operationRegex = /(\w+):\s*{[^}]*?method:\s*'([^']+)'/g
+    const operationRegex = /(\w+):\s*{/g
     let match
 
     while ((match = operationRegex.exec(operationsBlock)) !== null) {
-        operations.push({ key: match[1], method: match[2] })
+        operations.push({ key: match[1] })
     }
 
     return operations
@@ -179,8 +179,8 @@ if (missingServiceOperations.length === 0) {
             console.log(`${service}: ${operations.join(', ')}`)
         }
     }
+}
 
-    if (missingOperationIds.length || unusedOperationIds.length || missingServiceOperations.length) {
-        process.exitCode = 1
-    }
+if (missingOperationIds.length || unusedOperationIds.length || missingServiceOperations.length) {
+    process.exitCode = 1
 }

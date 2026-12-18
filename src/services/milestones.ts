@@ -60,7 +60,7 @@ export class MilestonesService {
      *
      * DEPRECATED - use the POST /filter endpoint instead. Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
      *
-     * @deprecated Use the corresponding filter operation instead.
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -295,7 +295,7 @@ export class MilestonesService {
      *
      * DEPRECATED - The 'milestoneState' attribute is calculated by Pure and is read-only. This endpoint lists the milestone states returned by Pure, but they cannot be used for writing milestones.
      *
-     * @deprecated Use the corresponding filter operation instead.
+     * @deprecated
      *
      * @param config Axios request configuration overrides.
      */

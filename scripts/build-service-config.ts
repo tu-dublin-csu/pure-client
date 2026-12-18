@@ -161,28 +161,6 @@ const SUFFIX_ALIASES: Record<string, string | Record<string, string>> = {
     update_roles_for_user: 'updateRoles'
 }
 
-const PATH_OVERRIDES: Record<string, string> = {
-    person_supervisee: '/{uuid}/supervisees',
-    person_getAllowedPersonOrganizationAssociationsEmailTypes: '/allowed-person-organization-associations/email-types',
-    person_getAllowedPersonOrganizationAssociationsEmploymentTypes:
-        '/allowed-person-organization-associations/employment-types',
-    person_getAllowedPersonOrganizationAssociationsJobTitles: '/allowed-person-organization-associations/job-titles',
-    person_getAllowedPersonOrganizationAssociationsPhoneNumberTypes:
-        '/allowed-person-organization-associations/phone-number-types',
-    person_getAllowedPersonOrganizationAssociationsSupervisorRoles:
-        '/allowed-person-organization-associations/supervisor-roles',
-    person_getAllowedPersonOrganizationAssociationsWebAddressTypes:
-        '/allowed-person-organization-associations/web-address-types',
-    person_getAllowedStaffOrganizationAssociationsContractTypes:
-        '/allowed-staff-organization-associations/contract-types',
-    person_getAllowedStaffOrganizationAssociationsStaffTypes:
-        '/allowed-staff-organization-associations/staff-types',
-    person_getAllowedStudentOrganizationAssociationsAttendanceStatus:
-        '/allowed-student-organization-associations/attendance-status',
-    person_getAllowedVisitingScholarAssociationsEmploymentTypes:
-        '/allowed-visiting-scholar-associations/employment-types'
-}
-
 const openApiPath = path.resolve('openapi/openapi.yaml')
 const serviceConfigPath = path.resolve('src/services/service-config.ts')
 
@@ -347,8 +325,7 @@ for (const [operationId, meta] of operationsById.entries()) {
     }
 
     const operationName = extractOperationName(lookup.serviceName, operationId, lookup.matchedPrefix)
-    const overridePath = PATH_OVERRIDES[operationId]
-    const relativePath = overridePath ?? createRelativePath(service.basePath, meta.path)
+    const relativePath = createRelativePath(service.basePath, meta.path)
 
     if (service.operations.has(operationName)) {
         throw new Error(
@@ -768,7 +745,7 @@ function buildDocComment(details: ServiceOperation, methodParameters: MethodPara
         if (sanitizedSummary || sanitizedDescription) {
             lines.push(' *')
         }
-        lines.push(' * @deprecated Use the corresponding filter operation instead.')
+        lines.push(' * @deprecated')
     }
 
     if (paramLines.length > 0) {

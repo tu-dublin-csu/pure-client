@@ -7,6 +7,7 @@ type ContentValue<T> = T extends { content: infer Content }
     : never
 
 type SuccessStatus = 200 | 201 | 202 | 204
+type SuccessStatusKey = SuccessStatus | `${SuccessStatus}`
 
 export type OperationBody<Id extends OperationId> = operations[Id] extends {
     requestBody: infer RequestBody
@@ -33,7 +34,7 @@ export type OperationQuery<Id extends OperationId> = operations[Id] extends {
 export type OperationResponse<Id extends OperationId> = operations[Id] extends {
     responses: infer Responses
 }
-    ? Extract<keyof Responses, `${SuccessStatus}`> extends infer Status
+    ? Extract<keyof Responses, SuccessStatusKey> extends infer Status
         ? Status extends keyof Responses
             ? ContentValue<Responses[Status]> extends never
                 ? void
