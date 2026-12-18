@@ -3,6 +3,11 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, pressMediaServiceConfig } from './service-config'
 
 export type PressMedia = components['schemas']['PressMedia']
@@ -56,9 +61,11 @@ export class PressMediaService {
     }
 
     /**
-     * Query operation for Press/Media content
+     * DEPRECATED - use '/filter' - Query operation for Press/Media content
      *
-     * Lists Press/Media content in the Pure instance that matches the provided query. similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists Press/Media content in the Pure instance that matches the provided query. similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -503,5 +510,54 @@ export class PressMediaService {
      */
     async getOrderings(config?: AxiosRequestConfig): Promise<OrderingsList> {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, { config })
+    }
+    /**
+     * Filter operation for Press/Media content
+     *
+     * Lists Press/Media content in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'pressMedia_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'pressMedia_filter'>> {
+        return invokeOperation<OperationResponse<'pressMedia_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /pressmedia/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'pressMedia_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'pressMedia_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up press/media by identifier
+     *
+     * Returns a single press/media matching a specific identifier. Provide 'idSource' (an id-source name as returned by GET /pressmedia/allowed-lookup-source-id-names) and 'value' for primary/secondary source id lookup.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name, as returned by GET /pressmedia/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'pressMedia_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'pressMedia_lookup'>> {
+        return invokeOperation<OperationResponse<'pressMedia_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

@@ -3,6 +3,10 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, thesauriServiceConfig } from './service-config'
 
 export type Thesaurus = components['schemas']['Thesaurus']
@@ -92,5 +96,37 @@ export class ThesauriService {
      */
     async getOrderings(config?: AxiosRequestConfig): Promise<OrderingsList> {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, { config })
+    }
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /thesauri/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'thesaurus_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'thesaurus_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up thesauri by identifier
+     *
+     * Returns a single thesaurus matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /thesauri/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /thesauri/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'thesaurus_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'thesaurus_lookup'>> {
+        return invokeOperation<OperationResponse<'thesaurus_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

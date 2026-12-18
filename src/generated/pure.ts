@@ -408,6 +408,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/activities/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /activities/lookup.
+         */
+        get: operations["activity_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/activities/allowed-membership-person-roles": {
         parameters: {
             query?: never;
@@ -608,6 +628,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/activities/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for activities
+         * @description Lists activities in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["activity_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/activities/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up activities by identifier
+         * @description Returns a single activity matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /activities/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["activity_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/activities/orderings": {
         parameters: {
             query?: never;
@@ -638,8 +698,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for activities
-         * @description Lists activities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for activities
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists activities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["activity_query"];
         delete?: never;
@@ -710,6 +771,26 @@ export interface paths {
          * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
          */
         post: operations["activity_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/activities/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to a activity
+         * @description Lists all dependents to a activity with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["activity_dependents"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1108,6 +1189,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/applications/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /applications/lookup.
+         */
+        get: operations["application_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/applications/allowed-nature-types": {
         parameters: {
             query?: never;
@@ -1268,6 +1369,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/applications/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for applications
+         * @description Lists applications in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["application_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/applications/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up applications by identifier
+         * @description Returns a single application matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /applications/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["application_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/applications/orderings": {
         parameters: {
             query?: never;
@@ -1298,8 +1439,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for applications
-         * @description Lists applications in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for applications
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists applications in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["application_query"];
         delete?: never;
@@ -1572,6 +1714,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/author-collaborations/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /author-collaborations/lookup.
+         */
+        get: operations["authorCollaboration_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/author-collaborations/allowed-workflow-steps": {
         parameters: {
             query?: never;
@@ -1584,6 +1746,46 @@ export interface paths {
          * @description Get a list of allowed workflow steps that can be used for the 'workflow' attribute of author collaboration
          */
         get: operations["authorCollaborations_getAllowedWorkflowSteps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/author-collaborations/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for author collaborations
+         * @description Lists author collaborations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["authorCollaboration_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/author-collaborations/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up author collaborations by identifier
+         * @description Returns a single author collaboration matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /author-collaborations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["authorCollaboration_lookup"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1622,8 +1824,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for author-collaborations
-         * @description Lists author-collaborations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for author-collaborations
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists author-collaborations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["authorCollaborations_query"];
         delete?: never;
@@ -2028,6 +2231,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/awards/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /awards/lookup.
+         */
+        get: operations["award_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/awards/allowed-nature-types": {
         parameters: {
             query?: never;
@@ -2188,6 +2411,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/awards/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for awards
+         * @description Lists awards in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["award_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/awards/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up awards by identifier
+         * @description Returns a single award matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /awards/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["award_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/awards/orderings": {
         parameters: {
             query?: never;
@@ -2218,8 +2481,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for awards
-         * @description Lists awards in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for awards
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists awards in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["award_query"];
         delete?: never;
@@ -2424,6 +2688,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/awards/{uuid}/fingerprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the fingerprints for the award
+         * @description Get the fingerprints for the award with the specified UUID.
+         */
+        get: operations["award_getFingerprints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/awards/{uuid}/milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List award milestones on an award
+         * @description List award milestones on an award.
+         */
+        get: operations["award_getMilestones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/awards/{uuid}/notes": {
         parameters: {
             query?: never;
@@ -2441,6 +2745,66 @@ export interface paths {
          * @description Create note and associate it with the award
          */
         put: operations["award_createNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/changes/allowed-operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed operations
+         * @description Get a list of valid operations that can be used for filtering.
+         */
+        get: operations["changes_getAllowedOperations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/changes/allowed-system-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed system names
+         * @description Get a list of valid system names that can be used for filtering.
+         */
+        get: operations["changes_getAllowedSystemNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/changes/{tokenOrDate}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get changes
+         * @description Start with a UTC date (yyyy-MM-dd) or date and time (yyyy-MM-dd_HH-mm-ss). Start dates older than 30 days are rejected by default. Process the returned changes, then pass the resumptionToken from each response as tokenOrDate to continue. Continue while moreChanges is true; otherwise save the token and poll with it later. The size parameter is a maximum, so use moreChanges rather than the item count to decide whether to continue. Response timestamps include the Pure installation's configured timezone offset.
+         */
+        get: operations["changes_getChanges"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -2512,6 +2876,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/classification-schemes/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /classification-schemes/lookup.
+         */
+        get: operations["classificationScheme_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/classification-schemes/allowed-type-classifications": {
         parameters: {
             query?: never;
@@ -2524,6 +2908,46 @@ export interface paths {
          * @description Get a list of allowed types that can be used for the 'typeClassification' attribute of classification scheme
          */
         get: operations["classificationScheme_getAllowedTypeClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/classification-schemes/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for classification schemes
+         * @description Lists classification schemes in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["classificationScheme_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/classification-schemes/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up classification schemes by identifier
+         * @description Returns a single classification scheme matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /classification-schemes/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["classificationScheme_lookup"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2640,6 +3064,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/concepts/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /concepts/lookup.
+         */
+        get: operations["concept_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/concepts/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for concepts
+         * @description Lists concepts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["concept_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/concepts/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up concepts by identifier
+         * @description Returns a single concept matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /concepts/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["concept_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/concepts/search": {
         parameters: {
             query?: never;
@@ -2650,8 +3134,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for concept
-         * @description Lists concept in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for concept
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists concept in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["concept_query"];
         delete?: never;
@@ -2673,6 +3158,1597 @@ export interface paths {
          */
         get: operations["concept_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all conference series
+         * @description Lists all conference series in the Pure instance. If you need to filter the conference series returned, see the POST version which supports additional filtering.
+         */
+        get: operations["conferenceSeries_list"];
+        /**
+         * Create conference series
+         * @description Create conference series
+         */
+        put: operations["conferenceSeries_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/allowed-keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of keyword group configurations
+         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
+         */
+        get: operations["conferenceSeries_getAllowedKeywordGroupConfigurations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/allowed-keyword-group-configurations/{id}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the specified keyword group
+         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
+         */
+        get: operations["conferenceSeries_getAllowedKeywordGroupConfigurationClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["conferenceSeries_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /conference-series/lookup.
+         */
+        get: operations["conferenceSeries_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/allowed-metric-collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed metric collections
+         * @description Get a list of metric collections allowed on conference series
+         */
+        get: operations["conferenceSeries_getAllowedMetricCollections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the type property
+         * @description Get a list of classifications that can be used when submitting a type.
+         */
+        get: operations["conferenceSeries_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for conference series
+         * @description Lists conference series in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["conferenceSeries_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up conference series by identifier
+         * @description Returns a single conference series matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /conference-series/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["conferenceSeries_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the conference series endpoint. These values can be used by the order parameter when listing conference series.
+         */
+        get: operations["conferenceSeries_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for conference series
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists conference series in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["conferenceSeries_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get conference series
+         * @description Get conference series with specific UUID.
+         */
+        get: operations["conferenceSeries_get"];
+        /**
+         * Update conference series
+         * @description Update conference series with specific UUID.
+         */
+        put: operations["conferenceSeries_update"];
+        post?: never;
+        /**
+         * Delete conference series
+         * @description Delete conference series with specific UUID.
+         */
+        delete: operations["conferenceSeries_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["conferenceSeries_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["conferenceSeries_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to the conference series
+         * @description Lists all dependents to the conference series with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["conferenceSeries_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/{uuid}/metrics/{collection-id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists metrics with collection id
+         * @description Lists metrics from a specific metrics collection that associated with a conference series.
+         */
+        get: operations["conferenceSeries_listMetricsFromCollection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conference-series/{uuid}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists notes
+         * @description Lists notes associated with a conferenceSeries ordered by date (nulls last)
+         */
+        get: operations["conferenceSeries_listNotes"];
+        /**
+         * Create note
+         * @description Create note and associate it with a conferenceSeries
+         */
+        put: operations["conferenceSeries_createNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all contracts
+         * @description Lists all contracts in the Pure instance. If you need to filter the contracts returned, see the POST version which supports additional filtering.
+         */
+        get: operations["contract_list"];
+        /**
+         * Create contract
+         * @description Create contract
+         */
+        put: operations["contract_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-classified-identifier-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classified identifier types
+         * @description Get a list of allowed classified identifier types that can be used for the 'identifiers.type' attribute of contracts
+         */
+        get: operations["contract_getAllowedClassifiedIdentifierTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-collaborator-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed contract collaborator types
+         * @description Get a list of allowed collaborator types that can be used for the 'type' attribute of contracts.collaborators
+         */
+        get: operations["contract_getAllowedCollaboratorTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-description-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed description types
+         * @description Get a list of classifications that can be used when submitting a description.
+         */
+        get: operations["contract_getAllowedDescriptionTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-document-licenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document licenses
+         * @description Get a list of allowed license types for documents on activities
+         */
+        get: operations["contract_getAllowedDocumentLicenses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document types
+         * @description Get a list of allowed license types that can be used for the 'documents.type' attribute of contracts
+         */
+        get: operations["contract_getAllowedDocumentTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-document-version-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document version types
+         * @description Get a list of allowed version types for documents on contract
+         */
+        get: operations["contract_getAllowedDocumentVersionTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of keyword group configurations
+         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
+         */
+        get: operations["contract_getAllowedKeywordGroupConfigurations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-keyword-group-configurations/{id}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the specified keyword group
+         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
+         */
+        get: operations["contract_getAllowedKeywordGroupConfigurationClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-link-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed link types
+         * @description Get a list of allowed link types that can be used for the 'links.linkType' attribute of contracts
+         */
+        get: operations["contract_getAllowedLinkTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["contract_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /contracts/lookup.
+         */
+        get: operations["contract_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-nature-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed nature types
+         * @description Get a list of allowed nature types that can be used for the 'natureTypes' attribute of contracts
+         */
+        get: operations["contract_getAllowedNatureTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-persons-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed person roles
+         * @description Get a list of allowed person roles that can be used for the 'persons.role' attribute of the contract.
+         */
+        get: operations["contract_getAllowedPersonsRoles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed reply values
+         * @description Get a list of allowed replies that can be used for the 'reply' attribute of contracts
+         */
+        get: operations["contract_getAllowedReplies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-requirements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed requirement values
+         * @description Get a list of allowed requirements that can be used for the 'requirement' attribute of contracts
+         */
+        get: operations["contract_getAllowedRequirements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed contract types
+         * @description Get a list of allowed types that can be used for the 'type' attribute of contracts
+         */
+        get: operations["contract_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/allowed-workflow-steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed workflow steps
+         * @description Get a list of allowed workflow steps that can be used for the 'workflow' attribute of contracts
+         */
+        get: operations["contract_getAllowedWorkflowSteps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/file-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload file for a specific contract
+         * @description Uploads file for the contract
+         */
+        put: operations["contract_fileUploads"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for contracts
+         * @description Lists contracts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["contract_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up contracts by identifier
+         * @description Returns a single contract matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /contracts/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["contract_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the contracts endpoint. These values can be used by the order parameter when listing contracts.
+         */
+        get: operations["contract_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for contracts
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists contracts in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["contract_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get contract
+         * @description Get contract with specific UUID.
+         */
+        get: operations["contract_get"];
+        /**
+         * Update contract
+         * @description Update contract with specific UUID.
+         */
+        put: operations["contract_update"];
+        post?: never;
+        /**
+         * Delete contract
+         * @description Delete contract with specific UUID.
+         */
+        delete: operations["contract_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["contract_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["contract_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to a contract
+         * @description Lists all dependents to a contract with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["contract_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}/files/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get file from the contract
+         * @description Get file from the contract
+         */
+        get: operations["contract_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}/milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List contract milestones on an contract
+         * @description List contract milestones on an contract.
+         */
+        get: operations["contract_getMilestones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{uuid}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists notes
+         * @description Lists notes associated with a student thesis ordered by date (nulls last)
+         */
+        get: operations["contract_listNotes"];
+        /**
+         * Create note
+         * @description Create note and associate it with a student thesis
+         */
+        put: operations["contract_createNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all courses
+         * @description Lists all courses in the Pure instance. If you need to filter the courses returned, see the POST version which supports additional filtering.
+         */
+        get: operations["course_list"];
+        /**
+         * Create course
+         * @description Create course
+         */
+        put: operations["course_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-classified-identifier-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classified identifier types
+         * @description Get a list of allowed classified identifier types that can be used for the 'identifiers.type' attribute of courses
+         */
+        get: operations["course_getAllowedClassifiedIdentifierTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-course-file-access-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed access types for course files
+         * @description Get a list of allowed course files access types on course
+         */
+        get: operations["course_getAllowedCourseFileAccessTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-course-file-license-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed license types for course files
+         * @description Get a list of allowed course files license types on course
+         */
+        get: operations["course_getAllowedCourseFileLicenseTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-course-file-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed file types for course files
+         * @description Get a list of allowed course file types on course
+         */
+        get: operations["course_getAllowedCourseFileTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-course-occurrence-lecturer-role-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed role types for course lecturers on a given course occurrence
+         * @description Get a list of allowed lecturer role types on course occurrence
+         */
+        get: operations["course_getAllowedCourseOccurrenceLecturerRoleTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-course-occurrence-semester-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed semester types for course occurrences
+         * @description Get a list of allowed course occurrence semester types on course
+         */
+        get: operations["course_getAllowedCourseOccurrenceSemesterTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-credit-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed credit types
+         * @description Get a list of allowed credit types on courses
+         */
+        get: operations["course_getAllowedCreditTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-custom-defined-field-values/{propertyName}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get allowed classifications for the custom-defined field associated with the course
+         * @description Get allowed classifications for the custom-defined field associated with the course.
+         */
+        get: operations["course_getAllowedCustomDefinedFieldClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-description-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed description types
+         * @description Get a list of allowed types for descriptions on courses
+         */
+        get: operations["course_getAllowedDescriptionTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-formats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed formats
+         * @description Get a list of allowed formats on courses
+         */
+        get: operations["course_getAllowedFormats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-image-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed image types
+         * @description Get a list of allowed image types that can be used for the 'images.type' attribute of courses
+         */
+        get: operations["course_getAllowedImageTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of keyword group configurations
+         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
+         */
+        get: operations["course_getAllowedKeywordGroupConfigurations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-keyword-group-configurations/{id}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the specified keyword group
+         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
+         */
+        get: operations["course_getAllowedKeywordGroupConfigurationClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-languages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed languages
+         * @description Get a list of allowed languages on courses
+         */
+        get: operations["course_getAllowedLanguages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed levels
+         * @description Get a list of allowed levels on courses
+         */
+        get: operations["course_getAllowedLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-link-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed link types
+         * @description Get a list of allowed link types that can be used for the 'links.linkType' attribute of courses
+         */
+        get: operations["course_getAllowedLinkTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["course_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /courses/lookup.
+         */
+        get: operations["course_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed course types
+         * @description Get a list of allowed types that can be used for the 'type' attribute of courses
+         */
+        get: operations["course_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/allowed-workflow-steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed workflow steps in localized strings
+         * @description Get a list of allowed workflow steps.
+         */
+        get: operations["course_getAllowedWorkflowSteps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/file-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload file to a specific course
+         * @description Uploads file for the course
+         */
+        put: operations["course_fileUploads"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for courses
+         * @description Lists courses in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["course_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up courses by identifier
+         * @description Returns a single course matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /courses/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["course_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for courses
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists courses in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["course_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get course
+         * @description Get course with specific UUID.
+         */
+        get: operations["course_get"];
+        /**
+         * Update courses
+         * @description Update courses with specific UUID.
+         */
+        put: operations["course_update"];
+        post?: never;
+        /**
+         * Delete course
+         * @description Delete course with specific UUID.
+         */
+        delete: operations["course_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["course_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["course_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/{uuid}/files/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get file from the course
+         * @description Get file from the course
+         */
+        get: operations["course_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/courses/{uuid}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists notes
+         * @description Lists notes associated with a course ordered by date (nulls last)
+         */
+        get: operations["course_listNotes"];
+        /**
+         * Create note
+         * @description Create note and associate it with a course
+         */
+        put: operations["course_createNote"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3004,6 +5080,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/data-sets/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /data-sets/lookup.
+         */
+        get: operations["dataSet_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/data-sets/allowed-nature-types": {
         parameters: {
             query?: never;
@@ -3144,6 +5240,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/data-sets/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for data sets
+         * @description Lists data sets in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["dataSet_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/data-sets/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up data sets by identifier
+         * @description Returns a single data set matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /data-sets/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["dataSet_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/data-sets/search": {
         parameters: {
             query?: never;
@@ -3154,8 +5290,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for data sets
-         * @description Lists data sets in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for data sets
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists data sets in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["dataSet_query"];
         delete?: never;
@@ -3232,6 +5369,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/data-sets/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to a  data set
+         * @description Lists all dependents to a data set with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["dataSet_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/data-sets/{uuid}/files/{fileId}": {
         parameters: {
             query?: never;
@@ -3269,6 +5426,363 @@ export interface paths {
          * @description Create note and associate it with a data set
          */
         put: operations["dataSet_createNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all educations
+         * @description Lists all educations in the Pure instance. If you need to filter the educations returned, see the POST version which supports additional filtering.
+         */
+        get: operations["education_list"];
+        /**
+         * Create education
+         * @description Create education
+         */
+        put: operations["education_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-education-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed funding classifications
+         * @description Get a list of allowed education types for property 'educationType' on educations
+         */
+        get: operations["education_getAllowedEducationTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of keyword group configurations
+         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
+         */
+        get: operations["education_getAllowedKeywordGroupConfigurations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-keyword-group-configurations/{id}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the specified keyword group
+         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
+         */
+        get: operations["education_getAllowedKeywordGroupConfigurationClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-link-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed link types
+         * @description Get a list of allowed link types that can be used for the 'links.linkType' attribute of education
+         */
+        get: operations["education_getAllowedLinkTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["education_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /educations/lookup.
+         */
+        get: operations["education_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed education types
+         * @description Get a list of allowed types that can be used for the 'type' attribute of education
+         */
+        get: operations["education_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for educations
+         * @description Lists educations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["education_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up educations by identifier
+         * @description Returns a single education matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /educations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["education_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the education endpoint. These values can be used by the order parameter.
+         */
+        get: operations["education_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for education
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists educations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["education_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get education
+         * @description Get education with specific UUID.
+         */
+        get: operations["education_get"];
+        /**
+         * Update education
+         * @description Update education with specific UUID.
+         */
+        put: operations["education_update"];
+        post?: never;
+        /**
+         * Delete education
+         * @description Delete education with specific UUID.
+         */
+        delete: operations["education_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["education_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["education_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to the education
+         * @description Lists all dependents to the education with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["education_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/educations/{uuid}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists notes
+         * @description Lists notes associated with an education ordered by date (nulls last)
+         */
+        get: operations["education_listNotes"];
+        /**
+         * Create note
+         * @description Create note and associate it with an education
+         */
+        put: operations["education_createNote"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3560,6 +6074,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/equipment/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /equipment/lookup.
+         */
+        get: operations["equipment_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/equipment/allowed-persons-roles": {
         parameters: {
             query?: never;
@@ -3680,6 +6214,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/equipment/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for equipment
+         * @description Lists equipment in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["equipment_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/equipment/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up equipment by identifier
+         * @description Returns a single equipment matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /equipment/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["equipment_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/equipment/search": {
         parameters: {
             query?: never;
@@ -3690,8 +6264,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for equipment
-         * @description Lists equipment in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for equipment
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists equipment in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["equipment_query"];
         delete?: never;
@@ -3768,6 +6343,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/equipment/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to a piece of equipment
+         * @description Lists all dependents to a piece of equipment with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["equipment_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/equipment/{uuid}/files/{fileId}": {
         parameters: {
             query?: never;
@@ -3780,6 +6375,26 @@ export interface paths {
          * @description Get file from the equipment
          */
         get: operations["equipment_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/equipment/{uuid}/fingerprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the fingerprints for the equipment
+         * @description Get the fingerprints for the equipment with the specified UUID.
+         */
+        get: operations["equipment_getFingerprints"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3805,6 +6420,523 @@ export interface paths {
          * @description Create note and associate it with the equipment
          */
         put: operations["equipment_createNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all ethicalReviews
+         * @description Lists all ethicalReviews in the Pure instance. If you need to filter the ethicalReviews returned, see the POST version which supports additional filtering.
+         */
+        get: operations["ethicalReview_list"];
+        /**
+         * Create ethicalReview
+         * @description Create ethicalReview
+         */
+        put: operations["ethicalReview_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-classified-identifier-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classified identifier types
+         * @description Get a list of allowed classified identifier types that can be used for the 'identifiers.type' attribute of ethical reviews
+         */
+        get: operations["ethicalReview_getAllowedClassifiedIdentifierTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-custom-defined-field-values/{propertyName}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get allowed classifications for the custom-defined field associated with the project
+         * @description Get allowed classifications for the custom-defined field associated with the project.
+         */
+        get: operations["ethicalReview_getAllowedCustomDefinedFieldClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-description-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed description types
+         * @description Get a list of allowed types for descriptions on ethical reviews
+         */
+        get: operations["ethicalReview_getAllowedDescriptionTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document types
+         * @description Get a list of allowed license types that can be used for the 'documents.type' attribute of ethicalReviews
+         */
+        get: operations["ethicalReview_getAllowedDocumentTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of keyword group configurations
+         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
+         */
+        get: operations["ethicalReview_getAllowedKeywordGroupConfigurations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-keyword-group-configurations/{id}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the specified keyword group
+         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
+         */
+        get: operations["ethicalReview_getAllowedKeywordGroupConfigurationClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-link-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed link types
+         * @description Get a list of allowed link types on ethical reviews
+         */
+        get: operations["ethicalReview_getAllowedLinkTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["ethicalReview_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /ethical-reviews/lookup.
+         */
+        get: operations["ethicalReview_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-persons-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed person roles
+         * @description Get a list of allowed person roles that can be used for the 'persons.role' attribute of the ethical review.
+         */
+        get: operations["ethicalReview_getAllowedPersonsRoles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed ethical review types
+         * @description Get a list of allowed types that can be used for the 'type' attribute of ethical review
+         */
+        get: operations["ethicalReview_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/allowed-workflow-steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed workflow steps
+         * @description Get a list of allowed workflow steps that can be used for the 'workflow' attribute of ethicalReviews
+         */
+        get: operations["ethicalReview_getAllowedWorkflowSteps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/file-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload file for a specific ethicalReview
+         * @description Uploads file for the ethicalReview
+         */
+        put: operations["ethicalReview_fileUploads"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for ethical reviews
+         * @description Lists ethical reviews in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["ethicalReview_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up ethical reviews by identifier
+         * @description Returns a single ethical review matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /ethical-reviews/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["ethicalReview_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the ethicalReviews endpoint. These values can be used by the order parameter when listing ethicalReviews.
+         */
+        get: operations["ethicalReview_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for ethicalReviews
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists ethicalReviews in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["ethicalReview_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get ethicalReview
+         * @description Get ethicalReview with specific UUID.
+         */
+        get: operations["ethicalReview_get"];
+        /**
+         * Update ethicalReview
+         * @description Update ethicalReview with specific UUID.
+         */
+        put: operations["ethicalReview_update"];
+        post?: never;
+        /**
+         * Delete ethicalReview
+         * @description Delete ethicalReview with specific UUID.
+         */
+        delete: operations["ethicalReview_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["ethicalReview_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["ethicalReview_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to an ethical review
+         * @description Lists all dependents to an ethical review with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["ethicalReview_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}/files/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get file from the ethicalReview
+         * @description Get file from the ethicalReview
+         */
+        get: operations["ethicalReview_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}/milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List milestones on an ethical review
+         * @description List milestones on an ethical review.
+         */
+        get: operations["ethicalReview_getMilestones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ethical-reviews/{uuid}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists notes
+         * @description Lists notes associated with an ethicalReview ordered by date (nulls last)
+         */
+        get: operations["ethicalReview_listNotes"];
+        /**
+         * Create note
+         * @description Create note and associate it with the ethicalReview
+         */
+        put: operations["ethicalReview_createNote"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3976,6 +7108,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/events/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /events/lookup.
+         */
+        get: operations["event_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/events/allowed-subdivision": {
         parameters: {
             query?: never;
@@ -4096,6 +7248,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/events/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for events
+         * @description Lists events in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["event_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/events/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up events by identifier
+         * @description Returns a single event matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /events/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["event_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/events/orderings": {
         parameters: {
             query?: never;
@@ -4126,8 +7318,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for events
-         * @description Lists events in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for events
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists events in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["events_query"];
         delete?: never;
@@ -4198,6 +7391,26 @@ export interface paths {
          * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
          */
         post: operations["event_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/events/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to an event
+         * @description Lists all dependents to an event with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["event_dependents"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4476,6 +7689,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/external-organizations/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /external-organizations/lookup.
+         */
+        get: operations["externalOrganization_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/external-organizations/allowed-nature-types": {
         parameters: {
             query?: never;
@@ -4616,6 +7849,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/external-organizations/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for external organizations
+         * @description Lists external organizations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["externalOrganization_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/external-organizations/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up external organizations by identifier
+         * @description Returns a single external organization matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /external-organizations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["externalOrganization_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/external-organizations/merge": {
         parameters: {
             query?: never;
@@ -4686,8 +7959,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for external organizations
-         * @description Lists external organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for external organizations
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists external organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["externalOrganization_query"];
         delete?: never;
@@ -4996,6 +8270,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/external-persons/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /external-persons/lookup.
+         */
+        get: operations["externalPerson_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/external-persons/allowed-types": {
         parameters: {
             query?: never;
@@ -5116,6 +8410,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/external-persons/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for external persons
+         * @description Lists external persons in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["externalPerson_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/external-persons/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up external persons by identifier
+         * @description Returns a single external person matching a specific identifier. Provide 'idSource' (id-source name) and 'value' for primary/secondary source id lookup. Allowed 'idSource' values can be retrieved from GET /external-persons/allowed-lookup-source-id-names.
+         */
+        get: operations["externalPerson_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/external-persons/orderings": {
         parameters: {
             query?: never;
@@ -5146,8 +8480,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for external persons
-         * @description Lists external persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for external persons
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists external persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["externalPerson_query"];
         delete?: never;
@@ -5305,6 +8640,87 @@ export interface paths {
          * @description Create note and associate it with an external person
          */
         put: operations["externalPerson_createNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fingerprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all fingerprints
+         * @description Lists all fingerprints in the Pure instance. If you need to filter the fingerprints returned, see the POST version which supports additional filtering.
+         */
+        get: operations["fingerprint_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fingerprints/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for fingerprints
+         * @description Lists fingerprints in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["fingerprint_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fingerprints/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for fingerprints
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists fingerprints in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, a JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["fingerprint_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fingerprints/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get fingerprint
+         * @description Get fingerprint with specific UUID.
+         */
+        get: operations["fingerprint_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -5516,6 +8932,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/funding-opportunities/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /funding-opportunities/lookup.
+         */
+        get: operations["fundingOpportunity_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/funding-opportunities/allowed-nature-types": {
         parameters: {
             query?: never;
@@ -5576,6 +9012,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/funding-opportunities/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for funding opportunities
+         * @description Lists funding opportunities in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["fundingOpportunity_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/funding-opportunities/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up funding opportunities by identifier
+         * @description Returns a single funding opportunity matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /funding-opportunities/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["fundingOpportunity_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/funding-opportunities/orderings": {
         parameters: {
             query?: never;
@@ -5606,8 +9082,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for funding opportunities
-         * @description Lists funding opportunities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for funding opportunities
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists funding opportunities in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["fundingOpportunity_query"];
         delete?: never;
@@ -6052,6 +9529,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/impacts/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /impacts/lookup.
+         */
+        get: operations["impact_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/impacts/allowed-persons-countries": {
         parameters: {
             query?: never;
@@ -6212,6 +9709,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/impacts/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for impacts
+         * @description Lists impacts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["impact_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/impacts/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up impacts by identifier
+         * @description Returns a single impact matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /impacts/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["impact_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/impacts/search": {
         parameters: {
             query?: never;
@@ -6222,8 +9759,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for impact
-         * @description Lists impact in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for impact
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists impact in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["impact_query"];
         delete?: never;
@@ -6532,6 +10070,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/journals/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /journals/lookup.
+         */
+        get: operations["journal_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/journals/allowed-metric-collections": {
         parameters: {
             query?: never;
@@ -6652,6 +10210,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/journals/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for journals
+         * @description Lists journals in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["journal_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/journals/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up journals by identifier
+         * @description Returns a single journal matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /journals/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["journal_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/journals/orderings": {
         parameters: {
             query?: never;
@@ -6682,8 +10280,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for journals
-         * @description Lists journals in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for journals
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists journals in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["journal_query"];
         delete?: never;
@@ -6848,6 +10447,752 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all keyword group configurations
+         * @description Lists all keyword group configurations in the Pure instance.
+         */
+        get: operations["keywordGroupConfiguration_list"];
+        /**
+         * Create keyword group configuration
+         * @description Create keyword group configuration
+         */
+        put: operations["keywordGroupConfiguration_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["keywordGroupConfiguration_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /keyword-group-configurations/lookup.
+         */
+        get: operations["keywordGroupConfiguration_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/allowed-relation-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A map of allowed relation types
+         * @description The map key is the target system name and the value is the list of possible values to assign to relation type. Apart from the allowed values here, relation type can also be set to null (see description of relationType on KeywordGroupConfiguration).
+         */
+        get: operations["keywordGroupConfiguration_getAllowedRelationTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/allowed-target-system-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed target system names
+         * @description Get a list of allowed target system names this keyword group configuration is associated with.
+         */
+        get: operations["keywordGroupConfiguration_getAllowedTargetSystemNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up keyword group configurations by identifier
+         * @description Returns a single keyword group configuration matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /keyword-group-configurations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["keywordGroupConfiguration_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get keyword group configuration
+         * @description Get keyword group configuration with specific UUID.
+         */
+        get: operations["keywordGroupConfiguration_get"];
+        /**
+         * Update keyword group configuration
+         * @description Update keyword group configuration with specific UUID.
+         */
+        put: operations["keywordGroupConfiguration_update"];
+        post?: never;
+        /**
+         * Delete keyword group configuration
+         * @description Delete keyword group configuration with specific UUID.
+         */
+        delete: operations["keywordGroupConfiguration_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["keywordGroupConfiguration_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/keyword-group-configurations/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["keywordGroupConfiguration_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all milestones
+         * @description Lists all milestones in the Pure instance. If you need to filter the milestones returned, see the POST version which supports additional filtering.
+         */
+        get: operations["milestone_list"];
+        /**
+         * Create milestone
+         * @description Create milestone
+         */
+        put: operations["milestone_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/allowed-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the category property
+         * @description Get a list of classifications that can be used when submitting a category.
+         */
+        get: operations["milestone_getAllowedCategories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/allowed-completion-states": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed completion states
+         * @description Get a list of allowed completion state types that can be used for the 'completionState' attribute of milestones
+         */
+        get: operations["milestone_getAllowedCompletionStates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/allowed-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document types
+         * @description Get a list of allowed license types that can be used for the 'documents.type' attribute of milestones
+         */
+        get: operations["milestone_getAllowedDocumentTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["milestone_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /milestones/lookup.
+         */
+        get: operations["milestone_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/allowed-milestone-states": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * DEPRECATED - A list of milestone states
+         * @deprecated
+         * @description DEPRECATED - The 'milestoneState' attribute is calculated by Pure and is read-only. This endpoint lists the milestone states returned by Pure, but they cannot be used for writing milestones.
+         */
+        get: operations["milestone_getAllowedMilestoneStates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/application/allowed-academic-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed academic roles for milestones which have a related application
+         * @description Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
+         */
+        get: operations["milestone_getAllowedAcademicRolesRelatedToApplications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/application/allowed-administrative-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed administrative roles for milestones which have a related application
+         * @description Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related application
+         */
+        get: operations["milestone_getAllowedAdministrativeRolesRelatedToApplications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/award/allowed-academic-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed academic roles for milestones which have a related award
+         * @description Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
+         */
+        get: operations["milestone_getAllowedAcademicRolesRelatedToAwards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/award/allowed-administrative-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed administrative roles for milestones which have a related award
+         * @description Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related award
+         */
+        get: operations["milestone_getAllowedAdministrativeRolesRelatedToAwards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/contract/allowed-academic-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed academic roles for milestones which have a related contract
+         * @description Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
+         */
+        get: operations["milestone_getAllowedAcademicRolesRelatedToContract"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/contract/allowed-administrative-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed administrative roles for milestones which have a related contract
+         * @description Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related contract
+         */
+        get: operations["milestone_getAllowedAdministrativeRolesRelatedToContract"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/ethical-review/allowed-academic-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed academic roles for milestones which have a related ethical review
+         * @description Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
+         */
+        get: operations["milestone_getAllowedAcademicRolesRelatedToEthicalReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/ethical-review/allowed-administrative-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed administrative roles for milestones which have a related ethical review
+         * @description Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related ethical review
+         */
+        get: operations["milestone_getAllowedAdministrativeRolesRelatedToEthicalReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/file-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload file for a specific milestone
+         * @description Uploads file for the milestone
+         */
+        put: operations["milestone_fileUploads"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for milestones
+         * @description Lists milestones in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["milestone_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up milestones by identifier
+         * @description Returns a single milestone matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /milestones/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["milestone_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the milestones endpoint. These values can be used by the order parameter when listing milestones.
+         */
+        get: operations["milestone_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/project/allowed-academic-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed academic roles for milestones which have a related project
+         * @description Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
+         */
+        get: operations["milestone_getAllowedAcademicRolesRelatedToProjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/project/allowed-administrative-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed administrative roles for milestones which have a related project
+         * @description Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related project
+         */
+        get: operations["milestone_getAllowedAdministrativeRolesRelatedToProject"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for milestones
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["milestone_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get milestone
+         * @description Get milestone with specific UUID.
+         */
+        get: operations["milestone_get"];
+        /**
+         * Update milestone
+         * @description Update milestone with specific UUID.
+         */
+        put: operations["milestone_update"];
+        post?: never;
+        /**
+         * Delete milestone
+         * @description Delete milestone with specific UUID.
+         */
+        delete: operations["milestone_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["milestone_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["milestone_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to a milestone
+         * @description Lists all dependents to a milestone with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["milestone_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/milestones/{uuid}/files/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get file from the milestone
+         * @description Get file from the milestone
+         */
+        get: operations["milestone_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organizations": {
         parameters: {
             query?: never;
@@ -6940,8 +11285,9 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A list of allowed classified identifier types
-         * @description Get a list of allowed classified photo types that can be used for the 'photos.type' attribute of organizations
+         * DEPRECATED - use 'allowed-photo-types' - A list of allowed classified identifier types
+         * @deprecated
+         * @description DEPRECATED - use 'allowed-photo-types' - Get a list of allowed classified photo types that can be used for the 'photos.type' attribute of organizations
          */
         get: operations["organization_getAllowedClassifiedImageTypes"];
         put?: never;
@@ -7104,6 +11450,26 @@ export interface paths {
          * @description Get a list of allowed locales that can be used when submitting localized string entities.
          */
         get: operations["organization_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /organizations/lookup.
+         */
+        get: operations["organization_getAllowedLookupSourceIdNames"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7332,6 +11698,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/organizations/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for organizations
+         * @description Lists organizations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["organization_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up organizations by identifier
+         * @description Returns a single organization matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /organizations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["organization_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organizations/orderings": {
         parameters: {
             query?: never;
@@ -7362,8 +11768,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for organizations
-         * @description Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for organizations
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["organization_query"];
         delete?: never;
@@ -7504,6 +11911,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/organizations/{uuid}/fingerprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the fingerprints for the organization
+         * @description Get the fingerprints for the organization with the specified UUID.
+         */
+        get: operations["organization_getFingerprints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organizations/{uuid}/notes": {
         parameters: {
             query?: never;
@@ -7523,6 +11950,179 @@ export interface paths {
         put: operations["organization_createNote"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all person expertises
+         * @description Lists all person expertises in the Pure instance. If you need to filter the person expertises returned, see the POST version which supports additional filtering.
+         */
+        get: operations["personExpertise_list"];
+        /**
+         * Create person expertise
+         * @description Create person expertise
+         */
+        put: operations["personExpertise_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/allowed-area-of-expertise-classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed area of expertise classifications
+         * @description Get a list of allowed area of expertise classifications that can be used for the 'allowedAreaOfExpertiseClassifications' attribute of person expertises
+         */
+        get: operations["personExpertise_getAllowedAreaOfExpertiseClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the type property
+         * @description Get a list of classifications that can be used when submitting a type.
+         */
+        get: operations["personExpertise_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/allowed-workflow-steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed workflow steps
+         * @description Get a list of allowed workflow steps that can be used for the 'workflow' attribute of person expertises
+         */
+        get: operations["personExpertise_getAllowedWorkflowSteps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for person expertises
+         * @description Lists person expertises in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["personExpertise_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the person expertises endpoint. These values can be used by the order parameter when listing person expertises.
+         */
+        get: operations["personExpertise_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for person expertises
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists person expertises in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["personExpertise_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person-expertises/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get person expertise
+         * @description Get person expertise with specific UUID.
+         */
+        get: operations["personExpertise_get"];
+        /**
+         * Update person expertise
+         * @description Update person expertise with specific UUID.
+         */
+        put: operations["personExpertise_update"];
+        post?: never;
+        /**
+         * Delete person expertise
+         * @description Delete person expertise with specific UUID.
+         */
+        delete: operations["personExpertise_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -7892,6 +12492,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/persons/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /persons/lookup.
+         */
+        get: operations["person_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/persons/allowed-main-research-areas": {
         parameters: {
             query?: never;
@@ -8100,8 +12720,9 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A list of allowed country classifications for private address
-         * @description Get a list of allowed country classifications for private address on persons
+         * DEPRECATED - use 'allowed-address-countries' - A list of allowed country classifications for private address
+         * @deprecated
+         * @description DEPRECATED - use 'allowed-address-countries' - Get a list of allowed country classifications for private address on persons
          */
         get: operations["person_getAllowedPrivateAddressCountries"];
         put?: never;
@@ -8432,6 +13053,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/persons/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for persons
+         * @description Lists persons in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["person_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/persons/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up persons by identifier
+         * @description Returns a single person matching a specific identifier. Provide 'idSource' (id-source name) and 'value' for primary/secondary source id lookup. Only primary and secondary source ids are resolved; other identifier types (e.g. ORCID) are not supported. Allowed 'idSource' values can be retrieved from GET /persons/allowed-lookup-source-id-names.
+         */
+        get: operations["person_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/persons/orderings": {
         parameters: {
             query?: never;
@@ -8462,8 +13123,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for persons
-         * @description Lists persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for persons
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["person_query"];
         delete?: never;
@@ -8596,6 +13258,26 @@ export interface paths {
          * @description Get file from the person
          */
         get: operations["person_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/persons/{uuid}/fingerprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the fingerprints for the person
+         * @description Get the fingerprints for the person with the specified UUID.
+         */
+        get: operations["person_getFingerprints"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8856,6 +13538,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/pressmedia/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /pressmedia/lookup.
+         */
+        get: operations["pressMedia_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/pressmedia/allowed-media-coverage-types": {
         parameters: {
             query?: never;
@@ -9036,6 +13738,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/pressmedia/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for Press/Media content
+         * @description Lists Press/Media content in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["pressMedia_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pressmedia/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up press/media by identifier
+         * @description Returns a single press/media matching a specific identifier. Provide 'idSource' (an id-source name as returned by GET /pressmedia/allowed-lookup-source-id-names) and 'value' for primary/secondary source id lookup.
+         */
+        get: operations["pressMedia_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/pressmedia/orderings": {
         parameters: {
             query?: never;
@@ -9066,8 +13808,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for Press/Media content
-         * @description Lists Press/Media content in the Pure instance that matches the provided query. similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for Press/Media content
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists Press/Media content in the Pure instance that matches the provided query. similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["pressmedia_query"];
         delete?: never;
@@ -9452,6 +14195,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/prizes/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /prizes/lookup.
+         */
+        get: operations["prize_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/prizes/allowed-receivers-of-prize-roles": {
         parameters: {
             query?: never;
@@ -9592,6 +14355,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/prizes/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for prizes
+         * @description Lists prizes in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["prize_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/prizes/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up prizes by identifier
+         * @description Returns a single prize matching a specific identifier.Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /prizes/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["prize_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/prizes/orderings": {
         parameters: {
             query?: never;
@@ -9622,8 +14425,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for prizes
-         * @description Lists prizes in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for prizes
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists prizes in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["prize_query"];
         delete?: never;
@@ -9694,6 +14498,26 @@ export interface paths {
          * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
          */
         post: operations["prize_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/prizes/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to a prize
+         * @description Lists all dependents to a prize with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["prize_dependents"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -10012,6 +14836,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/projects/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource'when calling GET /projects/lookup.
+         */
+        get: operations["project_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/projects/allowed-nature-types": {
         parameters: {
             query?: never;
@@ -10212,6 +15056,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/projects/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for projects
+         * @description Lists projects in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["project_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up projects by identifier
+         * @description Returns a single project matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /projects/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["project_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/projects/orderings": {
         parameters: {
             query?: never;
@@ -10242,8 +15126,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for projects
-         * @description Lists projects in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for projects
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists projects in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["project_query"];
         delete?: never;
@@ -10552,6 +15437,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/publishers/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /publishers/lookup.
+         */
+        get: operations["publisher_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/publishers/allowed-types": {
         parameters: {
             query?: never;
@@ -10652,6 +15557,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/publishers/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for publishers
+         * @description Lists publishers in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["publisher_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/publishers/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up publishers by identifier
+         * @description Returns a single publisher matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /publishers/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["publisher_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/publishers/orderings": {
         parameters: {
             query?: never;
@@ -10682,8 +15627,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for publishers
-         * @description Lists publishers in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for publishers
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists publishers in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["publisher_query"];
         delete?: never;
@@ -10840,11 +15786,7 @@ export interface paths {
          * @description Lists all research outputs in the Pure instance. If you need to filter the research outputs returned, see the POST version which supports additional filtering.
          */
         get: operations["researchOutput_list"];
-        /**
-         * Create research output
-         * @description Create research output
-         */
-        put: operations["researchOutput_create"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -11432,6 +16374,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/research-outputs/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /research-outputs/lookup.
+         */
+        get: operations["researchOutput_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/research-outputs/allowed-main-research-areas": {
         parameters: {
             query?: never;
@@ -11952,6 +16914,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/research-outputs/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for research outputs
+         * @description Lists research outputs in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["researchOutput_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/research-outputs/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up research outputs by identifier
+         * @description Returns a single research output matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /research-outputs/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["researchOutput_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/research-outputs/orderings": {
         parameters: {
             query?: never;
@@ -11982,8 +16984,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for research outputs
-         * @description Lists research outputs in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for research outputs
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists research outputs in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["researchOutput_query"];
         delete?: never;
@@ -12124,6 +17127,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/research-outputs/{uuid}/fingerprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the fingerprints for the research output
+         * @description Get the fingerprints for the research output with the specified UUID.
+         */
+        get: operations["researchOutput_getFingerprints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/research-outputs/{uuid}/metrics/{collection-id}": {
         parameters: {
             query?: never;
@@ -12201,6 +17224,1029 @@ export interface paths {
          */
         get: operations["role_get_assignable_role"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all semesters
+         * @description Lists all semesters in the Pure instance. If you need to filter the semesters returned, see the POST version which supports additional filtering.
+         */
+        get: operations["semester_list"];
+        /**
+         * Create semester
+         * @description Create semester
+         */
+        put: operations["semester_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["semester_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /semesters/lookup.
+         */
+        get: operations["semester_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for semesters
+         * @description Lists semesters in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["semester_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up semesters by identifier
+         * @description Returns a single semester matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /semesters/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["semester_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the semester endpoint. These values can be used by the order parameter.
+         */
+        get: operations["semester_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for semester
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists semesters in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["semester_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get semester
+         * @description Get semester with specific UUID.
+         */
+        get: operations["semester_get"];
+        /**
+         * Update semester
+         * @description Update semester with specific UUID.
+         */
+        put: operations["semester_update"];
+        post?: never;
+        /**
+         * Delete semester
+         * @description Delete semester with specific UUID.
+         */
+        delete: operations["semester_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["semester_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["semester_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/semesters/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to the semester
+         * @description Lists all dependents to the semester with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["semester_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all specializations
+         * @description Lists all specializations in the Pure instance. If you need to filter the specializations returned, see the POST version which supports additional filtering.
+         */
+        get: operations["specialization_list"];
+        /**
+         * Create specialization
+         * @description Create specialization
+         */
+        put: operations["specialization_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["specialization_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /specializations/lookup.
+         */
+        get: operations["specialization_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for specializations
+         * @description Lists specializations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["specialization_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up specializations by identifier
+         * @description Returns a single specialization matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /specializations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["specialization_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the specialization endpoint. These values can be used by the order parameter.
+         */
+        get: operations["specialization_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for specialization
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists specializations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["specialization_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get specialization
+         * @description Get specialization with specific UUID.
+         */
+        get: operations["specialization_get"];
+        /**
+         * Update specialization
+         * @description Update specialization with specific UUID.
+         */
+        put: operations["specialization_update"];
+        post?: never;
+        /**
+         * Delete specialization
+         * @description Delete specialization with specific UUID.
+         */
+        delete: operations["specialization_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["specialization_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["specialization_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/specializations/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to the specialization
+         * @description Lists all dependents to the specialization with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["specialization_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all student projects
+         * @description Lists all student projects in the Pure instance. If you need to filter the student projects returned, see the POST version which supports additional filtering.
+         */
+        get: operations["studentProject_list"];
+        /**
+         * Create student project
+         * @description Create student project
+         */
+        put: operations["studentProject_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-appendix-document-licenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document licenses
+         * @description Get a list of allowed document licenses for student projects
+         */
+        get: operations["studentProject_getAllowedAppendixDocumentLicenses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-appendix-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document types
+         * @description Get a list of allowed types for documents on student projects
+         */
+        get: operations["studentProject_getAllowedAppendixDocumentTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-campuses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed campuses
+         * @description Get a list of allowed campuses on student projects
+         */
+        get: operations["studentProject_getAllowedCampuses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-document-licenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document licenses
+         * @description Get a list of allowed document licenses for student projects
+         */
+        get: operations["studentProject_getAllowedDocumentLicenses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed document types
+         * @description Get a list of allowed types for documents on student projects
+         */
+        get: operations["studentProject_getAllowedDocumentTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-external-collaborator-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed external collaborator rules
+         * @description Get a list of allowed external collaborator rules for the 'externalCollaborators' property on student projects
+         */
+        get: operations["studentProject_getAllowedExternalCollaboratorRoles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed groups
+         * @description Get a list of allowed groups on student projects
+         */
+        get: operations["studentProject_getAllowedGroups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-image-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed image types
+         * @description Get a list of allowed image types that can be used for the 'images.type' attribute of activities
+         */
+        get: operations["studentProject_getAllowedImageTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-keyword-group-configurations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of keyword group configurations
+         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
+         */
+        get: operations["studentProject_getAllowedKeywordGroupConfigurations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-keyword-group-configurations/{id}/classifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed classifications for the specified keyword group
+         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
+         */
+        get: operations["studentProject_getAllowedKeywordGroupConfigurationClassifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-languages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed languages
+         * @description Get a list of allowed languages on student projects
+         */
+        get: operations["studentProject_getAllowedLanguages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-link-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed link types
+         * @description Get a list of allowed link types that can be used for the 'links.linkType' attribute of student project
+         */
+        get: operations["studentProject_getAllowedLinkTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-locales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed locales in localized strings
+         * @description Get a list of allowed locales that can be used when submitting localized string entities.
+         */
+        get: operations["studentProject_getAllowedLocales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-supervisor-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed supervisor types
+         * @description Get a list of allowed supervisor types on student projects
+         */
+        get: operations["studentProject_getAllowedSupervisorTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed student project types
+         * @description Get a list of allowed types that can be used for the 'type' attribute of student project
+         */
+        get: operations["studentProject_getAllowedTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/allowed-workflow-steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed workflow steps in localized strings
+         * @description Get a list of allowed workflow steps.
+         */
+        get: operations["studentProject_getAllowedWorkflowSteps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/file-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload file to a specific student project
+         * @description Uploads file for the student project
+         */
+        put: operations["studentProject_fileUploads"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for student projects
+         * @description Lists student projects in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["studentProject_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/orderings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists available orderings
+         * @description Lists all orderings available to the student project endpoint. These values can be used by the order parameter.
+         */
+        get: operations["studentProject_getOrderings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * DEPRECATED - use '/filter' - Query operation for student project
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists student projects in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         */
+        post: operations["studentProject_query"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/{uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get student project
+         * @description Get student project with specific UUID.
+         */
+        get: operations["studentProject_get"];
+        /**
+         * Update student project
+         * @description Update student project with specific UUID.
+         */
+        put: operations["studentProject_update"];
+        post?: never;
+        /**
+         * Delete student project
+         * @description Delete student project with specific UUID.
+         */
+        delete: operations["studentProject_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/{uuid}/actions/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lock the content
+         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["studentProject_lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/{uuid}/actions/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlock the content
+         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
+         */
+        post: operations["studentProject_unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/{uuid}/dependents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all dependents to the student project
+         * @description Lists all dependents to the student project with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+         */
+        get: operations["studentProject_dependents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/{uuid}/files/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get file from the student project
+         * @description Get file from the student project
+         */
+        get: operations["studentProject_getFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-projects/{uuid}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists notes
+         * @description Lists notes associated with an student project ordered by date (nulls last)
+         */
+        get: operations["studentProject_listNotes"];
+        /**
+         * Create note
+         * @description Create note and associate it with an student project
+         */
+        put: operations["studentProject_createNote"];
         post?: never;
         delete?: never;
         options?: never;
@@ -12492,6 +18538,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/student-theses/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /student-theses/lookup.
+         */
+        get: operations["studentThesis_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/student-theses/allowed-supervisor-roles": {
         parameters: {
             query?: never;
@@ -12572,6 +18638,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/student-theses/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for student theses
+         * @description Lists student theses in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["studentThesis_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/student-theses/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up student theses by identifier
+         * @description Returns a single student thesis matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /student-theses/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["studentThesis_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/student-theses/orderings": {
         parameters: {
             query?: never;
@@ -12602,8 +18708,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Query operation for student theses
-         * @description Lists student theses in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+         * DEPRECATED - use '/filter' - Query operation for student theses
+         * @deprecated
+         * @description DEPRECATED - use the POST /filter endpoint instead. Lists student theses in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
          */
         post: operations["studentThesis_query"];
         delete?: never;
@@ -12784,6 +18891,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/thesauri/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /thesauri/lookup.
+         */
+        get: operations["thesaurus_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/thesauri/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up thesauri by identifier
+         * @description Returns a single thesaurus matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /thesauri/allowed-lookup-source-id-names to retrieve the valid id-source names.
+         */
+        get: operations["thesaurus_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/thesauri/orderings": {
         parameters: {
             query?: never;
@@ -12861,6 +19008,66 @@ export interface paths {
          * @description Create user
          */
         put: operations["user_create"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/allowed-lookup-source-id-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list of allowed source-system names for source identifier lookup
+         * @description Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /users/lookup.
+         */
+        get: operations["user_getAllowedLookupSourceIdNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/filter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Filter operation for users
+         * @description Lists users in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+         */
+        post: operations["user_filter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up users by identifier
+         * @description Returns a single user matching a specific identifier. Provide 'idSource' (id-source name) and 'value' for primary/secondary source id lookup. Only primary and secondary source ids are resolved; other identifier types are not supported. Allowed 'idSource' values can be retrieved from GET /users/allowed-lookup-source-id-names.
+         */
+        get: operations["user_lookup"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -13000,973 +19207,10 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/awards/{uuid}/milestones": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get milestones for the award
-         * @description Get milestones for the award with the specified UUID.
-         */
-        get: operations["award_getMilestones"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists all ethical reviews
-         * @description Lists all ethical reviews in the Pure instance. If you need to filter the ethical reviews returned, see the POST version which supports additional filtering.
-         */
-        get: operations["ethicalReview_list"];
-        /**
-         * Create ethical review
-         * @description Create ethical review
-         */
-        put: operations["ethicalReview_create"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-classified-identifier-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed classified identifier types
-         * @description Get a list of allowed classified identifier types that can be used for the 'identifiers.type' attribute of ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedClassifiedIdentifierTypes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-custom-defined-field-values/{propertyName}/classifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get allowed classifications for the custom-defined field associated with the ethical review
-         * @description Get allowed classifications for the custom-defined field associated with the ethical review.
-         */
-        get: operations["ethicalReview_getAllowedCustomDefinedFieldClassifications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-description-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed description types
-         * @description Get a list of allowed types for descriptions on ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedDescriptionTypes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-document-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed document types
-         * @description Get a list of allowed types for documents on ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedDocumentTypes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-keyword-group-configurations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of keyword group configurations
-         * @description Get a list of allowed keyword group configurations that can be used when submitting keyword groups.
-         */
-        get: operations["ethicalReview_getAllowedKeywordGroupConfigurations"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-keyword-group-configurations/{id}/classifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed classifications for the specified keyword group
-         * @description Get a list of allowed classifications that can be used when submitting a specified keyword group.
-         */
-        get: operations["ethicalReview_getAllowedKeywordGroupConfigurationClassifications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-link-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed link types
-         * @description Get a list of allowed link types on ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedLinkTypes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-locales": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed locales in localized strings
-         * @description Get a list of allowed locales that can be used when submitting localized string entities.
-         */
-        get: operations["ethicalReview_getAllowedLocales"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-persons-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed person roles
-         * @description Get a list of allowed roles for persons on ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedPersonsRoles"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed ethical review types
-         * @description Get a list of allowed types that can be used for the 'type' attribute of ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedTypes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/allowed-workflow-steps": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed workflow steps
-         * @description Get a list of allowed workflow steps that can be used for the 'workflow' attribute of ethical reviews
-         */
-        get: operations["ethicalReview_getAllowedWorkflowSteps"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/file-uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * File upload endpoint
-         * @description Uploads a file for use in ethical reviews
-         */
-        put: operations["ethicalReview_fileUploads"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/orderings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists available orderings
-         * @description Lists all orderings available to the ethical review endpoint. These values can be used by the order parameter.
-         */
-        get: operations["ethicalReview_getOrderings"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Query operation for ethical reviews
-         * @description Lists ethical reviews in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
-         */
-        post: operations["ethicalReview_query"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get ethical review
-         * @description Get ethical review with specific UUID.
-         */
-        get: operations["ethicalReview_get"];
-        /**
-         * Update ethical review
-         * @description Update ethical review with specific UUID.
-         */
-        put: operations["ethicalReview_update"];
-        post?: never;
-        /**
-         * Delete ethical review
-         * @description Delete ethical review with specific UUID.
-         */
-        delete: operations["ethicalReview_delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}/actions/lock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Lock the content
-         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
-         */
-        post: operations["ethicalReview_lock"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}/actions/unlock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Unlock the content
-         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
-         */
-        post: operations["ethicalReview_unlock"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}/dependents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists all dependents to an ethical review
-         * @description Lists all dependents to an ethical review with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
-         */
-        get: operations["ethicalReview_dependents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}/files/{fileId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get file from the ethical review
-         * @description Get file from the ethical review
-         */
-        get: operations["ethicalReview_getFile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}/milestones": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get milestones for the ethical review
-         * @description Get milestones for the ethical review with the specified UUID.
-         */
-        get: operations["ethicalReview_getMilestones"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ethical-reviews/{uuid}/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists notes
-         * @description Lists notes associated with an ethical review ordered by date (nulls last)
-         */
-        get: operations["ethicalReview_listNotes"];
-        /**
-         * Create note
-         * @description Create note and associate it with an ethical review
-         */
-        put: operations["ethicalReview_createNote"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists all milestones
-         * @description Lists all milestones in the Pure instance. If you need to filter the milestones returned, see the POST version which supports additional filtering.
-         */
-        get: operations["milestone_list"];
-        /**
-         * Create milestone
-         * @description Create milestone
-         */
-        put: operations["milestone_create"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/allowed-categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed categories
-         * @description Get a list of allowed categories for milestones
-         */
-        get: operations["milestone_getAllowedCategories"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/allowed-completion-states": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed completion states
-         * @description Get a list of allowed completion states for milestones
-         */
-        get: operations["milestone_getAllowedCompletionStates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/allowed-document-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed document types
-         * @description Get a list of allowed types for documents on milestones
-         */
-        get: operations["milestone_getAllowedDocumentTypes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/allowed-locales": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed locales in localized strings
-         * @description Get a list of allowed locales that can be used when submitting localized string entities.
-         */
-        get: operations["milestone_getAllowedLocales"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/allowed-milestone-states": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed milestone states
-         * @description Get a list of allowed milestone states for milestones
-         */
-        get: operations["milestone_getAllowedMilestoneStates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/application/allowed-academic-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed academic roles related to applications
-         */
-        get: operations["milestone_getAllowedAcademicRolesRelatedToApplications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/application/allowed-administrative-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed administrative roles related to applications
-         */
-        get: operations["milestone_getAllowedAdministrativeRolesRelatedToApplications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/award/allowed-academic-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed academic roles related to awards
-         */
-        get: operations["milestone_getAllowedAcademicRolesRelatedToAwards"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/award/allowed-administrative-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed administrative roles related to awards
-         */
-        get: operations["milestone_getAllowedAdministrativeRolesRelatedToAwards"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/contract/allowed-academic-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed academic roles related to contracts
-         */
-        get: operations["milestone_getAllowedAcademicRolesRelatedToContract"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/contract/allowed-administrative-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed administrative roles related to contracts
-         */
-        get: operations["milestone_getAllowedAdministrativeRolesRelatedToContract"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/ethical-review/allowed-academic-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed academic roles related to ethical reviews
-         */
-        get: operations["milestone_getAllowedAcademicRolesRelatedToEthicalReview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/ethical-review/allowed-administrative-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed administrative roles related to ethical reviews
-         */
-        get: operations["milestone_getAllowedAdministrativeRolesRelatedToEthicalReview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/file-uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * File upload endpoint
-         * @description Uploads a file for use in milestones
-         */
-        put: operations["milestone_fileUploads"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/orderings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists available orderings
-         * @description Lists all orderings available to the milestone endpoint. These values can be used by the order parameter.
-         */
-        get: operations["milestone_getOrderings"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/project/allowed-academic-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed academic roles related to projects
-         */
-        get: operations["milestone_getAllowedAcademicRolesRelatedToProjects"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/project/allowed-administrative-roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * A list of allowed administrative roles related to projects
-         */
-        get: operations["milestone_getAllowedAdministrativeRolesRelatedToProject"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Query operation for milestones
-         * @description Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
-         */
-        post: operations["milestone_query"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/{uuid}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get milestone
-         * @description Get milestone with specific UUID.
-         */
-        get: operations["milestone_get"];
-        /**
-         * Update milestone
-         * @description Update milestone with specific UUID.
-         */
-        put: operations["milestone_update"];
-        post?: never;
-        /**
-         * Delete milestone
-         * @description Delete milestone with specific UUID.
-         */
-        delete: operations["milestone_delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/{uuid}/actions/lock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Lock the content
-         * @description Mark the content as external (used when content contains synchronised data). This has no effect on interactions with the content through the API.
-         */
-        post: operations["milestone_lock"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/{uuid}/actions/unlock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Unlock the content
-         * @description Remove the external mark on the content (used when content contains synchronised data). This has no effect on interactions with the content through the API.
-         */
-        post: operations["milestone_unlock"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/{uuid}/dependents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lists all dependents to a milestone
-         * @description Lists all dependents to a milestone with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
-         */
-        get: operations["milestone_dependents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/milestones/{uuid}/files/{fileId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get file from the milestone
-         * @description Get file from the milestone
-         */
-        get: operations["milestone_getFile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        APIStringListResult: {
-            items?: string[];
-            /** Format: int32 */
-            count?: number;
-        };
         /** @description An association between an activity and a person, which can either be internal or external */
         AbstractActivityPersonAssociation: {
             /**
@@ -13978,6 +19222,8 @@ export interface components {
             externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
             name?: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description An association between an application and a person that has applied for it. */
@@ -14031,6 +19277,46 @@ export interface components {
             role: components["schemas"]["ClassificationRef"];
             typeDiscriminator: string;
         };
+        /** @description The persons associated with this contract */
+        AbstractClassifiedContractPersonAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description A collection of external organization affiliations. */
+            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
+            name?: components["schemas"]["Name"];
+            role: components["schemas"]["ClassificationRef"];
+            typeDiscriminator: string;
+        };
+        /** @description An association between a course occurrence and a person who lectures on the course occurrence. */
+        AbstractClassifiedCourseLecturerAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description A collection of external organization affiliations. */
+            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
+            role: components["schemas"]["ClassificationRef"];
+            name?: components["schemas"]["Name"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
+            typeDiscriminator: string;
+        };
+        AbstractClassifiedEthicalReviewPersonAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description A collection of external organization affiliations. */
+            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
+            name?: components["schemas"]["Name"];
+            role: components["schemas"]["ClassificationRef"];
+            typeDiscriminator: string;
+        };
         /** @description An association between research output and a person that has contributed to it */
         AbstractContributorAssociation: {
             /**
@@ -14065,6 +19351,8 @@ export interface components {
             name?: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
             period?: components["schemas"]["DateRange"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description Association to one and only one of: event, publisher or journal. */
@@ -14082,6 +19370,8 @@ export interface components {
             externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
             name?: components["schemas"]["Name"];
             role?: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description An association between examination and an examinee, which can either be internal or external */
@@ -14103,6 +19393,9 @@ export interface components {
             /** @description A collection of external organization affiliations. */
             externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
             role: components["schemas"]["ClassificationRef"];
+            name?: components["schemas"]["Name"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description An association for a person that participated in the project. */
@@ -14129,6 +19422,8 @@ export interface components {
             period?: components["schemas"]["DateRange"];
             name?: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description An association between press media and a person */
@@ -14142,6 +19437,8 @@ export interface components {
             externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
             name?: components["schemas"]["Name"];
             role?: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description An association between prize and a receiver of prize */
@@ -14155,6 +19452,8 @@ export interface components {
             externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
             name?: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             typeDiscriminator: string;
         };
         /** @description An association between student thesis and a person that has contributed to it */
@@ -14198,53 +19497,6 @@ export interface components {
              */
             systemName: "AccessDefinition";
         }) | null;
-        /** @description An account of a budget. */
-        Account: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            budget?: components["schemas"]["SystemCurrencyAmount"];
-            classification?: components["schemas"]["ClassificationRef"];
-            costCenter?: components["schemas"]["ClassificationRef"];
-            /** @description Associated account entries of the account. */
-            entries?: components["schemas"]["AccountEntry"][] | null;
-            funderContribution?: components["schemas"]["SystemCurrencyAmount"];
-            /**
-             * Format: double
-             * @description The recovery percentage of the budget.
-             */
-            recoveryPercentage?: number | null;
-            /** @description The specification of the budget. */
-            specification?: string | null;
-            /** @description Yearly budgets of the account. */
-            yearlyBudgets?: components["schemas"]["YearlyBudget"][] | null;
-        };
-        /** @description An account entry of an account. */
-        AccountEntry: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            amount?: components["schemas"]["SystemCurrencyAmount"];
-            yearMonth?: components["schemas"]["YearMonth"];
-            /** @description Is the entry only a commitment? */
-            commitment?: boolean;
-        };
-        /** @description Create a query for activities */
-        ActivitiesQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description Activities exist in many variations. */
         Activity: {
             /**
@@ -14361,6 +19613,38 @@ export interface components {
              * @enum {string}
              */
             typeDiscriminator: "ActivityExternalOrganizationAssociation";
+        };
+        /** @description Create a filter for activities */
+        ActivityFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by activity type URIs. Allowed values can be retrieved from GET /activities/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the activity */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /activities/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            /** @description Filter by contributor (person) UUIDs */
+            contributorUuids?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /activities/allowed-keyword-group-configurations */
+            keywordUris?: string[];
         };
         /** @description List of activities. Can contain a subset of all items along with the full count */
         ActivityListResult: {
@@ -14484,18 +19768,6 @@ export interface components {
         /** @description List of allowed keyword group configurations */
         AllowedKeywordGroupConfigurationList: {
             configurations?: components["schemas"]["AllowedKeywordGroupConfiguration"][];
-        };
-        /** @description An allowed template, such as 'ContributionToJournal' or 'BookAnthology' for research outputs. */
-        AllowedTemplate: {
-            /** @description The name of the template. */
-            readonly name?: string;
-            /** @description The description of the template. */
-            readonly description?: string;
-        };
-        /** @description List of allowed templates. */
-        AllowedTemplateListResult: {
-            /** @description Allowed templates. */
-            items?: components["schemas"]["AllowedTemplate"][];
         };
         /** @description Additional non electronic ISSN, is searchable but cannot be used when relating the journal to other content */
         AlternativeISSN: Omit<WithRequired<components["schemas"]["AdditionalISSN"], "issn">, "typeDiscriminator"> & {
@@ -14625,91 +19897,6 @@ export interface components {
             readonly systemName?: string;
             typeDiscriminator: string;
         };
-        /** @description A budget for an application. */
-        ApplicationBudget: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description Individual entries of the budget. */
-            budgets?: components["schemas"]["ApplicationFundingBudgetAssociation"][] | null;
-            visibility: components["schemas"]["Visibility"];
-        };
-        /** @description List of application budgets. Can contain a subset of all items along with the full count */
-        ApplicationBudgetResult: {
-            /**
-             * Format: int32
-             * @description The full count, ignoring paging
-             */
-            count?: number;
-            pageInformation?: components["schemas"]["PageInformation"];
-            /** @description ApplicationBudgets */
-            items?: components["schemas"]["ApplicationBudget"][];
-        };
-        /** @description An application cluster groups related applications from their individual relations. */
-        ApplicationCluster: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /**
-             * Format: uuid
-             * @description UUID, this is the primary identity of the entity
-             */
-            readonly uuid?: string;
-            /** @description Username of creator */
-            readonly createdBy?: string;
-            /**
-             * Format: date-time
-             * @description Date and time of creation
-             */
-            readonly createdDate?: string;
-            /** @description Username of the user that performed a modification */
-            readonly modifiedBy?: string;
-            /**
-             * Format: date-time
-             * @description Date and time of last modification
-             */
-            readonly modifiedDate?: string;
-            /** @description URL of the content on the Pure Portal */
-            readonly portalUrl?: string;
-            /** @description All pretty URLs */
-            readonly prettyUrlIdentifiers?: string[];
-            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
-            readonly previousUuids?: string[];
-            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
-            version?: string | null;
-            /** @description The title of the application cluster. */
-            readonly title?: string;
-            /** @description The applications grouped in the application cluster. Applications are automatically added when related to other applications in this cluster. */
-            readonly containedApplications?: components["schemas"]["ApplicationRef"][];
-            project?: components["schemas"]["ProjectRef"];
-            /**
-             * @description Application cluster status value
-             * @enum {string}
-             */
-            readonly status?: "PENDING" | "AWARDED" | "REJECTED";
-            /**
-             * Format: date
-             * @description The date of the last status change of the application cluster.
-             */
-            readonly dateOfStatusChange?: string;
-            /** @description The content system name */
-            readonly systemName?: string;
-        };
-        /** @description List of application clusters. Can contain a subset of all items along with the full count */
-        ApplicationClusterListResult: {
-            /**
-             * Format: int32
-             * @description The full count, ignoring paging
-             */
-            count?: number;
-            pageInformation?: components["schemas"]["PageInformation"];
-            /** @description Application clusters */
-            items?: components["schemas"]["ApplicationCluster"][];
-        };
         /** @description A reference to an application cluster */
         ApplicationClusterRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -14790,6 +19977,36 @@ export interface components {
              */
             typeDiscriminator: "ApplicationExternalNonFinancialFundingCollaboratorAssociation";
         };
+        /** @description Create a filter for applications */
+        ApplicationFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by application type URIs. Allowed values can be retrieved from GET /applications/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the application */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /applications/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /applications/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description A financial funding is used when money is provided by the funder. It holds information about amounts and splits with collaborators. */
         ApplicationFinancialFundingAssociation: Omit<components["schemas"]["ApplicationFundingAssociation"], "typeDiscriminator"> & {
             appliedAmount: components["schemas"]["SystemCurrencyAmount"];
@@ -14829,21 +20046,6 @@ export interface components {
             fundingProjectScheme?: string | null;
             visibility?: components["schemas"]["Visibility"];
             typeDiscriminator: string;
-        };
-        /** @description A budget for a financial funding of an application. */
-        ApplicationFundingBudgetAssociation: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description Associated accounts of the budget. */
-            accounts?: components["schemas"]["Account"][] | null;
-            costCenter?: components["schemas"]["ClassificationRef"];
-            /** @description The cost code of the budget. */
-            costCode?: string | null;
-            organization?: components["schemas"]["OrganizationRef"];
-            visibility: components["schemas"]["Visibility"];
         };
         /** @description An internal collaborator for a financial funding. */
         ApplicationInternalFinancialFundingCollaboratorAssociation: Omit<components["schemas"]["ApplicationFinancialFundingCollaboratorAssociation"], "typeDiscriminator"> & {
@@ -14933,18 +20135,6 @@ export interface components {
             status: components["schemas"]["ClassificationRef"];
             /** @description Whether this element reflects the current application status. */
             readonly current?: boolean;
-        };
-        /** @description Create a query for applications */
-        ApplicationsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
         };
         /** @description Holds information on the article processing charge */
         ArticleProcessingCharge: {
@@ -15040,6 +20230,24 @@ export interface components {
              */
             typeDiscriminator: "AuthorCollaborationContributorAssociation";
         };
+        /** @description Create a filter for author collaborations */
+        AuthorCollaborationFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /author-collaborations/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+        };
         /** @description List of author collaborations. Can contain a subset of all items along with the full count */
         AuthorCollaborationListResult: {
             /**
@@ -15050,18 +20258,6 @@ export interface components {
             pageInformation?: components["schemas"]["PageInformation"];
             /** @description Users */
             items?: components["schemas"]["AuthorCollaboration"][];
-        };
-        /** @description Create a query for author-collaborations */
-        AuthorCollaborationQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
         };
         /** @description A reference to an author collaboration */
         AuthorCollaborationRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -15164,81 +20360,6 @@ export interface components {
             readonly systemName?: string;
             typeDiscriminator: string;
         };
-        /** @description A budget for an award. */
-        AwardBudget: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description Individual entries of the budget. */
-            budgets?: components["schemas"]["AwardFundingBudgetAssociation"][] | null;
-            visibility: components["schemas"]["Visibility"];
-        };
-        /** @description List of award budgets. Can contain a subset of all items along with the full count */
-        AwardBudgetResult: {
-            /**
-             * Format: int32
-             * @description The full count, ignoring paging
-             */
-            count?: number;
-            pageInformation?: components["schemas"]["PageInformation"];
-            /** @description AwardBudgets */
-            items?: components["schemas"]["AwardBudget"][];
-        };
-        /** @description An award cluster groups related awards from their individual relations. */
-        AwardCluster: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /**
-             * Format: uuid
-             * @description UUID, this is the primary identity of the entity
-             */
-            readonly uuid?: string;
-            /** @description Username of creator */
-            readonly createdBy?: string;
-            /**
-             * Format: date-time
-             * @description Date and time of creation
-             */
-            readonly createdDate?: string;
-            /** @description Username of the user that performed a modification */
-            readonly modifiedBy?: string;
-            /**
-             * Format: date-time
-             * @description Date and time of last modification
-             */
-            readonly modifiedDate?: string;
-            /** @description URL of the content on the Pure Portal */
-            readonly portalUrl?: string;
-            /** @description All pretty URLs */
-            readonly prettyUrlIdentifiers?: string[];
-            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
-            readonly previousUuids?: string[];
-            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
-            version?: string | null;
-            /** @description The title of the award cluster. */
-            readonly title?: string;
-            /** @description The awards grouped in the award cluster. Awards are automatically added when related to other awards in this cluster. */
-            readonly containedAwards?: components["schemas"]["AwardRef"][];
-            project?: components["schemas"]["ProjectRef"];
-            /** @description The content system name */
-            readonly systemName?: string;
-        };
-        /** @description List of award clusters. Can contain a subset of all items along with the full count */
-        AwardClusterListResult: {
-            /**
-             * Format: int32
-             * @description The full count, ignoring paging
-             */
-            count?: number;
-            pageInformation?: components["schemas"]["PageInformation"];
-            /** @description Award clusters */
-            items?: components["schemas"]["AwardCluster"][];
-        };
         /** @description A reference to an award cluster */
         AwardClusterRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -15319,6 +20440,39 @@ export interface components {
              */
             typeDiscriminator: "AwardExternalNonFinancialFundingCollaboratorAssociation";
         };
+        /** @description Create a filter for awards */
+        AwardFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by award type URIs. Allowed values can be retrieved from GET /awards/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the award */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /awards/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            awardDate?: components["schemas"]["DateTimeFilter"];
+            actualPeriod?: components["schemas"]["DateTimeFilter"];
+            expectedPeriod?: components["schemas"]["DateTimeFilter"];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /awards/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description A financial funding is used when money is provided by the funder. It holds information about amounts and splits with collaborators. */
         AwardFinancialFundingAssociation: Omit<components["schemas"]["AwardFundingAssociation"], "typeDiscriminator"> & {
             awardedAmount: components["schemas"]["SystemCurrencyAmount"];
@@ -15358,21 +20512,6 @@ export interface components {
             fundingProjectScheme?: string | null;
             visibility?: components["schemas"]["Visibility"];
             typeDiscriminator: string;
-        };
-        /** @description A budget for a financial funding of an award. */
-        AwardFundingBudgetAssociation: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description Associated accounts of the budget. */
-            accounts?: components["schemas"]["Account"][] | null;
-            costCenter?: components["schemas"]["ClassificationRef"];
-            /** @description The cost code of the budget. */
-            costCode?: string | null;
-            organization?: components["schemas"]["OrganizationRef"];
-            visibility: components["schemas"]["Visibility"];
         };
         /** @description An internal collaborator for a financial funding. */
         AwardInternalFinancialFundingCollaboratorAssociation: Omit<components["schemas"]["AwardFinancialFundingCollaboratorAssociation"], "typeDiscriminator"> & {
@@ -15511,18 +20650,6 @@ export interface components {
         /** @description The award status and related information. */
         AwardStatus: {
             typeDiscriminator: string;
-        };
-        /** @description Create a query for awards */
-        AwardsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
         };
         /** @description The Basic application template is used when the Award Management module is not enabled for the Pure installation. */
         BasicApplication: Omit<WithRequired<components["schemas"]["Application"], "fundings" | "managingOrganization" | "organizations" | "title" | "type">, "typeDiscriminator"> & {
@@ -15710,8 +20837,26 @@ export interface components {
             description?: components["schemas"]["LocalizedString"];
             associatedSchemes?: components["schemas"]["ClassificationSchemeRelation"][];
             containedClassifications?: components["schemas"]["Classification"][];
+            /** @description Identifiers related to the ClassificationScheme. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
             /** @description The content system name */
             readonly systemName?: string;
+        };
+        /** @description Create a filter for classification schemes */
+        ClassificationSchemeFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            orderBy?: string;
         };
         /** @description List of classification schemes */
         ClassificationSchemeList: {
@@ -15746,6 +20891,8 @@ export interface components {
         ClassificationsKeywordGroup: Omit<WithRequired<components["schemas"]["KeywordGroup"], "logicalName">, "typeDiscriminator"> & {
             /** @description A list classifications extracted from the keyword group structured keyword concept */
             classifications?: components["schemas"]["ClassificationRef"][] | null;
+            /** @description Keyword containers with state and origin metadata (read-only). The flat classifications list determines which keywords exist on write; keywordContainers provides supplementary metadata (e.g. origin). */
+            readonly keywordContainers?: components["schemas"]["KeywordContainer"][] | null;
         } & {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -15785,6 +20932,20 @@ export interface components {
             classification: components["schemas"]["ClassificationRef"];
             /** @description The identifier of the case note in the source system. */
             value: string;
+        };
+        /** @description A person who developed a given course. */
+        ClassifiedCourseDevelopedByAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            person?: components["schemas"]["PersonRef"];
+            name?: components["schemas"]["Name"];
+            /** @description A collection of organization associations */
+            organizations: components["schemas"]["OrganizationRef"][];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
         };
         /** @description A classified formatted localized value */
         ClassifiedFormattedLocalizedValue: {
@@ -15922,6 +21083,22 @@ export interface components {
             /** @description The content system name */
             readonly systemName?: string;
         };
+        /** @description Create a filter for concepts */
+        ConceptFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            orderBy?: string;
+        };
         /** @description List of concept. Can contain a subset of all items along with the full count */
         ConceptListResult: {
             /**
@@ -15933,26 +21110,100 @@ export interface components {
             /** @description Concepts */
             items?: components["schemas"]["Concept"][];
         };
-        /** @description Create a query for concept */
-        ConceptQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description A reference to a concept */
         ConceptRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
+            /** @description The concept ID */
+            readonly conceptId?: string;
+        } & {
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             systemName: "Concept";
         }) | null;
+        /** @description Information about a conference series */
+        "Conference series": {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            /** @description A group for each type of keyword present. */
+            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
+            /** @description IDs that this object corresponds to in external systems. Such as a Scopus ID. Used by Pure where it is necessary to identify objects to specific external systems */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description The current primary title of the conference series. */
+            title: string;
+            /** @description Short title of the conference series. */
+            shortTitle?: string | null;
+            /** @description List of alternative titles of the conference series. */
+            alternativeTitles?: string[];
+            /** @description Frequency of the conference series. */
+            frequency?: string | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description Create a filter for conference series */
+        ConferenceSeriesFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by conference series type URIs. Allowed values can be retrieved from GET /conference-series/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the conference series */
+            freeKeywords?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /conference-series/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description List of conference series. Can contain a subset of all items along with the full count */
+        ConferenceSeriesListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Conference series */
+            items?: components["schemas"]["Conference series"][];
+        };
         /** @description A reference to a conference series */
         ConferenceSeriesRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -16002,6 +21253,229 @@ export interface components {
         /** @description List of Content Refs */
         ContentRefListResult: {
             items?: components["schemas"]["ContentRef"][];
+        };
+        /** @description A contract */
+        Contract: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            title: components["schemas"]["LocalizedString"];
+            /** @description The persons associated with this contract */
+            persons: components["schemas"]["AbstractClassifiedContractPersonAssociation"][];
+            requirement?: components["schemas"]["ClassificationRef"];
+            /**
+             * @description Specifies the priority of the contract
+             * @enum {string}
+             */
+            priority?: "LOW" | "MEDIUM" | "HIGH";
+            /**
+             * Format: date
+             * @description Contract deadline
+             */
+            deadline?: string | null;
+            validDates?: components["schemas"]["DateRange"];
+            /** @description A collection of organizational unit affiliations. */
+            organizations?: components["schemas"]["OrganizationRef"][];
+            /** @description Applications related to the contract */
+            applications?: components["schemas"]["ContractApplicationAssociation"][];
+            /** @description Awards related to the contract */
+            awards?: components["schemas"]["ContractAwardAssociation"][];
+            /** @description Contracts related to the contract */
+            contracts?: components["schemas"]["ContractContractAssociation"][];
+            /** @description Contract collaborators */
+            collaborators?: components["schemas"]["ContractCollaboratorAssociation"][];
+            visibility: components["schemas"]["Visibility"];
+            extension?: components["schemas"]["ContractExtended"];
+            type: components["schemas"]["ClassificationRef"];
+            /** @description Nature of activity types for the contract. */
+            natureTypes?: components["schemas"]["ClassificationRef"][] | null;
+            managingOrganization: components["schemas"]["OrganizationRef"];
+            /** @description A collection of organizational unit affiliations. */
+            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][];
+            /** @description Identifiers related to the contract. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description Groups of keywords associated with the contract. */
+            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
+            /** @description The contract documents */
+            documents?: components["schemas"]["ContractDocument"][];
+            /** @description Links associated with the contract. */
+            links?: components["schemas"]["Link"][] | null;
+            /** @description A collection of descriptions for the contract. Query the /contracts/allowed-description-types endpoint for allowed types. */
+            descriptions?: components["schemas"]["ClassifiedFormattedLocalizedValue"][] | null;
+            workflow?: components["schemas"]["Workflow"];
+            /** @description The specific users chosen to be responsible for the content */
+            responsibleUsers?: components["schemas"]["UserRef"][];
+            curtailed?: components["schemas"]["ContractCurtailed"];
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description An association with an application */
+        ContractApplicationAssociation: {
+            application: components["schemas"]["ApplicationRef"];
+            /** @description Association note */
+            note?: string | null;
+        };
+        /** @description An association with an award */
+        ContractAwardAssociation: {
+            award: components["schemas"]["AwardRef"];
+            value?: components["schemas"]["SystemCurrencyAmount"];
+            /** @description Association note */
+            note?: string | null;
+        };
+        /** @description A association between a contract and a collaborator */
+        ContractCollaboratorAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            type?: components["schemas"]["ClassificationRef"];
+            externalOrganization: components["schemas"]["ExternalOrganizationRef"];
+            /** @description A collection of contact persons */
+            contactPersons?: components["schemas"]["ExternalPersonRef"][];
+            leadCollaborator?: boolean;
+        };
+        /** @description An association with a contract */
+        ContractContractAssociation: {
+            contract: components["schemas"]["ContractRef"];
+            /** @description Association note */
+            note?: string | null;
+        };
+        /** @description Information about the reason the contract is curtailed. */
+        ContractCurtailed: {
+            /**
+             * Format: date
+             * @description Date of the curtail
+             */
+            date?: string | null;
+            /** @description Reason for the curtail */
+            reason?: string | null;
+        };
+        /** @description A contract document. */
+        ContractDocument: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The id of the file */
+            readonly fileId?: string;
+            /** @description The documents file name */
+            fileName: string;
+            /** @description The documents mime type */
+            mimeType: string;
+            /**
+             * Format: int64
+             * @description The documents size in bytes
+             */
+            size?: number;
+            /** @description Download url for the binary file */
+            readonly url?: string;
+            /** @description Locations of the binary file in file stores. */
+            readonly fileStoreLocations?: {
+                [key: string]: string;
+            };
+            uploadedFile?: components["schemas"]["UploadedFile"];
+            remoteFile?: components["schemas"]["RemoteFile"];
+            /**
+             * Format: byte
+             * @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files
+             */
+            fileData?: string;
+            /** @description Document title */
+            title?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            license?: components["schemas"]["ClassificationRef"];
+            /**
+             * Format: date
+             * @description The date the document will be available on the portal
+             */
+            readonly visibleOnPortalDate?: string;
+            visibility: components["schemas"]["Visibility"];
+            /** @description The user that created the document */
+            readonly creator?: string;
+            /**
+             * Format: date-time
+             * @description Create date for the document
+             */
+            readonly created?: string;
+            versionType: components["schemas"]["ClassificationRef"];
+        };
+        /** @description Information about the contract extension. */
+        ContractExtended: {
+            /**
+             * Format: date
+             * @description Date of the extension
+             */
+            date?: string | null;
+        };
+        /** @description Create a filter for contracts */
+        ContractFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by contract type URIs. Allowed values can be retrieved from GET /contracts/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the contract */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /contracts/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /contracts/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description List of contracts. Can contain a subset of all items along with the full count */
+        ContractListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Contracts */
+            items?: components["schemas"]["Contract"][];
         };
         /** @description Indicates that an award is in the contract negotiation phase. */
         ContractNegotiationAwardStatus: Omit<components["schemas"]["AwardStatus"], "typeDiscriminator"> & {
@@ -16158,6 +21632,188 @@ export interface components {
              * @enum {string}
              */
             typeDiscriminator: "ContributionToPeriodical";
+        };
+        /** @description A course. */
+        Course: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            title: components["schemas"]["LocalizedString"];
+            /** @description Course prefix (e.g., 'CS' in 'CS 101 A') */
+            prefix?: string | null;
+            /** @description Course number (e.g., '101' in 'CS 101 A') */
+            number?: string | null;
+            /** @description Course designation (e.g., 'A' in 'CS 101 A') */
+            designation?: string | null;
+            managingOrganization: components["schemas"]["OrganizationRef"];
+            /** @description A collection of organization associations. */
+            organizations?: components["schemas"]["OrganizationRef"][] | null;
+            level?: components["schemas"]["ClassificationRef"];
+            format?: components["schemas"]["ClassificationRef"];
+            /** @description A collection of persons and/or organizations associated with the course */
+            developedBy?: components["schemas"]["ClassifiedCourseDevelopedByAssociation"][];
+            implementedStartEndDate: components["schemas"]["DateRange"];
+            /** @description A collection of occurrences for the course */
+            courseOccurrences?: components["schemas"]["CourseOccurrence"][] | null;
+            language?: components["schemas"]["ClassificationRef"];
+            /** @description The actual amount of credit given by the course */
+            creditCount?: number | null;
+            creditType?: components["schemas"]["ClassificationRef"];
+            /** @description A collection of files associated with the course */
+            courseFiles?: components["schemas"]["CourseFile"][] | null;
+            workflow: components["schemas"]["Workflow"];
+            type: components["schemas"]["ClassificationRef"];
+            /** @description Groups of keywords associated with the course */
+            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
+            /** @description Image files with a maximum file size of 1MB */
+            images?: components["schemas"]["ImageFile"][] | null;
+            /** @description Additional links associated with this course */
+            links?: components["schemas"]["Link"][] | null;
+            visibility: components["schemas"]["Visibility"];
+            customDefinedFields?: components["schemas"]["CustomDefinedFields"];
+            /** @description Identifiers related to the course */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description A collection of descriptions. */
+            descriptions?: components["schemas"]["ClassifiedFormattedLocalizedValue"][] | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description A file related to a course */
+        CourseFile: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The id of the file */
+            readonly fileId?: string;
+            /** @description The documents file name */
+            fileName: string;
+            /** @description The documents mime type */
+            mimeType: string;
+            /**
+             * Format: int64
+             * @description The documents size in bytes
+             */
+            size?: number;
+            /** @description Download url for the binary file */
+            readonly url?: string;
+            /** @description Locations of the binary file in file stores. */
+            readonly fileStoreLocations?: {
+                [key: string]: string;
+            };
+            uploadedFile?: components["schemas"]["UploadedFile"];
+            remoteFile?: components["schemas"]["RemoteFile"];
+            /**
+             * Format: byte
+             * @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files
+             */
+            fileData?: string;
+            type?: components["schemas"]["ClassificationRef"];
+            /** @description A human readable name of the related file */
+            title?: string | null;
+            licenseType?: components["schemas"]["ClassificationRef"];
+            accessType?: components["schemas"]["ClassificationRef"];
+            embargoPeriod?: components["schemas"]["DateRange"];
+        };
+        /** @description Create a filter for courses */
+        CourseFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by course type URIs. Allowed values can be retrieved from GET /courses/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the course */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /courses/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /courses/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description List of courses. Can contain a subset of all items along with the full count */
+        CourseListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Courses */
+            items?: components["schemas"]["Course"][];
+        };
+        /** @description An occurrence of a given course. */
+        CourseOccurrence: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            semester: components["schemas"]["ClassificationRef"];
+            /**
+             * Format: int32
+             * @description What year the course occurred
+             */
+            year: number;
+            /** @description A collection of persons who have lectured in the course */
+            courseLecturers: components["schemas"]["AbstractClassifiedCourseLecturerAssociation"][];
+            /**
+             * Format: int32
+             * @description A count of student learners attending the course
+             */
+            studentLearnersCount?: number | null;
+            /** @description The specific grade awarded by the course, such as a 'Master of Science' degree */
+            grade?: string | null;
+            /** @description A collection of organization associations */
+            organizations: components["schemas"]["OrganizationRef"][];
+            /** @description A collection of external organization affiliations */
+            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
+            /** @description Identifiers related to the course occurrence */
+            identifiers?: components["schemas"]["Identifier"][] | null;
         };
         /** @description A reference to a course */
         CourseRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -16327,7 +21983,7 @@ export interface components {
             descriptions?: components["schemas"]["ClassifiedLocalizedValue"][] | null;
             managingOrganization: components["schemas"]["OrganizationRef"];
             type: components["schemas"]["ClassificationRef"];
-            /** @description Nature of activity types for the project. */
+            /** @description Nature of activity types for the dataset. */
             natureTypes?: components["schemas"]["ClassificationRef"][] | null;
             publisher: components["schemas"]["PublisherRef"];
             temporalCoveragePeriod?: components["schemas"]["CompoundDateRange"];
@@ -16498,6 +22154,8 @@ export interface components {
             period?: components["schemas"]["DateRange"];
             /** @description If this contribution should be hidden, this is set to true, false otherwise. This is used for dataset that have author collaborations. If they do, we hide the individual contributors. */
             hidden?: boolean;
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             externalPerson: components["schemas"]["ExternalPersonRef"];
         } & {
             /**
@@ -16505,6 +22163,38 @@ export interface components {
              * @enum {string}
              */
             typeDiscriminator: "DataSetExternalContributorAssociation";
+        };
+        /** @description Create a filter for data sets */
+        DataSetFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by dataset type URIs. Allowed values can be retrieved from GET /data-sets/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the dataset */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /data-sets/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            /** @description Filter by contributor (person) UUIDs */
+            contributorUuids?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /data-sets/allowed-keyword-group-configurations */
+            keywordUris?: string[];
         };
         /** @description A data set geo-location. */
         DataSetGeoLocation: {
@@ -16527,6 +22217,8 @@ export interface components {
             period?: components["schemas"]["DateRange"];
             /** @description If this contribution should be hidden, this is set to true, false otherwise. This is used for dataset that have author collaborations. If they do, we hide the individual contributors. */
             hidden?: boolean;
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             person: components["schemas"]["PersonRef"];
             /** @description A collection of organizational unit affiliations. */
             organizations?: components["schemas"]["OrganizationRef"][] | null;
@@ -16604,18 +22296,6 @@ export interface components {
         DataSetStudentThesisAssociation: {
             studentThesis: components["schemas"]["StudentThesisRef"];
         };
-        /** @description Create a query for data sets */
-        DataSetsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description A date range */
         DateRange: {
             /**
@@ -16628,6 +22308,13 @@ export interface components {
              * @description End date
              */
             endDate?: string | null;
+        };
+        /** @description Filter by a date or date-time range. Each bound accepts either a plain date (e.g. '2024-01-15', resolved to start-of-day UTC for 'from' and end-of-day UTC for 'to') or a full date-time with offset (e.g. '2024-01-15T10:30:00Z'). */
+        DateTimeFilter: {
+            /** @description From bound (inclusive). Accepts a plain date ('yyyy-MM-dd', resolved to 00:00:00Z) or a date-time with offset (e.g. '2024-01-15T10:30:00Z'). */
+            from?: string | null;
+            /** @description To bound (inclusive). Accepts a plain date ('yyyy-MM-dd', resolved to 23:59:59Z) or a date-time with offset (e.g. '2024-12-31T23:59:59Z'). */
+            to?: string | null;
         };
         /** @description Indicates that an award was declined. */
         DeclinedAwardStatus: (Omit<components["schemas"]["AwardStatus"], "typeDiscriminator"> & {
@@ -16712,15 +22399,6 @@ export interface components {
             /** Format: int32 */
             offset?: number;
         };
-        /** @description A discipline within a specific discipline scheme */
-        DisciplinesDiscipline: {
-            /** @description The discipline identifier */
-            readonly disciplineId?: string;
-            /** @description The discipline title */
-            readonly title?: string;
-            /** @description The discipline description */
-            readonly description?: string;
-        };
         /** @description The assigned discipline and its split percentage */
         DisciplinesDisciplineAssignment: {
             /** @description The assigned discipline */
@@ -16730,34 +22408,6 @@ export interface components {
              * @description The split percentages within an assigned discipline scheme must sum up to 100%
              */
             splitPercentage: number;
-        };
-        /** @description List of disciplines for a specific discipline scheme */
-        DisciplinesDisciplineListResult: {
-            /**
-             * Format: int32
-             * @description The full count, ignoring paging
-             */
-            count?: number;
-            pageInformation?: components["schemas"]["PageInformation"];
-            /** @description Disciplines */
-            items?: components["schemas"]["DisciplinesDiscipline"][];
-        };
-        /** @description A discipline scheme */
-        DisciplinesDisciplineScheme: {
-            /** @description The discipline scheme identifier */
-            disciplineScheme: string;
-            /** @description The discipline title */
-            title: string;
-        };
-        /** @description List of discipline schemes */
-        DisciplinesDisciplineSchemeListResult: {
-            /**
-             * Format: int32
-             * @description The amount of discipline schemes
-             */
-            count?: number;
-            /** @description Discipline schemes */
-            items?: components["schemas"]["DisciplinesDisciplineScheme"][];
         };
         /** @description Document */
         Document: {
@@ -16829,6 +22479,113 @@ export interface components {
              * @enum {string}
              */
             typeDiscriminator: "EditorialWork";
+        };
+        /** @description An education */
+        Education: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            name: components["schemas"]["FormattedLocalizedString"];
+            /** @description The semesters belonging to the education */
+            semesters?: components["schemas"]["SemesterRef"][];
+            /** @description The links to the education */
+            links?: components["schemas"]["Link"][];
+            /** @description A collection of organizations on the education */
+            organizations?: components["schemas"]["OrganizationRef"][];
+            educationType?: components["schemas"]["ClassificationRef"];
+            /** @description A collection of specializations on the education */
+            specializations?: components["schemas"]["SpecializationRef"][];
+            sortName?: components["schemas"]["FormattedLocalizedString"];
+            profile?: components["schemas"]["FormattedLocalizedString"];
+            /** @description The education id */
+            educationId?: string | null;
+            period: components["schemas"]["DateRange"];
+            parent?: components["schemas"]["EducationRef"];
+            /** @description A collection of link identifiers on the education */
+            linkIdentifiers?: components["schemas"]["LinkIdentifier"][];
+            /** @description A group for each type of keyword present. */
+            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
+            /** @description Identifiers related to the education. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            visibility: components["schemas"]["Visibility"];
+            type: components["schemas"]["ClassificationRef"];
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description An association to an education */
+        EducationAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            educationRef: components["schemas"]["EducationRef"];
+            semesterRef: components["schemas"]["SemesterRef"];
+            specializationRef?: components["schemas"]["SpecializationRef"];
+        };
+        /** @description Create a filter for educations */
+        EducationFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by education type URIs. Allowed values can be retrieved from GET /educations/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the education */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /educations/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description List of educations. Can contain a subset of all items along with the full count */
+        EducationListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Education */
+            items?: components["schemas"]["Education"][];
         };
         /** @description A reference to Education */
         EducationRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -16979,10 +22736,18 @@ export interface components {
             studentThesisRelations?: components["schemas"]["StudentThesisRef"][] | null;
             /** @description A collection of activity relations */
             activityRelations?: components["schemas"]["ActivityRef"][] | null;
+            /** @description A collection of related prizes */
+            prizes?: components["schemas"]["EquipmentPrizeAssociation"][] | null;
+            /** @description A collection of related projects */
+            projects?: components["schemas"]["EquipmentProjectAssociation"][] | null;
+            /** @description A collection of related data sets */
+            datasets?: components["schemas"]["EquipmentDataSetAssociation"][] | null;
             /** @description A collection of parent equipments */
             parents?: components["schemas"]["EquipmentRef"][] | null;
             category?: components["schemas"]["ClassificationRef"];
             customDefinedFields?: components["schemas"]["CustomDefinedFields"];
+            /** @description Identifiers related to the Equipment. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
             /** @description The content system name */
             readonly systemName?: string;
         };
@@ -16990,6 +22755,10 @@ export interface components {
         EquipmentAwardableAssociation: {
             award?: components["schemas"]["AwardRef"];
             equipment: components["schemas"]["EquipmentRef"];
+        };
+        /** @description An association to a dataset. */
+        EquipmentDataSetAssociation: {
+            dataSet: components["schemas"]["DataSetRef"];
         };
         /** @description Details about a piece of equipment */
         EquipmentDetails: {
@@ -17015,6 +22784,36 @@ export interface components {
             /** @description A collection of manufacturers */
             manufacturers?: components["schemas"]["OrganizationOrExternalOrganizationRef"][] | null;
         };
+        /** @description Create a filter for equipment */
+        EquipmentFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by equipment type URIs. Allowed values can be retrieved from GET /equipment/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the equipment */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /equipment/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /equipment/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description An association to a piece of equipment */
         EquipmentImpactAssociation: {
             equipment: components["schemas"]["EquipmentRef"];
@@ -17034,17 +22833,13 @@ export interface components {
         EquipmentPressMediaAssociation: {
             pressMedia: components["schemas"]["PressMediaRef"];
         };
-        /** @description Create a query for equipment */
-        EquipmentQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
+        /** @description An association to a prize. */
+        EquipmentPrizeAssociation: {
+            prize: components["schemas"]["PrizeRef"];
+        };
+        /** @description An association to a project. */
+        EquipmentProjectAssociation: {
+            project: components["schemas"]["ProjectRef"];
         };
         /** @description A reference to a piece of equipment */
         EquipmentRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -17054,6 +22849,164 @@ export interface components {
              */
             systemName: "Equipment";
         }) | null;
+        /** @description An ethical review */
+        EthicalReview: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            title: components["schemas"]["LocalizedString"];
+            applications?: components["schemas"]["EthicalReviewApplicationAssociation"][];
+            awards?: components["schemas"]["EthicalReviewAwardAssociation"][];
+            /** @description A collection of persons. */
+            persons: components["schemas"]["AbstractClassifiedEthicalReviewPersonAssociation"][];
+            /** @description A collection of documents related to the ethical review. */
+            documents?: components["schemas"]["EthicalReviewDocument"][] | null;
+            /**
+             * @description The reply to the ethical review, either approved or declined.
+             * @enum {string}
+             */
+            ethicalReviewReply?: "PENDING" | "APPROVED" | "DECLINED" | "EXTENDED" | "WITHDRAWN" | "EXPIRED";
+            managingOrganization: components["schemas"]["OrganizationRef"];
+            /** @description A collection of organization associations. */
+            organizations: components["schemas"]["OrganizationRef"][];
+            /** @description A collection of external organization affiliations. */
+            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
+            visibility: components["schemas"]["Visibility"];
+            /** @description Identifiers related to the ethical review. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description Additional links associated with this activity. */
+            links?: components["schemas"]["Link"][] | null;
+            /** @description A collection of descriptions for the project. Query the /projects/allowed-description-types endpoint for allowed types. */
+            descriptions?: components["schemas"]["ClassifiedLocalizedValue"][] | null;
+            customDefinedFields?: components["schemas"]["CustomDefinedFields"];
+            type: components["schemas"]["ClassificationRef"];
+            /** @description Groups of keywords associated with the ethical review. */
+            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
+            workflow?: components["schemas"]["Workflow"];
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description An association with an application */
+        EthicalReviewApplicationAssociation: {
+            application: components["schemas"]["ApplicationRef"];
+        };
+        /** @description An association with an award */
+        EthicalReviewAwardAssociation: {
+            award: components["schemas"]["AwardRef"];
+        };
+        /** @description An ethical review document. */
+        EthicalReviewDocument: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The id of the file */
+            readonly fileId?: string;
+            /** @description The documents file name */
+            fileName: string;
+            /** @description The documents mime type */
+            mimeType: string;
+            /**
+             * Format: int64
+             * @description The documents size in bytes
+             */
+            size?: number;
+            /** @description Download url for the binary file */
+            readonly url?: string;
+            /** @description Locations of the binary file in file stores. */
+            readonly fileStoreLocations?: {
+                [key: string]: string;
+            };
+            uploadedFile?: components["schemas"]["UploadedFile"];
+            remoteFile?: components["schemas"]["RemoteFile"];
+            /**
+             * Format: byte
+             * @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files
+             */
+            fileData?: string;
+            /** @description Document title */
+            title?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            visibility: components["schemas"]["Visibility"];
+            /** @description The user that created the document */
+            readonly creator?: string;
+            /**
+             * Format: date-time
+             * @description Create date for the document
+             */
+            readonly created?: string;
+        };
+        /** @description Create a filter for ethical reviews */
+        EthicalReviewFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by ethical review type URIs. Allowed values can be retrieved from GET /ethical-reviews/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the ethical review */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /ethical-reviews/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /ethical-reviews/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description List of ethical reviews. Can contain a subset of all items along with the full count */
+        EthicalReviewListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description EthicalReview */
+            items?: components["schemas"]["EthicalReview"][];
+        };
         /** @description A reference to an ethical review */
         EthicalReviewRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -17128,6 +23081,30 @@ export interface components {
             /** @description The content system name */
             readonly systemName?: string;
         };
+        /** @description Create a filter for events */
+        EventFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by event type URIs. Allowed values can be retrieved from GET /events/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the event */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /events/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /events/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of events. Can contain a subset of all items along with the full count */
         EventListResult: {
             /**
@@ -17157,18 +23134,6 @@ export interface components {
              */
             systemName: "Event";
         }) | null;
-        /** @description Create a query for events */
-        EventsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description EvidenceContactInformation */
         EvidenceContactInformation: {
             /**
@@ -17256,6 +23221,32 @@ export interface components {
              */
             typeDiscriminator: "ExternalAwardHolderAssociation";
         };
+        /** @description An association between an external person and a contract */
+        ExternalClassifiedContractPersonAssociation: {
+            typeDiscriminator: "ExternalClassifiedContractPersonAssociation";
+        } & (Omit<WithRequired<components["schemas"]["AbstractClassifiedContractPersonAssociation"], "role">, "typeDiscriminator"> & {
+            externalPerson?: components["schemas"]["ExternalPersonRef"];
+        });
+        /** @description An association for an external person who lectured a given course occurrence. */
+        ExternalClassifiedCourseLecturerAssociation: Omit<WithRequired<components["schemas"]["AbstractClassifiedCourseLecturerAssociation"], "role">, "typeDiscriminator"> & {
+            externalPerson: components["schemas"]["ExternalPersonRef"];
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            typeDiscriminator: "ExternalClassifiedCourseLecturerAssociation";
+        };
+        /** @description An external association with the ethical review. */
+        ExternalClassifiedEthicalReviewPersonAssociation: Omit<WithRequired<components["schemas"]["AbstractClassifiedEthicalReviewPersonAssociation"], "role">, "typeDiscriminator"> & {
+            externalPerson: components["schemas"]["ExternalPersonRef"];
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            typeDiscriminator: "ExternalClassifiedEthicalReviewPersonAssociation";
+        };
         /** @description An external collaborator associated with the content. */
         ExternalCollaboratorAssociation: Omit<components["schemas"]["CollaboratorAssociation"], "typeDiscriminator"> & {
             externalOrganization: components["schemas"]["ExternalOrganizationRef"];
@@ -17280,6 +23271,8 @@ export interface components {
             country?: components["schemas"]["ClassificationRef"];
             /** @description True if the contributor is the corresponding author, false otherwise. */
             correspondingAuthor?: boolean;
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             name: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
             externalPerson: components["schemas"]["ExternalPersonRef"];
@@ -17418,10 +23411,35 @@ export interface components {
             /** @description The content system name */
             readonly systemName?: string;
         };
-        /** @description List of organizations external to the institution. */
-        ExternalOrganizationList: {
-            /** @description External organizations */
-            items?: components["schemas"]["ExternalOrganization"][];
+        /** @description Create a filter for external organizations. The lifecycle selectors 'active' and 'former' are opposite aliases (former=true is equivalent to active=false, and former=false to active=true); supplying contradictory values is rejected with a 400. Future external organizations (start date after today) are selected by neither value. Note: external organizations with no start date are treated as active, matching the existing external-organization criteria semantics. */
+        ExternalOrganizationFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by external organization type URIs. Allowed values can be retrieved from GET /external-organizations/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the external organization */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /external-organizations/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description When true, only active (current) external organizations are returned; when false, only former external organizations. Optional and mutually exclusive with a contradictory 'former' value. */
+            active?: boolean;
+            /** @description When true, only former external organizations are returned; when false, only active (current) external organizations. Optional and mutually exclusive with a contradictory 'active' value. */
+            former?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /external-organizations/allowed-keyword-group-configurations */
+            keywordUris?: string[];
         };
         /** @description List of organizations external to the institution. Can contain a subset of all items along with the full count */
         ExternalOrganizationListResult: {
@@ -17442,23 +23460,6 @@ export interface components {
              */
             systemName: "ExternalOrganization";
         }) | null;
-        /** @description List of references to organizations external to the institution. */
-        ExternalOrganizationRefList: {
-            /** @description External organization references */
-            items?: components["schemas"]["ExternalOrganizationRef"][];
-        };
-        /** @description Create a query for external organizations */
-        ExternalOrganizationsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description An association for an external person that participated in the project. */
         ExternalParticipantAssociation: Omit<WithRequired<components["schemas"]["AbstractParticipantAssociation"], "role">, "typeDiscriminator"> & {
             externalPerson: components["schemas"]["ExternalPersonRef"];
@@ -17525,6 +23526,30 @@ export interface components {
             /** @description The content system name */
             readonly systemName?: string;
         };
+        /** @description Create a filter for external persons */
+        ExternalPersonFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by external person type URIs. Allowed values can be retrieved from GET /external-persons/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the external person */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /external-persons/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /external-persons/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of external persons. Can contain a subset of all items along with the full count */
         ExternalPersonListResult: {
             /**
@@ -17544,18 +23569,6 @@ export interface components {
              */
             systemName: "ExternalPerson";
         }) | null;
-        /** @description Create a query for external persons */
-        ExternalPersonsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description An external person associated with the content. */
         ExternalPressMediaPersonAssociation: Omit<components["schemas"]["AbstractPressMediaPersonAssociation"], "typeDiscriminator"> & {
             externalPerson?: components["schemas"]["ExternalPersonRef"];
@@ -17581,6 +23594,8 @@ export interface components {
             country?: components["schemas"]["ClassificationRef"];
             name: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             externalPerson: components["schemas"]["ExternalPersonRef"];
         } & {
             /**
@@ -17614,6 +23629,81 @@ export interface components {
              */
             typeDiscriminator: "FileElectronicVersion";
         };
+        /** @description A fingerprint */
+        Fingerprint: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            relatedContent: components["schemas"]["ContentRef"];
+            /** @description The ranked concepts that makes up this fingerprint */
+            concepts?: components["schemas"]["RankedConcept"][] | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description Create a filter for fingerprints */
+        FingerprintFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            orderBy?: string;
+        };
+        /** @description List of fingerprints. Can contain a subset of all items along with the full count */
+        FingerprintListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Fingerprints */
+            items?: components["schemas"]["Fingerprint"][];
+        };
+        /** @description A reference to a fingerprint */
+        FingerprintRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            systemName: "Fingerprint";
+        }) | null;
         /**
          * @description A set of localized strings that support formatting. Invalid locale values will be ignored.
          * @example {
@@ -17632,6 +23722,8 @@ export interface components {
         FreeKeywordsKeywordGroup: Omit<WithRequired<components["schemas"]["KeywordGroup"], "logicalName">, "typeDiscriminator"> & {
             /** @description Free keywords */
             keywords?: components["schemas"]["Keyword"][];
+            /** @description Keyword containers with state and origin metadata (read-only). The flat keywords list determines which keywords exist on write; keywordContainers provides supplementary metadata (e.g. origin). */
+            readonly keywordContainers?: components["schemas"]["KeywordContainer"][] | null;
         } & {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -17641,7 +23733,7 @@ export interface components {
         };
         /** @description Keywords of a specific type. A type of keyword can be configured to solely support free keywords (represented as the FreeKeywordsKeywordGroup type), to solely support structured keywords (represented as the ClassificationsKeywordGroup type), or to both support structured keywords supplemented by optional free keywords (this type) */
         FullKeywordGroup: Omit<WithRequired<components["schemas"]["KeywordGroup"], "logicalName">, "typeDiscriminator"> & {
-            /** @description Containers with structured keywords and/or free keywords */
+            /** @description Keyword containers with state and origin metadata. This is the primary representation used for both reading and writing. */
             keywordContainers?: components["schemas"]["KeywordContainer"][] | null;
         } & {
             /**
@@ -17663,18 +23755,6 @@ export interface components {
             fundingOrganizationAcronym?: string | null;
             /** @description Funding numbers/IDs */
             fundingNumbers?: string[] | null;
-        };
-        /** @description Create a query for funding opportunities */
-        FundingOpportunitiesQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
         };
         /** @description Funding opportunities exists in two variations depending on the functionality enabled in the Pure installation. */
         FundingOpportunity: {
@@ -17877,6 +23957,30 @@ export interface components {
              */
             eligibilityFulfilmentType: "RECOMMENDATION" | "REQUIREMENT";
         };
+        /** @description Create a filter for funding opportunities */
+        FundingOpportunityFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by funding opportunity type URIs. Allowed values can be retrieved from GET /funding-opportunities/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the funding opportunity */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /funding-opportunities/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of funding opportunities. Can contain a subset of all items along with the full count */
         FundingOpportunityListResult: {
             /**
@@ -17930,35 +24034,6 @@ export interface components {
         /** @description Assignment of a global role */
         GlobalRoleAssignment: {
             roleDefinition: components["schemas"]["AssignableRoleRef"];
-        };
-        /** @description A person's highlighted content */
-        HighlightedContent: {
-            /** @description References to highlighted courses. */
-            courses?: components["schemas"]["CourseRef"][] | null;
-            /** @description References to highlighted curricula vitae. */
-            curriculaVitae?: components["schemas"]["CurriculumVitaeRef"][] | null;
-            /** @description References to highlighted research outputs. */
-            researchOutputs?: components["schemas"]["ResearchOutputRef"][] | null;
-            /** @description References to highlighted activities. */
-            activities?: components["schemas"]["ActivityRef"][] | null;
-            /** @description References to highlighted applications. */
-            applications?: components["schemas"]["ApplicationRef"][] | null;
-            /** @description References to highlighted awards. */
-            awards?: components["schemas"]["AwardRef"][] | null;
-            /** @description References to highlighted prizes. */
-            prizes?: components["schemas"]["PrizeRef"][] | null;
-            /** @description References to highlighted projects. */
-            projects?: components["schemas"]["ProjectRef"][] | null;
-            /** @description References to highlighted press media. */
-            pressMedia?: components["schemas"]["PressMediaRef"][] | null;
-            /** @description References to highlighted impacts. */
-            impacts?: components["schemas"]["ImpactRef"][] | null;
-            /** @description References to highlighted datasets. */
-            datasets?: components["schemas"]["DataSetRef"][] | null;
-            /** @description References to highlighted student theses. */
-            studentTheses?: components["schemas"]["StudentThesisRef"][] | null;
-            /** @description References to highlighted equipment. */
-            equipment?: components["schemas"]["EquipmentRef"][] | null;
         };
         /** @description A relation describing the association between honorary staff and organization */
         HonoraryStaffOrganizationAssociation: Omit<components["schemas"]["PersonOrganizationAssociation"], "typeDiscriminator"> & {
@@ -18172,6 +24247,34 @@ export interface components {
             /** @description IDs that this object corresponds to in external systems. */
             identifiers?: components["schemas"]["Identifier"][] | null;
         };
+        /** @description Create a filter for impacts */
+        ImpactFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by impact type URIs. Allowed values can be retrieved from GET /impacts/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the impact */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /impacts/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /impacts/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description An association to an impact */
         ImpactImpactAssociation: {
             impact: components["schemas"]["ImpactRef"];
@@ -18199,18 +24302,6 @@ export interface components {
         ImpactProjectAssociation: {
             project: components["schemas"]["ProjectRef"];
         };
-        /** @description Create a query for impact */
-        ImpactQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description A reference to impact */
         ImpactRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -18226,6 +24317,19 @@ export interface components {
         /** @description An association to a student thesis */
         ImpactStudentThesisAssociation: {
             studentThesis: components["schemas"]["StudentThesisRef"];
+        };
+        /** @description Filter by an integer range (inclusive on both bounds). */
+        IntegerRangeFilter: {
+            /**
+             * Format: int32
+             * @description Lower bound of the range (inclusive).
+             */
+            from?: number | null;
+            /**
+             * Format: int32
+             * @description Upper bound of the range (inclusive).
+             */
+            to?: number | null;
         };
         /** @description An association between an internal person and the activity */
         InternalActivityPersonAssociation: Omit<WithRequired<components["schemas"]["AbstractActivityPersonAssociation"], "role">, "typeDiscriminator"> & {
@@ -18263,6 +24367,38 @@ export interface components {
              */
             typeDiscriminator: "InternalAwardHolderAssociation";
         };
+        /** @description An association between an internal person and a contract */
+        InternalClassifiedContractPersonAssociation: {
+            typeDiscriminator: "InternalClassifiedContractPersonAssociation";
+        } & (Omit<WithRequired<components["schemas"]["AbstractClassifiedContractPersonAssociation"], "role">, "typeDiscriminator"> & {
+            person?: components["schemas"]["PersonRef"];
+            /** @description A collection of organizational unit affiliations. */
+            organizations?: components["schemas"]["OrganizationRef"][] | null;
+        });
+        /** @description An association for an internal person who lectured a given course occurrence. */
+        InternalClassifiedCourseLecturerAssociation: Omit<WithRequired<components["schemas"]["AbstractClassifiedCourseLecturerAssociation"], "role">, "typeDiscriminator"> & {
+            person: components["schemas"]["PersonRef"];
+            /** @description A collection of organizational unit affiliations. */
+            organizations?: components["schemas"]["OrganizationRef"][] | null;
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            typeDiscriminator: "InternalClassifiedCourseLecturerAssociation";
+        };
+        /** @description An internal association with the ethical review. */
+        InternalClassifiedEthicalReviewPersonAssociation: Omit<WithRequired<components["schemas"]["AbstractClassifiedEthicalReviewPersonAssociation"], "role">, "typeDiscriminator"> & {
+            person: components["schemas"]["PersonRef"];
+            /** @description A collection of organizational unit affiliations. */
+            organizations?: components["schemas"]["OrganizationRef"][] | null;
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            typeDiscriminator: "InternalClassifiedEthicalReviewPersonAssociation";
+        };
         /** @description An internal collaborator associated with the content. */
         InternalCollaboratorAssociation: Omit<components["schemas"]["CollaboratorAssociation"], "typeDiscriminator"> & {
             organization: components["schemas"]["OrganizationRef"];
@@ -18287,6 +24423,8 @@ export interface components {
             country?: components["schemas"]["ClassificationRef"];
             /** @description True if the contributor is the corresponding author, false otherwise. */
             correspondingAuthor?: boolean;
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             name: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
             person: components["schemas"]["PersonRef"];
@@ -18406,6 +24544,8 @@ export interface components {
             country?: components["schemas"]["ClassificationRef"];
             name: components["schemas"]["Name"];
             role: components["schemas"]["ClassificationRef"];
+            /** @description True if the content should be hidden from the person's portal profile, false otherwise. */
+            associationHidden?: boolean;
             person: components["schemas"]["PersonRef"];
             /** @description A collection of organizational unit affiliations. */
             organizations?: components["schemas"]["OrganizationRef"][] | null;
@@ -18511,6 +24651,30 @@ export interface components {
              */
             typeDiscriminator: "JournalEditorialWorkAssociation";
         };
+        /** @description Create a filter for journals */
+        JournalFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by journal type URIs. Allowed values can be retrieved from GET /journals/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the journal */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /journals/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /journals/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description A list of journals */
         JournalListResult: {
             /**
@@ -18551,18 +24715,6 @@ export interface components {
             /** @description The title of the journal. */
             readonly title?: string;
         };
-        /** @description Create a query for journals */
-        JournalsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description List of free keywords */
         Keyword: {
             /**
@@ -18582,6 +24734,10 @@ export interface components {
              * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
              */
             readonly pureId?: number;
+            /** @description State of the keyword container. Indicates whether the keyword is accepted (ACCEPTED) or auto-accepted (AUTO_ACCEPTED). */
+            state?: string | null;
+            /** @description Origin of the keyword container indicating how it was created. Possible values: USER_SUPPLIED (manually added), PROPAGATED. Defaults to USER_SUPPLIED when not specified on write. */
+            origin?: string | null;
             structuredKeyword: components["schemas"]["ClassificationRef"];
             /** @description Free keywords */
             freeKeywords?: components["schemas"]["Keyword"][] | null;
@@ -18595,7 +24751,92 @@ export interface components {
             /** @description Unique name of the configuration that specifies this keyword group */
             logicalName: string;
             name?: components["schemas"]["LocalizedString"];
+            /** @description Identifiers related to the KeywordGroup. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
             typeDiscriminator: string;
+        };
+        /** @description A specification of the allowed behavior of a specified keyword group */
+        KeywordGroupConfiguration: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            /** @description Identifiers related to the KeywordGroupConfiguration. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description The content system name this configuration applies to */
+            targetSystemName: string;
+            /** @description The OpenAPI schema type of this keyword configuration */
+            readonly keywordGroupType?: string;
+            name?: components["schemas"]["LocalizedString"];
+            description?: components["schemas"]["FormattedLocalizedString"];
+            classificationScheme?: components["schemas"]["ClassificationSchemeRef"];
+            /** @description Defines if user defined keywords are allowed */
+            allowUserdefinedKeywords?: boolean;
+            /** @description Defines if selection of classifications is limited to leafs or also intermediate nodes */
+            limitToLeafSelection?: boolean;
+            /** @description Defines a logical name for the group that makes it easy to find */
+            logicalName: string;
+            /**
+             * Format: int32
+             * @description Used to order keyword group configurations for the target family. Keyword groups will also be ordered in the contexts they appear in. The kKeyword group configuration with the highest weight value comes first.
+             */
+            weight: number;
+            /**
+             * Format: int32
+             * @description Used to set the minimum amount of keywords that has to be chosen from this keyword group
+             */
+            minAmountOfKeywords?: number | null;
+            /**
+             * Format: int32
+             * @description Used to set the maximum amount of keywords that can to be chosen from this keyword group
+             */
+            maxAmountOfKeywords?: number | null;
+            /** @description List of roles that may modify this keyword group where it is in use on some content. An empty set indicates there is no limit on which roles may edit the group */
+            modifyingRoles?: (string | null)[] | null;
+            /**
+             * @description User defined keyword edit mode
+             * @enum {string}
+             */
+            userdefinedKeywordEditMode?: "SUBMISSION_LOCALE" | "ALL_SUPPORTED_SUBMISSION_LOCALES" | "ALL_SUPPORTED_LOCALES";
+            /**
+             * @description Select sorting order of in the selection mode
+             * @enum {string}
+             */
+            selectionModeSortingOrder?: "ASCENDING" | "DESCENDING" | "SCHEMA_INDEX";
+            /** @description A list of tags that can be used to identify this group. Any string can be used as a tag, but there are a few strings that have a special interpretation: 1) 'visible-on-portal' - keywords are shown in the portal, 2) 'visible-in-ws' - keywords are accessible through the web service, 3) 'visible-in-long-renderers' - keywords are shown in long renderings of content, 4) 'show-filter-on-portal' - there will be a filter option for keywords of this group on the portal. */
+            tags?: string[];
+            /** @description The schema name of the type (with the ability to associate keywords) on which the keyword group configuration is related to, e.g. StaffOrganizationAssociation. It can also be set to null (default value), which means the keyword group configuration is related to the main type (the target system name) and not a relation of the main type. */
+            relationType?: string | null;
+            /** @description The content system name */
+            readonly systemName?: string;
         };
         /** @description A reference to a keyword group configuration */
         KeywordGroupConfigurationRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -18642,6 +24883,16 @@ export interface components {
              * @enum {string}
              */
             typeDiscriminator: "LinkElectronicVersion";
+        };
+        /** @description A link identifier */
+        LinkIdentifier: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The link identifier */
+            linkIdentifier?: string | null;
         };
         /** @description The complete picture of where a local role is to be assigned */
         LocalRoleAssignment: {
@@ -18747,19 +24998,6 @@ export interface components {
             /** @description Metric collection items */
             items?: components["schemas"]["MetricCollectionItem"][];
         };
-        /** @description Information about a set of related metrics, usually from a single provider */
-        MetricCollectionDefinition: {
-            /** @description Information about each metric in the collection */
-            metrics?: components["schemas"]["MetricDefinition"][];
-            /** @description ID of the metric collection */
-            collectionId: string;
-            name: components["schemas"]["LocalizedString"];
-        };
-        /** @description List of metric collection definitions */
-        MetricCollectionDefinitionList: {
-            /** @description Information about each metric collection */
-            items?: components["schemas"]["MetricCollectionDefinition"][];
-        };
         /** @description A metric collection. Contents a list of metric values. */
         MetricCollectionItem: {
             source?: components["schemas"]["ClassificationRef"];
@@ -18771,14 +25009,6 @@ export interface components {
             year?: number | null;
             /** @description List of metric values. */
             metricValues: components["schemas"]["MetricValue"][];
-        };
-        /** @description Information about how a specific metric is defined; how data of the metric is structured */
-        MetricDefinition: {
-            /** @description Unique identifier of metric definition */
-            metricId: string;
-            /** @description Type of value handled by the metric */
-            valueType: string;
-            name?: components["schemas"]["LocalizedString"];
         };
         /** @description A metric value, that contains one piece of data. Only one type of value can be set at a time, and it must match the specification of the metric definition. */
         MetricValue: {
@@ -18797,6 +25027,155 @@ export interface components {
             booleanValue?: boolean | null;
             classificationValue?: components["schemas"]["ClassificationRef"];
         };
+        /** @description A milestone. */
+        Milestone: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            /**
+             * Format: date
+             * @description The deadline date of the milestone.
+             */
+            deadline?: string | null;
+            completionState?: components["schemas"]["ClassificationRef"];
+            /**
+             * Format: date
+             * @description The date when the milestone was completed. This can only be set when 'completionState' property value is 'completed'
+             */
+            completedDate?: string | null;
+            award?: components["schemas"]["AwardRef"];
+            application?: components["schemas"]["ApplicationRef"];
+            project?: components["schemas"]["ProjectRef"];
+            ethicalReview?: components["schemas"]["EthicalReviewRef"];
+            contract?: components["schemas"]["ContractRef"];
+            completedBy?: components["schemas"]["UserRef"];
+            milestoneState?: components["schemas"]["ClassificationRef"];
+            title: components["schemas"]["LocalizedString"];
+            /** @description List of reminders */
+            reminders?: components["schemas"]["MilestoneReminder"][];
+            /** @description The user role for the milestone for administrative milestones */
+            administrativeRole?: string | null;
+            academicRole?: components["schemas"]["ClassificationRef"];
+            description?: components["schemas"]["FormattedLocalizedString"];
+            category?: components["schemas"]["ClassificationRef"];
+            /**
+             * @description Selected milestone type. Based on the value used for 'milestoneType', it is mandatory to fill either 'academicRole' or 'administrativeRole' property as well.
+             * @enum {string}
+             */
+            milestoneType: "ACADEMIC" | "ADMINISTRATIVE";
+            /** @description A collection of documents related to the milestone. */
+            documents?: components["schemas"]["MilestoneDocument"][] | null;
+            /**
+             * @description The specific users chosen to be responsible for the content.
+             *     When milestone type is 'Academic', responsible user can be one of the associated academic, that have a role on the content, that matches the responsible role.
+             *     When the type is 'Administrative', responsible user must have an administrator role, that matches the selected role.
+             *     When the milestone role is an editor role, the selected user must have an editorial role that matches the owner or related organizations of the milestone.
+             */
+            responsibleUsers?: components["schemas"]["UserRef"][];
+            /** @description Identifiers related to the milestone. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description A milestone document */
+        MilestoneDocument: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The id of the file */
+            readonly fileId?: string;
+            /** @description The documents file name */
+            fileName: string;
+            /** @description The documents mime type */
+            mimeType: string;
+            /**
+             * Format: int64
+             * @description The documents size in bytes
+             */
+            size?: number;
+            /** @description Download url for the binary file */
+            readonly url?: string;
+            /** @description Locations of the binary file in file stores. */
+            readonly fileStoreLocations?: {
+                [key: string]: string;
+            };
+            uploadedFile?: components["schemas"]["UploadedFile"];
+            remoteFile?: components["schemas"]["RemoteFile"];
+            /**
+             * Format: byte
+             * @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files
+             */
+            fileData?: string;
+            /** @description Document title */
+            title?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            visibility: components["schemas"]["Visibility"];
+            /** @description The user that created the document */
+            readonly creator?: string;
+            /**
+             * Format: date-time
+             * @description Create date for the document
+             */
+            readonly created?: string;
+        };
+        /** @description Create a filter for milestones */
+        MilestoneFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            orderBy?: string;
+        };
+        /** @description List of milestones. Can contain a subset of all items along with the full count */
+        MilestoneListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Milestones */
+            items?: components["schemas"]["Milestone"][];
+        };
         /** @description A reference to a milestone */
         MilestoneRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -18805,6 +25184,24 @@ export interface components {
              */
             systemName: "Milestone";
         }) | null;
+        /** @description A milestone reminder. */
+        MilestoneReminder: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: int32
+             * @description Number of units in reminder period.
+             */
+            value: number;
+            /**
+             * @description The time unit of the reminder.
+             * @enum {string}
+             */
+            timeUnit: "MONTH" | "WEEK" | "DAY";
+        };
         /** @description A name describing a person, made up of given- and family name */
         Name: {
             firstName?: string;
@@ -18940,6 +25337,34 @@ export interface components {
             /** @description The content system name */
             readonly systemName?: string;
         };
+        /** @description Create a filter for organizations. The lifecycle selectors 'active' and 'former' are opposite aliases (former=true is equivalent to active=false, and former=false to active=true); supplying contradictory values is rejected with a 400. Future organizations (start date after today) are selected by neither value. */
+        OrganizationFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by organization type URIs. Allowed values can be retrieved from GET /organizations/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the organization */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description When true, only active (current) organizations are returned; when false, only former organizations. Optional and mutually exclusive with a contradictory 'former' value. */
+            active?: boolean;
+            /** @description When true, only former organizations are returned; when false, only active (current) organizations. Optional and mutually exclusive with a contradictory 'active' value. */
+            former?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /organizations/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description A list of organizations */
         OrganizationListResult: {
             /**
@@ -18963,18 +25388,6 @@ export interface components {
              */
             systemName: "Organization";
         }) | null;
-        /** @description Create a query for organizations */
-        OrganizationsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description Other activity */
         OtherActivity: Omit<WithRequired<components["schemas"]["Activity"], "managingOrganization" | "period" | "persons" | "type" | "visibility">, "typeDiscriminator"> & {
             title: components["schemas"]["FormattedLocalizedString"];
@@ -19206,9 +25619,9 @@ export interface components {
             customDefinedFields?: components["schemas"]["CustomDefinedFields"];
             workflow?: components["schemas"]["Workflow"];
             mainResearchArea?: components["schemas"]["ClassificationRef"];
+            profiled?: boolean;
             /** @description The content system name */
             readonly systemName?: string;
-            profiled?: boolean;
         };
         /** @description Leave of absence held by a person */
         PersonClassifiedLeaveOfAbsence: {
@@ -19220,6 +25633,85 @@ export interface components {
             classification?: components["schemas"]["ClassificationRef"];
             period?: components["schemas"]["DateRange"];
         };
+        /** @description The expertise of the person. */
+        PersonExpertise: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            workflow?: components["schemas"]["Workflow"];
+            /** @description A collection of area of expertise. */
+            readonly areaOfExpertise?: string[] | null;
+            /** @description A collection of area of expertise classifications. */
+            areaOfExpertiseClassifications?: components["schemas"]["ClassificationRef"][] | null;
+            /** @description Indicates willingness to media. */
+            readonly willingnessToMedia?: boolean | null;
+            /** @description Indicates moderated willingness to media. */
+            moderatedWillingnessToMedia?: boolean | null;
+            person?: components["schemas"]["PersonRef"];
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description Create a filter for person expertises */
+        PersonExpertiseFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by person expertise type URIs. Allowed values can be retrieved from GET /person-expertises/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /person-expertises/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+        };
+        /** @description List of Persons Expertise. Can contain a subset of all items along with the full count */
+        PersonExpertiseListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description List of Persons Expertise */
+            items?: components["schemas"]["PersonExpertise"][];
+        };
         /** @description A reference to a person expertise */
         PersonExpertiseRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -19228,6 +25720,42 @@ export interface components {
              */
             systemName: "PersonExpertise";
         }) | null;
+        /** @description Create a filter for persons */
+        PersonFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the person */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /persons/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by the UUIDs of the organizations the person is associated with, through a staff, student, honorary staff or visiting scholar association. Both current and former associations match unless restricted with 'active' / 'former'. Matches the given organizations exactly unless 'includeSubOrganizations' is true. */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            /** @description Inclusive lifecycle selector (not a two-way partition; a person's staff-association lifecycle has four states: active, former, future and unaffiliated). When true, only persons with at least one active organization association (period has started and has not yet ended) are returned. When false, only persons with no active association are returned - a negative selector that also matches future-only and unaffiliated persons. Omitted imposes no constraint. Can be combined with 'former': true values are OR-combined and widen the result to the union of the selected states. */
+            active?: boolean;
+            /** @description Inclusive lifecycle selector. When true, only former persons are returned, i.e. persons that have a past organization association and no active or future association. A false or omitted value imposes no lifecycle constraint. Can be combined with 'active': true values are OR-combined (union). Note that future-only and unaffiliated persons match neither 'active'=true nor 'former'=true; use 'active'=false to include them. */
+            former?: boolean;
+            /** @description Filter by profile state: when true, only persons selected to be profiled by the profile refinement service are returned; when false, only persons not selected are returned. Alias of 'selectedForProfileRefinementService'; supplying contradictory values for the two is rejected with a 400. Requires the author profiling module: on installations without it this field is ignored (no constraint applied); omitted imposes no constraint. */
+            profiled?: boolean;
+            /** @description Filter by profile state. Alias of 'profiled': when true, only persons selected for the profile refinement service are returned; when false, only persons not selected are returned. Supplying a value that contradicts 'profiled' is rejected with a 400. Requires the author profiling module: on installations without it this field is ignored (no constraint applied); omitted imposes no constraint. */
+            selectedForProfileRefinementService?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /persons/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of persons. Can contain a subset of all items along with the full count */
         PersonListResult: {
             /**
@@ -19274,33 +25802,6 @@ export interface components {
              */
             systemName: "Person";
         }) | null;
-        /** @description Association between a person and their supervisee */
-        PersonSuperviseeAssociation: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            period?: components["schemas"]["DateRange"];
-            /**
-             * Format: int32
-             * @description Percentage for which the Supervisor is responsible for the total supervision
-             */
-            supervisionPercentage?: number;
-            supervisorRole?: components["schemas"]["ClassificationRef"];
-            supervisee?: components["schemas"]["PersonRef"];
-        };
-        /** @description A list of supervision associations between persons */
-        PersonSuperviseeAssociationListResult: {
-            /**
-             * Format: int32
-             * @description The full count, ignoring paging
-             */
-            count?: number;
-            pageInformation?: components["schemas"]["PageInformation"];
-            /** @description Supervisee Associations */
-            items?: components["schemas"]["PersonSuperviseeAssociation"][];
-        };
         /** @description The association data of a person and their supervisor */
         PersonSupervisorAssociation: {
             /**
@@ -19316,18 +25817,6 @@ export interface components {
             supervisionPercentage?: number;
             supervisorRole?: components["schemas"]["ClassificationRef"];
             supervisor?: components["schemas"]["InternalOrExternalSupervisor"];
-        };
-        /** @description Create a query for persons */
-        PersonsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
         };
         /** @description A piece of press, media, or other sort of news clipping. */
         PressMedia: {
@@ -19381,13 +25870,77 @@ export interface components {
             managingOrganization?: components["schemas"]["OrganizationRef"];
             /** @description Identifiers related to the project. */
             identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description A collection of related activities. */
+            activities?: components["schemas"]["PressMediaActivityAssociation"][] | null;
+            /** @description A collection of related datasets. */
+            dataSets?: components["schemas"]["PressMediaDataSetAssociation"][] | null;
+            /** @description A collection of related equipment. */
+            equipment?: components["schemas"]["PressMediaEquipmentAssociation"][] | null;
+            /** @description A collection of related impacts. */
+            impacts?: components["schemas"]["PressMediaImpactAssociation"][] | null;
+            /** @description A collection of related press media. */
+            pressMedia?: components["schemas"]["PressMediaPressMediaAssociation"][] | null;
+            /** @description A collection of related prizes. */
+            prizes?: components["schemas"]["PressMediaPrizeAssociation"][] | null;
+            /** @description A collection of related projects. */
+            projects?: components["schemas"]["PressMediaProjectAssociation"][] | null;
+            /** @description A collection of related research outputs. */
+            researchOutputs?: components["schemas"]["PressMediaResearchOutputAssociation"][] | null;
+            /** @description A collection of related student theses. */
+            studentTheses?: components["schemas"]["PressMediaStudentThesisAssociation"][] | null;
             /** @description The content system name */
             readonly systemName?: string;
+        };
+        /** @description An association to an activity. */
+        PressMediaActivityAssociation: {
+            activity: components["schemas"]["ActivityRef"];
         };
         /** @description A relation to a press/media, optionally in the context of the Award that made it possible. */
         PressMediaAwardableAssociation: {
             award?: components["schemas"]["AwardRef"];
             pressMedia: components["schemas"]["PressMediaRef"];
+        };
+        /** @description An association to a dataset. */
+        PressMediaDataSetAssociation: {
+            dataSet: components["schemas"]["DataSetRef"];
+        };
+        /** @description An association to a piece of equipment. */
+        PressMediaEquipmentAssociation: {
+            equipment: components["schemas"]["EquipmentRef"];
+        };
+        /** @description Create a filter for press media */
+        PressMediaFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by press/media type URIs. Allowed values can be retrieved from GET /pressmedia/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the press/media */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /pressmedia/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /pressmedia/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description An association to an impact. */
+        PressMediaImpactAssociation: {
+            impact: components["schemas"]["ImpactRef"];
         };
         /** @description List of Press Media. Can contain a subset of all items along with the full count */
         PressMediaListResult: {
@@ -19400,17 +25953,17 @@ export interface components {
             /** @description Press Media */
             items?: components["schemas"]["PressMedia"][];
         };
-        /** @description Query for searching press media */
-        PressMediaQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
+        /** @description An association to a press media. */
+        PressMediaPressMediaAssociation: {
+            pressMedia: components["schemas"]["PressMediaRef"];
+        };
+        /** @description An association to a prize. */
+        PressMediaPrizeAssociation: {
+            prize: components["schemas"]["PrizeRef"];
+        };
+        /** @description An association to a project. */
+        PressMediaProjectAssociation: {
+            project: components["schemas"]["ProjectRef"];
         };
         /** @description A reference to a press/media */
         PressMediaRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -19420,6 +25973,14 @@ export interface components {
              */
             systemName: "PressMedia";
         }) | null;
+        /** @description An association to a research output. */
+        PressMediaResearchOutputAssociation: {
+            researchOutput: components["schemas"]["ResearchOutputRef"];
+        };
+        /** @description An association to a student thesis. */
+        PressMediaStudentThesisAssociation: {
+            studentThesis: components["schemas"]["StudentThesisRef"];
+        };
         /** @description A primary external ID */
         PrimaryId: Omit<components["schemas"]["Identifier"], "typeDiscriminator"> & {
             /**
@@ -19508,6 +26069,10 @@ export interface components {
             activities?: components["schemas"]["PrizeActivityAssociation"][] | null;
             /** @description A collection of related research outputs. */
             researchOutputs?: components["schemas"]["PrizeResearchOutputAssociation"][] | null;
+            /** @description A collection of related impacts. */
+            impacts?: components["schemas"]["PrizeImpactAssociation"][] | null;
+            /** @description A collection of related press media. */
+            pressMedia?: components["schemas"]["PrizePressMediaAssociation"][] | null;
             /** @description A collection of related equipment. */
             equipment?: components["schemas"]["PrizeEquipmentAssociation"][] | null;
             /** @description A collection of related datasets. */
@@ -19540,6 +26105,40 @@ export interface components {
         PrizeEquipmentAssociation: {
             equipment: components["schemas"]["EquipmentRef"];
         };
+        /** @description Create a filter for prizes */
+        PrizeFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by prize type URIs. Allowed values can be retrieved from GET /prizes/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the prize */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /prizes/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /prizes/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description An association to an impact. */
+        PrizeImpactAssociation: {
+            impact: components["schemas"]["ImpactRef"];
+        };
         /** @description List of prizes. Can contain a subset of all items along with the full count */
         PrizeListResult: {
             /**
@@ -19550,6 +26149,10 @@ export interface components {
             pageInformation?: components["schemas"]["PageInformation"];
             /** @description Prizes */
             items?: components["schemas"]["Prize"][];
+        };
+        /** @description An association to press media. */
+        PrizePressMediaAssociation: {
+            pressMedia: components["schemas"]["PressMediaRef"];
         };
         /** @description An association to a project. */
         PrizeProjectAssociation: {
@@ -19570,18 +26173,6 @@ export interface components {
         /** @description An association to a student thesis. */
         PrizeStudentThesisAssociation: {
             studentThesis: components["schemas"]["StudentThesisRef"];
-        };
-        /** @description Create a query for prizes */
-        PrizesQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
         };
         /** @description RFC7807 Error details */
         ProblemDetails: {
@@ -19731,6 +26322,51 @@ export interface components {
             /** @description Reason for curtail */
             reason?: string | null;
         };
+        /**
+         * @description Create a filter for projects
+         * @example {
+         *       "workflowSteps": [
+         *         "approved"
+         *       ],
+         *       "visibilities": [
+         *         "FREE"
+         *       ],
+         *       "period": {
+         *         "from": "2024-01-01",
+         *         "to": "2024-12-31"
+         *       }
+         *     }
+         */
+        ProjectFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by project type URIs. Allowed values can be retrieved from GET /projects/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the project */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /projects/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            period?: components["schemas"]["DateTimeFilter"];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /projects/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of projects. Can contain a subset of all items along with the full count */
         ProjectListResult: {
             /**
@@ -19750,18 +26386,6 @@ export interface components {
              */
             systemName: "Project";
         }) | null;
-        /** @description Create a query for projects */
-        ProjectsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description A publication series. */
         PublicationSeries: {
             /**
@@ -19852,6 +26476,30 @@ export interface components {
              */
             typeDiscriminator: "PublisherEditorialWorkAssociation";
         };
+        /** @description Create a filter for publishers */
+        PublisherFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by publisher type URIs. Allowed values can be retrieved from GET /publishers/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the publisher */
+            freeKeywords?: string[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /publishers/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /publishers/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of publishers. Can contain a subset of all items along with the full count */
         PublisherListResult: {
             /**
@@ -19871,17 +26519,24 @@ export interface components {
              */
             systemName: "Publisher";
         }) | null;
-        /** @description Create a query for publishers */
-        PublishersQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
+        /** @description A ranked concept */
+        RankedConcept: {
+            concept: components["schemas"]["ConceptRef"];
+            /**
+             * Format: double
+             * @description The rank of the ranked concept. If this is not set on creation, the ranked concept will have a default rank value of 0
+             */
+            rank: number;
+            /**
+             * Format: double
+             * @description WeightedRank
+             */
+            weightedRank?: number | null;
+            /**
+             * Format: int32
+             * @description Frequency
+             */
+            frequency?: number | null;
         };
         /** @description A reference to a Ref2014UnitOfAssessment */
         Ref2014UnitOfAssessmentRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
@@ -20042,10 +26697,54 @@ export interface components {
             award?: components["schemas"]["AwardRef"];
             researchOutput: components["schemas"]["ResearchOutputRef"];
         };
-        /** @description An association to a data set. */
+        /** @description An association to a dataset. */
         ResearchOutputDataSetAssociation: {
             dataSet: components["schemas"]["DataSetRef"];
         } | null;
+        /** @description Create a filter for research outputs */
+        ResearchOutputFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by research output type URIs. Allowed values can be retrieved from GET /research-outputs/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the research output */
+            freeKeywords?: string[];
+            /** @description Filter by publication category URIs. Allowed values can be retrieved from GET /research-outputs/allowed-categories */
+            categoryUris?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /research-outputs/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by whether the research output is peer reviewed. See GET /research-outputs/allowed-peer-review-configurations for valid combinations with type and category */
+            peerReview?: boolean;
+            /** @description Filter by whether the research output is internationally peer reviewed. See GET /research-outputs/allowed-peer-review-configurations for valid combinations with type and category */
+            internationalPeerReview?: boolean;
+            /** @description Filter by whether the research output has a DOI */
+            hasDoi?: boolean;
+            submissionYear?: components["schemas"]["IntegerRangeFilter"];
+            publicationYear?: components["schemas"]["IntegerRangeFilter"];
+            /** @description Filter by publication status URIs. Allowed values can be retrieved from GET /research-outputs/allowed-publication-statuses */
+            publicationStatuses?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            /** @description Filter by contributor (person) UUIDs */
+            contributorUuids?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /research-outputs/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description An association to an impact. */
         ResearchOutputImpactAssociation: {
             impact: components["schemas"]["ImpactRef"];
@@ -20060,25 +26759,6 @@ export interface components {
             pageInformation?: components["schemas"]["PageInformation"];
             /** @description ResearchOutput */
             items?: components["schemas"]["ResearchOutput"][];
-        };
-        /** @description A specification for a research output type and the allowed combinations of it's interrelated fields: category, peerReview, and internationPeerReview */
-        ResearchOutputPeerReviewConfiguration: {
-            researchOutputType?: components["schemas"]["ClassificationRef"];
-            /** @description The valid combinations of the interrelated fields */
-            readonly allowedCombinations?: components["schemas"]["ResearchOutputPeerReviewConfigurationCombination"][];
-        };
-        /** @description A specification for a publication category and it's interrelated fields: peerReview and internationalPeerReview */
-        ResearchOutputPeerReviewConfigurationCombination: {
-            category?: components["schemas"]["ClassificationRef"];
-            /**
-             * @description Research output peer reviewable
-             * @enum {string}
-             */
-            readonly peerReviewable?: "NOT_PEER_REVIEWABLE" | "PEER_REVIEWABLE" | "INTERNATIONAL_PEER_REVIEWABLE";
-        };
-        /** @description List of research output peer review configurations */
-        ResearchOutputPeerReviewConfigurationListResult: {
-            researchOutputPeerReviewConfigurations?: components["schemas"]["ResearchOutputPeerReviewConfiguration"][];
         };
         /** @description An association to a press media. */
         ResearchOutputPressMediaAssociation: {
@@ -20100,18 +26780,6 @@ export interface components {
         ResearchOutputStudentThesisAssociation: {
             studentThesis: components["schemas"]["StudentThesisRef"];
         } | null;
-        /** @description Create a query for researchOutputs */
-        ResearchOutputsQuery: {
-            uuids?: string[];
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-            orderings?: string[];
-            /** @description String used to perform search */
-            searchString?: string;
-            orderBy?: string;
-        };
         /** @description Planned and actual research commitment. */
         ResearcherCommitment: {
             /**
@@ -20139,6 +26807,90 @@ export interface components {
              */
             systemName: "Review";
         }) | null;
+        /** @description A semester */
+        Semester: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            title: components["schemas"]["LocalizedString"];
+            /** @description The link of the semester */
+            link?: string | null;
+            education?: components["schemas"]["EducationRef"];
+            /** @description Indicates if the semester is currently active */
+            active: boolean;
+            /** @description Identifiers related to the semester. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description Create a filter for semester */
+        SemesterFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            orderBy?: string;
+        };
+        /** @description List of semesters. Can contain a subset of all items along with the full count */
+        SemesterListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Semester */
+            items?: components["schemas"]["Semester"][];
+        };
+        /** @description Create a query for semester */
+        SemesterQuery: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
         /** @description A reference to semester */
         SemesterRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
             /**
@@ -20195,6 +26947,101 @@ export interface components {
              */
             readonly lastUpdatedDate?: string | null;
         };
+        /** @description List of allowed source-system (id-source) names */
+        SourceIdNamesList: {
+            /** @description Distinct source-system names that can be used as 'idSource' in a source identifier lookup. */
+            sourceIdNames?: string[];
+        };
+        /** @description A specialization */
+        Specialization: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            name: components["schemas"]["LocalizedString"];
+            /** @description Indicates if the specialization is active */
+            active: boolean;
+            education?: components["schemas"]["EducationRef"];
+            /** @description Identifiers related to the specialization. */
+            identifiers?: components["schemas"]["Identifier"][] | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description Create a filter for specializations */
+        SpecializationFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            orderBy?: string;
+        };
+        /** @description List of specializations. Can contain a subset of all items along with the full count */
+        SpecializationListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Specialization */
+            items?: components["schemas"]["Specialization"][];
+        };
+        /** @description Create a query for specialization */
+        SpecializationQuery: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A reference to a specialization */
+        SpecializationRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            systemName: "Specialization";
+        }) | null;
         /** @description A relation describing the association between Staff and organization */
         StaffOrganizationAssociation: Omit<components["schemas"]["PersonOrganizationAssociation"], "typeDiscriminator"> & {
             contractType?: components["schemas"]["ClassificationRef"];
@@ -20275,14 +27122,321 @@ export interface components {
              */
             typeDiscriminator: "StudentOrganizationAssociation";
         };
-        /** @description Create a query for student theses */
-        StudentThesesQuery: {
-            uuids?: string[];
+        /** @description A student project */
+        StudentProject: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            /** @description The Publishing institution of the student thesis */
+            publishingInstitution?: string | null;
+            /** @description Whether the student project has supervisors or not */
+            hasSupervisors: boolean;
+            /** @description A collection of supervisors */
+            supervisors?: components["schemas"]["StudentProjectSupervisor"][];
+            /** @description Place of Publishing */
+            publishingPlace?: string | null;
+            /** @description The location */
+            location?: string | null;
+            /** @description The placement */
+            placement?: string | null;
+            /** @description The contact info for the student project */
+            contactInfo?: string | null;
+            /** @description The room where the exam will take/took place */
+            room?: string | null;
+            /** @description The time when the exam will take/took place */
+            time?: string | null;
+            /** @description The examiner of the exam of the student thesis */
+            examiner?: string | null;
+            /** @description The student project documents */
+            documents?: components["schemas"]["StudentProjectDocument"][];
+            /** @description The student project appendix documents */
+            appendices?: components["schemas"]["StudentProjectAppendixDocument"][];
+            /** @description The educations of the student project */
+            educations: components["schemas"]["EducationAssociation"][];
+            /** @description Text field to capture any authors who could not be identified as an author model */
+            authorComment?: string | null;
+            /** @description Whether it has an external collaboration or not */
+            externalCollaboration: boolean;
+            /** @description The external collaborators of the student project */
+            externalCollaborators?: components["schemas"]["StudentProjectExternalCollaborator"][];
+            campus?: components["schemas"]["ClassificationRef"];
+            organization?: components["schemas"]["OrganizationRef"];
+            /** @description A number of email addresses that will be notified once this student project enters the validated workflow step */
+            notificationRecipients?: components["schemas"]["StudentProjectNotificationRecipient"][];
+            /** @description The collection of authors of the student project */
+            authors: components["schemas"]["StudentProjectAuthor"][];
+            title: components["schemas"]["FormattedLocalizedString"];
+            subTitle?: components["schemas"]["FormattedLocalizedString"];
+            studentProjectAbstract?: components["schemas"]["FormattedLocalizedString"];
+            language: components["schemas"]["ClassificationRef"];
+            /**
+             * Format: int32
+             * @description The number of pages in the production. Not used by patents
+             */
+            numberOfPages?: number | null;
+            publicationDate: components["schemas"]["CompoundDate"];
+            /** @description Indicates if the Student Project is confidential */
+            confidential: boolean;
+            type: components["schemas"]["ClassificationRef"];
+            visibility: components["schemas"]["Visibility"];
+            /** @description A collection of links */
+            links?: components["schemas"]["Link"][];
+            /** @description A collection of images */
+            images?: components["schemas"]["ImageFile"][];
+            workflow?: components["schemas"]["Workflow"];
+            /** @description Groups of keywords associated with the student project. */
+            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description A student project appendix document */
+        StudentProjectAppendixDocument: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The id of the file */
+            readonly fileId?: string;
+            /** @description The documents file name */
+            fileName: string;
+            /** @description The documents mime type */
+            mimeType: string;
+            /**
+             * Format: int64
+             * @description The documents size in bytes
+             */
+            size?: number;
+            /** @description Download url for the binary file */
+            readonly url?: string;
+            /** @description Locations of the binary file in file stores. */
+            readonly fileStoreLocations?: {
+                [key: string]: string;
+            };
+            uploadedFile?: components["schemas"]["UploadedFile"];
+            remoteFile?: components["schemas"]["RemoteFile"];
+            /**
+             * Format: byte
+             * @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files
+             */
+            fileData?: string;
+            /** @description Document title */
+            title?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            license?: components["schemas"]["ClassificationRef"];
+            /**
+             * Format: date
+             * @description The date the document will be available on the portal
+             */
+            readonly visibleOnPortalDate?: string;
+            visibility: components["schemas"]["Visibility"];
+            /** @description The user that created the document */
+            readonly creator?: string;
+            /**
+             * Format: date-time
+             * @description Create date for the document
+             */
+            readonly created?: string;
+        };
+        /** @description The collection of authors of the student project */
+        StudentProjectAuthor: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            name: components["schemas"]["Name"];
+            /** @description The email of the author */
+            email: string;
+            /** @description The student id of the author */
+            studentID?: string | null;
+        };
+        /** @description A student project document */
+        StudentProjectDocument: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The id of the file */
+            readonly fileId?: string;
+            /** @description The documents file name */
+            fileName: string;
+            /** @description The documents mime type */
+            mimeType: string;
+            /**
+             * Format: int64
+             * @description The documents size in bytes
+             */
+            size?: number;
+            /** @description Download url for the binary file */
+            readonly url?: string;
+            /** @description Locations of the binary file in file stores. */
+            readonly fileStoreLocations?: {
+                [key: string]: string;
+            };
+            uploadedFile?: components["schemas"]["UploadedFile"];
+            remoteFile?: components["schemas"]["RemoteFile"];
+            /**
+             * Format: byte
+             * @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files
+             */
+            fileData?: string;
+            /** @description Document title */
+            title?: string | null;
+            type: components["schemas"]["ClassificationRef"];
+            license?: components["schemas"]["ClassificationRef"];
+            /**
+             * Format: date
+             * @description The date the document will be available on the portal
+             */
+            readonly visibleOnPortalDate?: string;
+            visibility: components["schemas"]["Visibility"];
+            /** @description The user that created the document */
+            readonly creator?: string;
+            /**
+             * Format: date-time
+             * @description Create date for the document
+             */
+            readonly created?: string;
+            /**
+             * Format: date
+             * @description The embargo date for the student project document
+             */
+            embargoDate?: string | null;
+        };
+        /** @description An external collaborator of a student project */
+        StudentProjectExternalCollaborator: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            externalOrganization: components["schemas"]["ExternalOrganizationRef"];
+            externalCollaboratorRole: components["schemas"]["ClassificationRef"];
+            name: components["schemas"]["Name"];
+            /** @description The title of the external collaborator */
+            title?: string | null;
+            /** @description The email of the external collaborator */
+            email: string;
+        };
+        /** @description Create a filter for student projects */
+        StudentProjectFilter: {
             /** Format: int32 */
             size?: number;
             /** Format: int32 */
             offset?: number;
             orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by student project type URIs. Allowed values can be retrieved from GET /student-projects/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the student project */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /student-projects/allowed-workflow-steps */
+            workflowSteps?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /student-projects/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
+        /** @description List of student projects. Can contain a subset of all items along with the full count */
+        StudentProjectListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description StudentProject */
+            items?: components["schemas"]["StudentProject"][];
+        };
+        /** @description A number of email addresses that will be notified once this student project enters the validated workflow step */
+        StudentProjectNotificationRecipient: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description The email address for the notification recipient */
+            emailAddress: string;
+        };
+        /** @description Create a query for studentProject */
+        StudentProjectQuery: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A reference to a student project */
+        StudentProjectRef: (Omit<WithRequired<components["schemas"]["ContentRef"], "uuid">, "systemName"> & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            systemName: "StudentProject";
+        }) | null;
+        /** @description A supervisor for a student project */
+        StudentProjectSupervisor: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            supervisorType?: components["schemas"]["ClassificationRef"];
+            /** @description The supervisor email */
+            email?: string | null;
+            person: components["schemas"]["PersonRef"];
+            externalPerson: components["schemas"]["ExternalPersonRef"];
+        };
+        /** @description Create a query for student theses */
+        StudentThesesQuery: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
             /** @description String used to perform search */
             searchString?: string;
             orderBy?: string;
@@ -20442,6 +27596,38 @@ export interface components {
             /** @description A description of property rights for the file. */
             rightsStatement?: string | null;
         };
+        /** @description Create a filter for student theses */
+        StudentThesisFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by student thesis type URIs. Allowed values can be retrieved from GET /student-theses/allowed-types */
+            typeUris?: string[];
+            /** @description Filter by free-text (uncontrolled) keywords associated with the student thesis */
+            freeKeywords?: string[];
+            /** @description Filter by visibility. Allowed values: FREE, CAMPUS, BACKEND */
+            visibilities?: ("FREE" | "CAMPUS" | "BACKEND")[];
+            /** @description Filter by workflow step name(s). Allowed values can be retrieved from GET /student-theses/allowed-workflow-steps */
+            workflowSteps?: string[];
+            /** @description Filter by affiliated internal organization UUIDs */
+            organizationUuids?: string[];
+            /** @description When true, 'organizationUuids' also matches all sub-organizations of the given organizations, i.e. content associated with a given organization or with any organization below it in the organization hierarchy (at every level, including inactive/former organizations). The hierarchy is evaluated against the current organization structure. Each item is returned once, even if it is associated with several of the organizations. Defaults to false, i.e. only the organizations given in 'organizationUuids' match. Has no effect when 'organizationUuids' is empty. Returns a 400 if an organization UUID in 'organizationUuids' does not identify an existing organization. */
+            includeSubOrganizations?: boolean;
+            /** @description Filter by contributor (person) UUIDs */
+            contributorUuids?: string[];
+            orderBy?: string;
+            /** @description Filter by keyword URIs (controlled vocabulary terms). Available keyword group configurations and their classification URIs can be retrieved from GET /student-theses/allowed-keyword-group-configurations */
+            keywordUris?: string[];
+        };
         /** @description List of student theses. Can contain a subset of all items along with the full count */
         StudentThesisListResult: {
             /**
@@ -20587,12 +27773,12 @@ export interface components {
         };
         /** @description Create a query for thesauri */
         ThesaurusQuery: {
-            uuids?: string[];
             /** Format: int32 */
             size?: number;
             /** Format: int32 */
             offset?: number;
             orderings?: string[];
+            uuids?: string[];
             /** @description String used to perform search */
             searchString?: string;
             orderBy?: string;
@@ -20729,6 +27915,36 @@ export interface components {
             /** @description The content system name */
             readonly systemName?: string;
         };
+        /** @description Create a filter for users */
+        UserFilter: {
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            uuids?: string[];
+            created?: components["schemas"]["DateTimeFilter"];
+            modified?: components["schemas"]["DateTimeFilter"];
+            /** @description Filter by the username(s) of the user(s) that created the content */
+            createdBy?: string[];
+            /** @description Filter by the username(s) of the user(s) that last modified the content */
+            modifiedBy?: string[];
+            /** @description Filter by username (case-insensitive exact match) */
+            username?: string | null;
+            /** @description Filter by primary e-mail address (case-insensitive exact match) */
+            email?: string | null;
+            /** @description Filter by whether the user is locked. A locked user cannot log into Pure. */
+            locked?: boolean;
+            /** @description Filter by whether the user is authenticated externally (e.g. LDAP/CAS/SSO) rather than with credentials stored in Pure. */
+            externallyAuthenticated?: boolean;
+            /** @description Filter by whether the user is a Pure system user (system account). */
+            pureSystemUser?: boolean;
+            /** @description Filter by the user's given (first) name (exact match) */
+            givenName?: string | null;
+            /** @description Filter by the user's family (last) name (exact match) */
+            familyName?: string | null;
+            orderBy?: string;
+        };
         /** @description List of users. Can contain a subset of all items along with the full count */
         UserListResult: {
             /**
@@ -20758,7 +27974,7 @@ export interface components {
         }) | null;
         /** @description The complete picture of a users roles */
         UserRoles: {
-            /** @description Used to guard against conflicting updates. The property should never be modified explicitly by a client */
+            /** @description Must be supplied when updating roles to prevent conflicting updates. Always use the version from the latest GET response. */
             version: string;
             /** @description Current/requested global role assignments */
             globalRoleAssignments: components["schemas"]["GlobalRoleAssignment"][];
@@ -20866,103 +28082,101 @@ export interface components {
             /** Format: int32 */
             month: number;
         } | null;
-        /** @description A yearly budget of an account. */
-        YearlyBudget: {
+        APIStringListResult: {
+            items?: string[];
+            /** Format: int32 */
+            count?: number;
+        };
+        APIStringToStringListMapResult: {
+            items?: {
+                [key: string]: string[];
+            };
+            /** Format: int32 */
+            count?: number;
+        };
+        /** @description An account of a budget. */
+        Account: {
             /**
              * Format: int64
              * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
              */
             readonly pureId?: number;
             budget?: components["schemas"]["SystemCurrencyAmount"];
+            classification?: components["schemas"]["ClassificationRef"];
+            costCenter?: components["schemas"]["ClassificationRef"];
+            /** @description Associated account entries of the account. */
+            entries?: components["schemas"]["AccountEntry"][] | null;
+            funderContribution?: components["schemas"]["SystemCurrencyAmount"];
+            /**
+             * Format: double
+             * @description The recovery percentage of the budget.
+             */
+            recoveryPercentage?: number | null;
+            /** @description The specification of the budget. */
+            specification?: string | null;
+            /** @description Yearly budgets of the account. */
+            yearlyBudgets?: components["schemas"]["YearlyBudget"][] | null;
+        };
+        /** @description An account entry of an account. */
+        AccountEntry: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            amount?: components["schemas"]["SystemCurrencyAmount"];
+            yearMonth?: components["schemas"]["YearMonth"];
+            /** @description Is the entry only a commitment? */
+            commitment?: boolean;
+        };
+        /** @description Create a query for activities */
+        ActivitiesQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description An allowed template, such as 'ContributionToJournal' or 'BookAnthology' for research outputs. */
+        AllowedTemplate: {
+            /** @description The name of the template. */
+            readonly name?: string;
+            /** @description The description of the template. */
+            readonly description?: string;
+        };
+        /** @description List of allowed templates. */
+        AllowedTemplateListResult: {
+            /** @description Allowed templates. */
+            items?: components["schemas"]["AllowedTemplate"][];
+        };
+        /** @description A budget for an application. */
+        ApplicationBudget: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description Individual entries of the budget. */
+            budgets?: components["schemas"]["ApplicationFundingBudgetAssociation"][] | null;
+            visibility: components["schemas"]["Visibility"];
+        };
+        /** @description List of application budgets. Can contain a subset of all items along with the full count */
+        ApplicationBudgetResult: {
             /**
              * Format: int32
-             * @description The year of the yearly budget.
+             * @description The full count, ignoring paging
              */
-            year?: number | null;
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description ApplicationBudgets */
+            items?: components["schemas"]["ApplicationBudget"][];
         };
-        /** @description An association between an ethical review and a person, which can either be internal or external */
-        AbstractClassifiedEthicalReviewPersonAssociation: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description A collection of external organization affiliations. */
-            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
-            name?: components["schemas"]["Name"];
-            role: components["schemas"]["ClassificationRef"];
-            typeDiscriminator: string;
-        };
-        /** @description An external association with the ethical review. */
-        ExternalClassifiedEthicalReviewPersonAssociation: Omit<WithRequired<components["schemas"]["AbstractClassifiedEthicalReviewPersonAssociation"], "role">, "typeDiscriminator"> & {
-            externalPerson: components["schemas"]["ExternalPersonRef"];
-        } & {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            typeDiscriminator: "ExternalClassifiedEthicalReviewPersonAssociation";
-        };
-        /** @description An internal association with the ethical review. */
-        InternalClassifiedEthicalReviewPersonAssociation: Omit<WithRequired<components["schemas"]["AbstractClassifiedEthicalReviewPersonAssociation"], "role">, "typeDiscriminator"> & {
-            person: components["schemas"]["PersonRef"];
-            /** @description A collection of organizational unit affiliations. */
-            organizations?: components["schemas"]["OrganizationRef"][] | null;
-        } & {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            typeDiscriminator: "InternalClassifiedEthicalReviewPersonAssociation";
-        };
-        /** @description An association with an application */
-        EthicalReviewApplicationAssociation: {
-            application: components["schemas"]["ApplicationRef"];
-        };
-        /** @description An association with an award */
-        EthicalReviewAwardAssociation: {
-            award: components["schemas"]["AwardRef"];
-        };
-        /** @description An ethical review document. */
-        EthicalReviewDocument: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description The id of the file */
-            readonly fileId?: string;
-            /** @description The documents file name */
-            fileName: string;
-            /** @description The documents mime type */
-            mimeType: string;
-            /**
-             * Format: int64
-             * @description The documents size in bytes
-             */
-            size?: number;
-            /** @description Download url for the binary file */
-            readonly url?: string;
-            /** @description Locations of the binary file in file stores. */
-            readonly fileStoreLocations?: Record<string, string>;
-            uploadedFile?: components["schemas"]["UploadedFile"];
-            remoteFile?: components["schemas"]["RemoteFile"];
-            /** @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files */
-            fileData?: string;
-            /** @description Document title */
-            title?: string | null;
-            type: components["schemas"]["ClassificationRef"];
-            visibility: components["schemas"]["Visibility"];
-            /** @description The user that created the document */
-            readonly creator?: string;
-            /**
-             * Format: date-time
-             * @description Create date for the document
-             */
-            readonly created?: string;
-        };
-        /** @description An ethical review */
-        EthicalReview: {
+        /** @description An application cluster groups related applications from their individual relations. */
+        ApplicationCluster: {
             /**
              * Format: int64
              * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
@@ -20993,47 +28207,274 @@ export interface components {
             readonly prettyUrlIdentifiers?: string[];
             /** @description UUIDs of other content items which have been merged into this content item (or similar) */
             readonly previousUuids?: string[];
-            /** @description Used to guard against conflicting updates. */
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
             version?: string | null;
-            title: components["schemas"]["LocalizedString"];
-            applications?: components["schemas"]["EthicalReviewApplicationAssociation"][];
-            awards?: components["schemas"]["EthicalReviewAwardAssociation"][];
-            /** @description A collection of persons. */
-            persons: components["schemas"]["AbstractClassifiedEthicalReviewPersonAssociation"][];
-            /** @description A collection of documents related to the ethical review. */
-            documents?: components["schemas"]["EthicalReviewDocument"][] | null;
-            /** @description The reply to the ethical review, either approved or declined. */
-            ethicalReviewReply?: "PENDING" | "APPROVED" | "DECLINED" | "EXTENDED" | "WITHDRAWN" | "EXPIRED";
-            managingOrganization: components["schemas"]["OrganizationRef"];
-            /** @description A collection of organization associations. */
-            organizations: components["schemas"]["OrganizationRef"][];
-            /** @description A collection of external organization affiliations. */
-            externalOrganizations?: components["schemas"]["ExternalOrganizationRef"][] | null;
-            visibility: components["schemas"]["Visibility"];
-            /** @description Identifiers related to the ethical review. */
-            identifiers?: components["schemas"]["Identifier"][] | null;
-            /** @description Additional links associated with this activity. */
-            links?: components["schemas"]["Link"][] | null;
-            /** @description A collection of descriptions for the project. */
-            descriptions?: components["schemas"]["ClassifiedLocalizedValue"][] | null;
-            customDefinedFields?: components["schemas"]["CustomDefinedFields"];
-            type: components["schemas"]["ClassificationRef"];
-            /** @description Groups of keywords associated with the ethical review. */
-            keywordGroups?: components["schemas"]["KeywordGroup"][] | null;
-            workflow?: components["schemas"]["Workflow"];
+            /** @description The title of the application cluster. */
+            readonly title?: string;
+            /** @description The applications grouped in the application cluster. Applications are automatically added when related to other applications in this cluster. */
+            readonly containedApplications?: components["schemas"]["ApplicationRef"][];
+            project?: components["schemas"]["ProjectRef"];
+            /**
+             * @description Application cluster status value
+             * @enum {string}
+             */
+            readonly status?: "PENDING" | "AWARDED" | "REJECTED";
+            /**
+             * Format: date
+             * @description The date of the last status change of the application cluster.
+             */
+            readonly dateOfStatusChange?: string;
             /** @description The content system name */
             readonly systemName?: string;
         };
-        /** @description List of ethical reviews. Can contain a subset of all items along with the full count */
-        EthicalReviewListResult: {
+        /** @description List of application clusters. Can contain a subset of all items along with the full count */
+        ApplicationClusterListResult: {
             /**
              * Format: int32
              * @description The full count, ignoring paging
              */
             count?: number;
             pageInformation?: components["schemas"]["PageInformation"];
-            /** @description EthicalReview */
-            items?: components["schemas"]["EthicalReview"][];
+            /** @description Application clusters */
+            items?: components["schemas"]["ApplicationCluster"][];
+        };
+        /** @description A budget for a financial funding of an application. */
+        ApplicationFundingBudgetAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description Associated accounts of the budget. */
+            accounts?: components["schemas"]["Account"][] | null;
+            costCenter?: components["schemas"]["ClassificationRef"];
+            /** @description The cost code of the budget. */
+            costCode?: string | null;
+            organization?: components["schemas"]["OrganizationRef"];
+            visibility: components["schemas"]["Visibility"];
+        };
+        /** @description Create a query for applications */
+        ApplicationsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for author-collaborations */
+        AuthorCollaborationQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A budget for an award. */
+        AwardBudget: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description Individual entries of the budget. */
+            budgets?: components["schemas"]["AwardFundingBudgetAssociation"][] | null;
+            visibility: components["schemas"]["Visibility"];
+        };
+        /** @description List of award budgets. Can contain a subset of all items along with the full count */
+        AwardBudgetResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description AwardBudgets */
+            items?: components["schemas"]["AwardBudget"][];
+        };
+        /** @description An award cluster groups related awards from their individual relations. */
+        AwardCluster: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /**
+             * Format: uuid
+             * @description UUID, this is the primary identity of the entity
+             */
+            readonly uuid?: string;
+            /** @description Username of creator */
+            readonly createdBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of creation
+             */
+            readonly createdDate?: string;
+            /** @description Username of the user that performed a modification */
+            readonly modifiedBy?: string;
+            /**
+             * Format: date-time
+             * @description Date and time of last modification
+             */
+            readonly modifiedDate?: string;
+            /** @description URL of the content on the Pure Portal */
+            readonly portalUrl?: string;
+            /** @description All pretty URLs */
+            readonly prettyUrlIdentifiers?: string[];
+            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
+            readonly previousUuids?: string[];
+            /** @description Used to guard against conflicting updates. For new content this is null, and for existing content the current value. The property should never be modified by a client, except in the rare case where the client wants to perform an update irrespective of if other clients have made updates in the meantime, also known as a "dirty write". A dirty write is performed by not including the property value or setting the property to null */
+            version?: string | null;
+            /** @description The title of the award cluster. */
+            readonly title?: string;
+            /** @description The awards grouped in the award cluster. Awards are automatically added when related to other awards in this cluster. */
+            readonly containedAwards?: components["schemas"]["AwardRef"][];
+            project?: components["schemas"]["ProjectRef"];
+            /** @description The content system name */
+            readonly systemName?: string;
+        };
+        /** @description List of award clusters. Can contain a subset of all items along with the full count */
+        AwardClusterListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Award clusters */
+            items?: components["schemas"]["AwardCluster"][];
+        };
+        /** @description A budget for a financial funding of an award. */
+        AwardFundingBudgetAssociation: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            /** @description Associated accounts of the budget. */
+            accounts?: components["schemas"]["Account"][] | null;
+            costCenter?: components["schemas"]["ClassificationRef"];
+            /** @description The cost code of the budget. */
+            costCode?: string | null;
+            organization?: components["schemas"]["OrganizationRef"];
+            visibility: components["schemas"]["Visibility"];
+        };
+        /** @description Create a query for awards */
+        AwardsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for concept */
+        ConceptQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for courses */
+        CoursesQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for data sets */
+        DataSetsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A discipline within a specific discipline scheme */
+        DisciplinesDiscipline: {
+            /** @description The discipline identifier */
+            readonly disciplineId?: string;
+            /** @description The discipline title */
+            readonly title?: string;
+            /** @description The discipline description */
+            readonly description?: string;
+        };
+        /** @description List of disciplines for a specific discipline scheme */
+        DisciplinesDisciplineListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Disciplines */
+            items?: components["schemas"]["DisciplinesDiscipline"][];
+        };
+        /** @description A discipline scheme */
+        DisciplinesDisciplineScheme: {
+            /** @description The discipline scheme identifier */
+            disciplineScheme: string;
+            /** @description The discipline title */
+            title: string;
+        };
+        /** @description List of discipline schemes */
+        DisciplinesDisciplineSchemeListResult: {
+            /**
+             * Format: int32
+             * @description The amount of discipline schemes
+             */
+            count?: number;
+            /** @description Discipline schemes */
+            items?: components["schemas"]["DisciplinesDisciplineScheme"][];
+        };
+        /** @description Create a query for education */
+        EducationQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for equipment */
+        EquipmentQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
         };
         /** @description Create a query for ethical review */
         EthicalReviewQuery: {
@@ -21047,124 +28488,147 @@ export interface components {
             searchString?: string;
             orderBy?: string;
         };
-        /** @description A milestone. */
-        Milestone: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /**
-             * Format: uuid
-             * @description UUID, this is the primary identity of the entity
-             */
-            readonly uuid?: string;
-            /** @description Username of creator */
-            readonly createdBy?: string;
-            /**
-             * Format: date-time
-             * @description Date and time of creation
-             */
-            readonly createdDate?: string;
-            /** @description Username of the user that performed a modification */
-            readonly modifiedBy?: string;
-            /**
-             * Format: date-time
-             * @description Date and time of last modification
-             */
-            readonly modifiedDate?: string;
-            /** @description URL of the content on the Pure Portal */
-            readonly portalUrl?: string;
-            /** @description All pretty URLs */
-            readonly prettyUrlIdentifiers?: string[];
-            /** @description UUIDs of other content items which have been merged into this content item (or similar) */
-            readonly previousUuids?: string[];
-            /** @description Used to guard against conflicting updates. */
-            version?: string | null;
-            /**
-             * Format: date
-             * @description The deadline date of the milestone.
-             */
-            deadline?: string | null;
-            completionState?: components["schemas"]["ClassificationRef"];
-            /**
-             * Format: date
-             * @description The date when the milestone was completed. This can only be set when 'completionState' property value is 'completed'
-             */
-            completedDate?: string | null;
-            award?: components["schemas"]["AwardRef"];
-            application?: components["schemas"]["ApplicationRef"];
-            project?: components["schemas"]["ProjectRef"];
-            ethicalReview?: components["schemas"]["EthicalReviewRef"];
-            contract?: components["schemas"]["ContractRef"];
-            completedBy?: components["schemas"]["UserRef"];
-            title: components["schemas"]["LocalizedString"];
-            /** @description List of reminders */
-            reminders?: components["schemas"]["MilestoneReminder"][];
-            /** @description The user role for the milestone for administrative milestones */
-            administrativeRole?: string | null;
-            academicRole?: components["schemas"]["ClassificationRef"];
-            description?: components["schemas"]["FormattedLocalizedString"];
-            category?: components["schemas"]["ClassificationRef"];
-            /** @description Selected milestone type. */
-            milestoneType: "ACADEMIC" | "ADMINISTRATIVE";
-            /** @description A collection of documents related to the milestone. */
-            documents?: components["schemas"]["MilestoneDocument"][] | null;
-            /** @description The specific users chosen to be responsible for the content. */
-            responsibleUsers?: components["schemas"]["UserRef"][];
-            /** @description Identifiers related to the milestone. */
-            identifiers?: components["schemas"]["Identifier"][] | null;
-            /** @description The content system name */
-            readonly systemName?: string;
-        };
-        /** @description A milestone document */
-        MilestoneDocument: {
-            /**
-             * Format: int64
-             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
-             */
-            readonly pureId?: number;
-            /** @description The id of the file */
-            readonly fileId?: string;
-            /** @description The documents file name */
-            fileName: string;
-            /** @description The documents mime type */
-            mimeType: string;
-            /**
-             * Format: int64
-             * @description The documents size in bytes
-             */
+        /** @description Create a query for events */
+        EventsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
             size?: number;
-            /** @description Download url for the binary file */
-            readonly url?: string;
-            /** @description Locations of the binary file in file stores. */
-            readonly fileStoreLocations?: Record<string, string>;
-            uploadedFile?: components["schemas"]["UploadedFile"];
-            remoteFile?: components["schemas"]["RemoteFile"];
-            /** @description Base64 encoded file data for new files. This property can be used instead of uploadedFile for small files */
-            fileData?: string;
-            /** @description Document title */
-            title?: string | null;
-            type: components["schemas"]["ClassificationRef"];
-            visibility: components["schemas"]["Visibility"];
-            /** @description The user that created the document */
-            readonly creator?: string;
-            /**
-             * Format: date-time
-             * @description Create date for the document
-             */
-            readonly created?: string;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
         };
-        /** @description List of milestones. Can contain a subset of all items along with the full count */
-        MilestoneListResult: {
+        /** @description List of organizations external to the institution. */
+        ExternalOrganizationList: {
+            /** @description External organizations */
+            items?: components["schemas"]["ExternalOrganization"][];
+        };
+        /** @description List of references to organizations external to the institution. */
+        ExternalOrganizationRefList: {
+            /** @description External organization references */
+            items?: components["schemas"]["ExternalOrganizationRef"][];
+        };
+        /** @description Create a query for external organizations */
+        ExternalOrganizationsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for external persons */
+        ExternalPersonsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for funding opportunities */
+        FundingOpportunitiesQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A person's highlighted content */
+        HighlightedContent: {
+            /** @description References to highlighted courses. */
+            courses?: components["schemas"]["CourseRef"][] | null;
+            /** @description References to highlighted curricula vitae. */
+            curriculaVitae?: components["schemas"]["CurriculumVitaeRef"][] | null;
+            /** @description References to highlighted research outputs. */
+            researchOutputs?: components["schemas"]["ResearchOutputRef"][] | null;
+            /** @description References to highlighted activities. */
+            activities?: components["schemas"]["ActivityRef"][] | null;
+            /** @description References to highlighted applications. */
+            applications?: components["schemas"]["ApplicationRef"][] | null;
+            /** @description References to highlighted awards. */
+            awards?: components["schemas"]["AwardRef"][] | null;
+            /** @description References to highlighted prizes. */
+            prizes?: components["schemas"]["PrizeRef"][] | null;
+            /** @description References to highlighted projects. */
+            projects?: components["schemas"]["ProjectRef"][] | null;
+            /** @description References to highlighted press media. */
+            pressMedia?: components["schemas"]["PressMediaRef"][] | null;
+            /** @description References to highlighted impacts. */
+            impacts?: components["schemas"]["ImpactRef"][] | null;
+            /** @description References to highlighted datasets. */
+            datasets?: components["schemas"]["DataSetRef"][] | null;
+            /** @description References to highlighted student theses. */
+            studentTheses?: components["schemas"]["StudentThesisRef"][] | null;
+            /** @description References to highlighted equipment. */
+            equipment?: components["schemas"]["EquipmentRef"][] | null;
+        };
+        /** @description Create a query for impact */
+        ImpactQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for journals */
+        JournalsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description List of keyword group configurations */
+        KeywordGroupConfigurationList: {
             /**
              * Format: int32
              * @description The full count, ignoring paging
              */
             count?: number;
             pageInformation?: components["schemas"]["PageInformation"];
-            /** @description Milestones */
-            items?: components["schemas"]["Milestone"][];
+            items?: components["schemas"]["KeywordGroupConfiguration"][];
+        };
+        /** @description Information about a set of related metrics, usually from a single provider */
+        MetricCollectionDefinition: {
+            /** @description Information about each metric in the collection */
+            metrics?: components["schemas"]["MetricDefinition"][];
+            /** @description ID of the metric collection */
+            collectionId: string;
+            name: components["schemas"]["LocalizedString"];
+        };
+        /** @description List of metric collection definitions */
+        MetricCollectionDefinitionList: {
+            /** @description Information about each metric collection */
+            items?: components["schemas"]["MetricCollectionDefinition"][];
+        };
+        /** @description Information about how a specific metric is defined; how data of the metric is structured */
+        MetricDefinition: {
+            /** @description Unique identifier of metric definition */
+            metricId: string;
+            /** @description Type of value handled by the metric */
+            valueType: string;
+            name?: components["schemas"]["LocalizedString"];
         };
         /** @description Create a query for milestone */
         MilestoneQuery: {
@@ -21182,21 +28646,170 @@ export interface components {
             relatedContentUuid?: string;
             orderBy?: string;
         };
-        /** @description A milestone reminder. */
-        MilestoneReminder: {
+        /** @description Create a query for organizations */
+        OrganizationsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Association between a person and their supervisee */
+        PersonSuperviseeAssociation: {
             /**
              * Format: int64
              * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
              */
             readonly pureId?: number;
+            period?: components["schemas"]["DateRange"];
             /**
              * Format: int32
-             * @description Number of units in reminder period.
+             * @description Percentage for which the Supervisor is responsible for the total supervision
              */
-            value: number;
-            /** @description The time unit of the reminder. */
-            timeUnit: "MONTH" | "WEEK" | "DAY";
+            supervisionPercentage?: number;
+            supervisorRole?: components["schemas"]["ClassificationRef"];
+            supervisee?: components["schemas"]["PersonRef"];
         };
+        /** @description A list of supervision associations between persons */
+        PersonSuperviseeAssociationListResult: {
+            /**
+             * Format: int32
+             * @description The full count, ignoring paging
+             */
+            count?: number;
+            pageInformation?: components["schemas"]["PageInformation"];
+            /** @description Supervisee Associations */
+            items?: components["schemas"]["PersonSuperviseeAssociation"][];
+        };
+        /** @description Create a query for persons */
+        PersonsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Query for searching press media */
+        PressMediaQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for prizes */
+        PrizesQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for projects */
+        ProjectsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description Create a query for publishers */
+        PublishersQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A specification for a research output type and the allowed combinations of it's interrelated fields: category, peerReview, and internationPeerReview */
+        ResearchOutputPeerReviewConfiguration: {
+            researchOutputType?: components["schemas"]["ClassificationRef"];
+            /** @description The valid combinations of the interrelated fields */
+            readonly allowedCombinations?: components["schemas"]["ResearchOutputPeerReviewConfigurationCombination"][];
+        };
+        /** @description A specification for a publication category and it's interrelated fields: peerReview and internationalPeerReview */
+        ResearchOutputPeerReviewConfigurationCombination: {
+            category?: components["schemas"]["ClassificationRef"];
+            /**
+             * @description Research output peer reviewable
+             * @enum {string}
+             */
+            readonly peerReviewable?: "NOT_PEER_REVIEWABLE" | "PEER_REVIEWABLE" | "INTERNATIONAL_PEER_REVIEWABLE";
+        };
+        /** @description List of research output peer review configurations */
+        ResearchOutputPeerReviewConfigurationListResult: {
+            researchOutputPeerReviewConfigurations?: components["schemas"]["ResearchOutputPeerReviewConfiguration"][];
+        };
+        /** @description Create a query for researchOutputs */
+        ResearchOutputsQuery: {
+            uuids?: string[];
+            /** Format: int32 */
+            size?: number;
+            /** Format: int32 */
+            offset?: number;
+            orderings?: string[];
+            /** @description String used to perform search */
+            searchString?: string;
+            orderBy?: string;
+        };
+        /** @description A yearly budget of an account. */
+        YearlyBudget: {
+            /**
+             * Format: int64
+             * @description Pure database ID of the object, prefer using the UUID if it is present on the entity
+             */
+            readonly pureId?: number;
+            budget?: components["schemas"]["SystemCurrencyAmount"];
+            /**
+             * Format: int32
+             * @description The year of the yearly budget.
+             */
+            year?: number | null;
+        };
+        /** @description List of valid change operations */
+        OperationListResult: {
+            items?: string[];
+        };
+        /** @description List of valid system names */
+        SystemNameListResult: {
+            items?: string[];
+        };
+        /** @description Changes returned by the polling API. Item payloads are intentionally open-ended because the source contract does not define an item schema. */
+        ChangeListResult: {
+            items: {
+                [key: string]: unknown;
+            }[];
+            moreChanges: boolean;
+            resumptionToken: string;
+        };
+        ConferenceSeriesQuery: components["schemas"]["ConferenceSeriesFilter"];
+        ContractQuery: components["schemas"]["ContractFilter"];
+        FingerprintQuery: components["schemas"]["FingerprintFilter"];
+        PersonExpertiseQuery: components["schemas"]["PersonExpertiseFilter"];
     };
     responses: never;
     parameters: never;
@@ -21671,6 +29284,26 @@ export interface operations {
             };
         };
     };
+    activity_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     activity_getAllowedMembershipPersonRoles: {
         parameters: {
             query?: never;
@@ -21900,6 +29533,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    activity_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    activity_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /activities/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Activity"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No activity found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one activity matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -22165,6 +29884,35 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    activity_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the activity */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
                 };
             };
         };
@@ -22735,6 +30483,26 @@ export interface operations {
             };
         };
     };
+    application_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     application_getAllowedNatureTypes: {
         parameters: {
             query?: never;
@@ -22924,6 +30692,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    application_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplicationFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicationListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    application_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /applications/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Application"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No application found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one application matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -23351,7 +31205,10 @@ export interface operations {
     application_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -23636,6 +31493,26 @@ export interface operations {
             };
         };
     };
+    authorCollaboration_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     authorCollaborations_getAllowedWorkflowSteps: {
         parameters: {
             query?: never;
@@ -23652,6 +31529,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkflowListResult"];
+                };
+            };
+        };
+    };
+    authorCollaboration_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthorCollaborationFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthorCollaborationListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    authorCollaboration_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /author-collaborations/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthorCollaboration"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No author collaboration found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one author collaboration matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -24360,6 +32323,26 @@ export interface operations {
             };
         };
     };
+    award_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     award_getAllowedNatureTypes: {
         parameters: {
             query?: never;
@@ -24549,6 +32532,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    award_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AwardFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AwardListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    award_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /awards/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Award"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No award found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one award matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -24976,7 +33045,10 @@ export interface operations {
     award_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -25106,6 +33178,88 @@ export interface operations {
             };
         };
     };
+    award_getFingerprints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the award */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    award_getMilestones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the award */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     award_listNotes: {
         parameters: {
             query?: {
@@ -25176,6 +33330,150 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    changes_getAllowedOperations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperationListResult"];
+                };
+            };
+            /** @description Access to requested resource is not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    changes_getAllowedSystemNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SystemNameListResult"];
+                };
+            };
+            /** @description Access to requested resource is not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    changes_getChanges: {
+        parameters: {
+            query?: {
+                /** @description Optional system name filter */
+                systemName?: string;
+                /** @description Optional uuid filter */
+                uuid?: string;
+                /** @description Optional operation filter */
+                operation?: string;
+                /** @description Optional maximum number of returned items, from 1 to 500. Defaults to 500; fewer items may be returned even when moreChanges is true. */
+                size?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UTC start date or date and time (yyyy-MM-dd or yyyy-MM-dd_HH-mm-ss), or a resumption token returned by an earlier request */
+                tokenOrDate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangeListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Access to requested resource is not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -25281,6 +33579,26 @@ export interface operations {
             };
         };
     };
+    classificationScheme_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     classificationScheme_getAllowedTypeClassifications: {
         parameters: {
             query?: never;
@@ -25297,6 +33615,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    classificationScheme_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassificationSchemeFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationSchemeList"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    classificationScheme_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /classification-schemes/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationScheme"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No classification scheme found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one classification scheme matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -25559,6 +33963,112 @@ export interface operations {
             };
         };
     };
+    concept_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    concept_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConceptFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConceptListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    concept_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /concepts/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Concept"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No concept found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one concept matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     concept_query: {
         parameters: {
             query?: never;
@@ -25628,6 +34138,2564 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned conference series per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /conference-series/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConferenceSeriesListResult"];
+                };
+            };
+        };
+    };
+    conferenceSeries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Conference series"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conference series"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getAllowedKeywordGroupConfigurations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getAllowedKeywordGroupConfigurationClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pure id of the keyword group configuration */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getAllowedMetricCollections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricCollectionDefinitionList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConferenceSeriesFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConferenceSeriesListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /conference-series/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conference series"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No conference series found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one conference series matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    conferenceSeries_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConferenceSeriesQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConferenceSeriesListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired conference series */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conference series"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the conference series to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Conference series"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conference series"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the conference series */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_dependents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the conference series */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    conferenceSeries_listMetricsFromCollection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the conference series to get metrics for */
+                uuid: string;
+                /** @description ID of the metrics collection to get metrics for */
+                "collection-id": string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricCollection"];
+                };
+            };
+            /** @description Conference Series or metrics collection not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_listNotes: {
+        parameters: {
+            query?: {
+                /** @description Number of returned notes per request */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the conferenceSeries to get notes for */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteListResult"];
+                };
+            };
+            /** @description conferenceSeries not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    conferenceSeries_createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the conferenceSeries to add note to */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The note to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Note"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned contracts per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /contracts/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractListResult"];
+                };
+            };
+        };
+    };
+    contract_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Contract"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_getAllowedClassifiedIdentifierTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedCollaboratorTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedDescriptionTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedDocumentLicenses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedDocumentTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedDocumentVersionTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedKeywordGroupConfigurations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedKeywordGroupConfigurationClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pure id of the keyword group configuration */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedLinkTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedNatureTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedPersonsRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedReplies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedRequirements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    contract_getAllowedWorkflowSteps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkflowListResult"];
+                };
+            };
+        };
+    };
+    contract_fileUploads: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Set the mime type for the file */
+                "Content-Type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "*/*": string;
+            };
+        };
+        responses: {
+            /** @description default response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadedFile"];
+                    "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    contract_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContractFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /contracts/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No contract found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one contract matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    contract_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContractQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired contract */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the contract to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Contract"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the contract */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_dependents: {
+        parameters: {
+            query?: {
+                /** @description Default: false. Setting this to true will add links and names to the output but will also have a contract on performance. use with caution. */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the contract */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    contract_getFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the contract */
+                uuid: string;
+                /** @description File id */
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    contract_getMilestones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the contract */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_listNotes: {
+        parameters: {
+            query?: {
+                /** @description Number of returned notes per request */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the student thesis to get notes for */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteListResult"];
+                };
+            };
+            /** @description student thesis not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contract_createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the student thesis to add note to */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The note to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Note"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned courses per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /courses/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseListResult"];
+                };
+            };
+        };
+    };
+    course_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Course"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Course"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_getAllowedClassifiedIdentifierTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCourseFileAccessTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCourseFileLicenseTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCourseFileTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCourseOccurrenceLecturerRoleTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCourseOccurrenceSemesterTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCreditTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedCustomDefinedFieldClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PropertyName for the desired custom-defined field */
+                propertyName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_getAllowedDescriptionTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedFormats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedImageTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedKeywordGroupConfigurations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    course_getAllowedKeywordGroupConfigurationClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pure id of the keyword group configuration */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedLanguages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedLevels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedLinkTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    course_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    course_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    course_getAllowedWorkflowSteps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkflowListResult"];
+                };
+            };
+        };
+    };
+    course_fileUploads: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Set the mime type for the file */
+                "Content-Type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "*/*": string;
+            };
+        };
+        responses: {
+            /** @description default response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadedFile"];
+                    "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    course_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /courses/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Course"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No course found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one course matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoursesQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired course */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Course"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the course to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Course"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Course"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    course_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the course */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    course_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    course_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    course_getFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the course */
+                uuid: string;
+                /** @description File id */
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    course_listNotes: {
+        parameters: {
+            query?: {
+                /** @description Number of returned notes per request */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the course to get notes for */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteListResult"];
+                };
+            };
+            /** @description course not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    course_createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the course to add note to */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The note to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Note"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -26017,6 +37085,26 @@ export interface operations {
             };
         };
     };
+    dataSet_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     dataSet_getAllowedNatureTypes: {
         parameters: {
             query?: never;
@@ -26161,6 +37249,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    dataSet_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataSetFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataSetListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    dataSet_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /data-sets/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataSet"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No data set found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one data set matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -26410,6 +37584,35 @@ export interface operations {
             };
         };
     };
+    dataSet_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the  data set */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
     dataSet_getFile: {
         parameters: {
             query?: never;
@@ -26478,6 +37681,664 @@ export interface operations {
             header?: never;
             path: {
                 /** @description UUID of the data set to add note to */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The note to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Note"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned educations per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /educations/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EducationListResult"];
+                };
+            };
+        };
+    };
+    education_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Education"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Education"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    education_getAllowedEducationTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    education_getAllowedKeywordGroupConfigurations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    education_getAllowedKeywordGroupConfigurationClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pure id of the keyword group configuration */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    education_getAllowedLinkTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    education_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    education_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    education_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    education_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EducationFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EducationListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /educations/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Education"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No education found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one education matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    education_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EducationQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EducationListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired education */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Education"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the education to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Education"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Education"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the education */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    education_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    education_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    education_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the education */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    education_listNotes: {
+        parameters: {
+            query?: {
+                /** @description Number of returned notes per request */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the education to get notes for */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteListResult"];
+                };
+            };
+            /** @description education not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    education_createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the education to add note to */
                 uuid: string;
             };
             cookie?: never;
@@ -26863,6 +38724,26 @@ export interface operations {
             };
         };
     };
+    equipment_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     equipment_getAllowedPersonsRoles: {
         parameters: {
             query?: never;
@@ -26987,6 +38868,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    equipment_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquipmentFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    equipment_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /equipment/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Equipment"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No equipment found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one equipment matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -27227,6 +39194,35 @@ export interface operations {
             };
         };
     };
+    equipment_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the equipment */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
     equipment_getFile: {
         parameters: {
             query?: never;
@@ -27248,6 +39244,47 @@ export interface operations {
                 };
                 content: {
                     "*/*": string;
+                };
+            };
+        };
+    };
+    equipment_getFingerprints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the equipment */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -27295,6 +39332,879 @@ export interface operations {
             header?: never;
             path: {
                 /** @description UUID of the equipment to add note to */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The note to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Note"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned ethicalReviews per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /ethicalReviews/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReviewListResult"];
+                };
+            };
+        };
+    };
+    ethicalReview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EthicalReview"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReview"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedClassifiedIdentifierTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedCustomDefinedFieldClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PropertyName for the desired custom-defined field */
+                propertyName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedDescriptionTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedDocumentTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedKeywordGroupConfigurations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedKeywordGroupConfigurationClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pure id of the keyword group configuration */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedLinkTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedPersonsRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    ethicalReview_getAllowedWorkflowSteps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkflowListResult"];
+                };
+            };
+        };
+    };
+    ethicalReview_fileUploads: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Set the mime type for the file */
+                "Content-Type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "*/*": string;
+            };
+        };
+        responses: {
+            /** @description default response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadedFile"];
+                    "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    ethicalReview_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EthicalReviewFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReviewListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /ethical-reviews/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReview"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No ethical review found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one ethical review matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    ethicalReview_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EthicalReviewQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReviewListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired ethicalReview */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReview"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the ethicalReview to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EthicalReview"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EthicalReview"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the ethicalReview */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the ethical review */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    ethicalReview_getFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the ethicalReview */
+                uuid: string;
+                /** @description File id */
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    ethicalReview_getMilestones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the ethical review */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_listNotes: {
+        parameters: {
+            query?: {
+                /** @description Number of returned notes per request */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the ethicalReview to get notes for */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteListResult"];
+                };
+            };
+            /** @description ethicalReview not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ethicalReview_createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the ethicalReview to add note to */
                 uuid: string;
             };
             cookie?: never;
@@ -27530,6 +40440,26 @@ export interface operations {
             };
         };
     };
+    event_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     event_getAllowedSubdivisions: {
         parameters: {
             query?: never;
@@ -27666,6 +40596,92 @@ export interface operations {
             };
             /** @description Bad request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    event_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    event_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /events/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Event"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No event found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one event matches */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27936,6 +40952,35 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    event_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the event */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
                 };
             };
         };
@@ -28360,6 +41405,26 @@ export interface operations {
             };
         };
     };
+    externalOrganization_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     externalOrganization_getAllowedNatureTypes: {
         parameters: {
             query?: never;
@@ -28529,6 +41594,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    externalOrganization_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExternalOrganizationFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalOrganizationListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    externalOrganization_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /external-organizations/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalOrganization"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No external organization found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one external organization matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -28869,7 +42020,10 @@ export interface operations {
     externalOrganization_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -29257,6 +42411,26 @@ export interface operations {
             };
         };
     };
+    externalPerson_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     externalPerson_getAllowedTypes: {
         parameters: {
             query?: never;
@@ -29406,6 +42580,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    externalPerson_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExternalPersonFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalPersonListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    externalPerson_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Allowed values can be retrieved from GET /external-persons/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalPerson"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No external person found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one external person matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -29678,7 +42938,10 @@ export interface operations {
     externalPerson_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -29878,6 +43141,138 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    fingerprint_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned fingerprints per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+        };
+    };
+    fingerprint_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FingerprintFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    fingerprint_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FingerprintQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    fingerprint_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired fingerprint */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Fingerprint"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -30147,6 +43542,26 @@ export interface operations {
             };
         };
     };
+    fundingOpportunity_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     fundingOpportunity_getAllowedNatureTypes: {
         parameters: {
             query?: never;
@@ -30211,6 +43626,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    fundingOpportunity_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FundingOpportunityFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FundingOpportunityListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    fundingOpportunity_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /funding-opportunities/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FundingOpportunity"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No funding opportunity found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one funding opportunity matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -30483,7 +43984,10 @@ export interface operations {
     fundingOpportunity_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -30979,6 +44483,26 @@ export interface operations {
             };
         };
     };
+    impact_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     impact_getAllowedPersonsCountries: {
         parameters: {
             query?: never;
@@ -31168,6 +44692,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    impact_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImpactFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    impact_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /impacts/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Impact"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No impact found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one impact matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -31411,7 +45021,10 @@ export interface operations {
     impact_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -31799,6 +45412,26 @@ export interface operations {
             };
         };
     };
+    journal_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     journal_getAllowedMetricCollections: {
         parameters: {
             query?: never;
@@ -31935,6 +45568,92 @@ export interface operations {
             };
             /** @description Bad request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    journal_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    journal_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /journals/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Journal"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No journal found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one journal matches */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32212,7 +45931,10 @@ export interface operations {
     journal_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -32421,6 +46143,1224 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned keyword group configurations per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from keywordGroupConfigurations_getOrderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeywordGroupConfiguration"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeywordGroupConfiguration"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_getAllowedRelationTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringToStringListMapResult"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_getAllowedTargetSystemNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringListResult"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /keyword-group-configurations/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeywordGroupConfiguration"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No keyword group configuration found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one keyword group configuration matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired keyword group configuration */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeywordGroupConfiguration"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the keyword group configuration to update. */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeywordGroupConfiguration"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeywordGroupConfiguration"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the keyword group configuration */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    keywordGroupConfiguration_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned milestones per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /milestones/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneListResult"];
+                };
+            };
+        };
+    };
+    milestone_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Milestone"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedCompletionStates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedDocumentTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedMilestoneStates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAcademicRolesRelatedToApplications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAdministrativeRolesRelatedToApplications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringListResult"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAcademicRolesRelatedToAwards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAdministrativeRolesRelatedToAwards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringListResult"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAcademicRolesRelatedToContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAdministrativeRolesRelatedToContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringListResult"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAcademicRolesRelatedToEthicalReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAdministrativeRolesRelatedToEthicalReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringListResult"];
+                };
+            };
+        };
+    };
+    milestone_fileUploads: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Set the mime type for the file */
+                "Content-Type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "*/*": string;
+            };
+        };
+        responses: {
+            /** @description default response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadedFile"];
+                    "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    milestone_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /milestones/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No milestone found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one milestone matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAcademicRolesRelatedToProjects: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    milestone_getAllowedAdministrativeRolesRelatedToProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIStringListResult"];
+                };
+            };
+        };
+    };
+    milestone_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired milestone */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the milestone to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Milestone"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the milestone */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    milestone_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the milestone */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    milestone_getFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the milestone */
+                uuid: string;
+                /** @description File id */
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };
@@ -32750,6 +47690,26 @@ export interface operations {
             };
         };
     };
+    organization_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     organization_getAllowedMainResearchAreas: {
         parameters: {
             query?: never;
@@ -32999,6 +47959,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    organization_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganizationFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    organization_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /organizations/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Organization"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No organization found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one organization matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -33271,7 +48317,10 @@ export interface operations {
     organization_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -33401,6 +48450,47 @@ export interface operations {
             };
         };
     };
+    organization_getFingerprints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the organization */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     organization_listNotes: {
         parameters: {
             query?: {
@@ -33471,6 +48561,348 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    personExpertise_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned person expertises per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /person-expertises/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonExpertiseListResult"];
+                };
+            };
+        };
+    };
+    personExpertise_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonExpertise"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonExpertise"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    personExpertise_getAllowedAreaOfExpertiseClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    personExpertise_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    personExpertise_getAllowedWorkflowSteps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkflowListResult"];
+                };
+            };
+        };
+    };
+    personExpertise_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonExpertiseFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonExpertiseListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    personExpertise_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    personExpertise_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonExpertiseQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonExpertiseListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    personExpertise_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired person expertise */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonExpertise"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    personExpertise_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the person expertise to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonExpertise"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonExpertise"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    personExpertise_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the person expertise */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
                 };
             };
         };
@@ -33896,6 +49328,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    person_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
                 };
             };
         };
@@ -34473,6 +49925,92 @@ export interface operations {
             };
         };
     };
+    person_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    person_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Allowed values can be retrieved from GET /persons/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No person found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one person matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     person_getOrderings: {
         parameters: {
             query?: never;
@@ -34741,7 +50279,10 @@ export interface operations {
     person_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -34867,6 +50408,47 @@ export interface operations {
                 };
                 content: {
                     "*/*": string;
+                };
+            };
+        };
+    };
+    person_getFingerprints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the person */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -35305,6 +50887,26 @@ export interface operations {
             };
         };
     };
+    pressMedia_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     pressmedia_getAllowedMediaCoverageTypes: {
         parameters: {
             query?: never;
@@ -35489,6 +51091,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    pressMedia_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PressMediaFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PressMediaListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    pressMedia_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name, as returned by GET /pressmedia/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PressMedia"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No press/media found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one press/media matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -36182,6 +51870,26 @@ export interface operations {
             };
         };
     };
+    prize_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     prize_getAllowedReceiversOfPrizeRoles: {
         parameters: {
             query?: never;
@@ -36351,6 +52059,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    prize_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrizeFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrizeListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    prize_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /prizes/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Prize"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No prize found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one prize matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -36616,6 +52410,35 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    prize_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the prize */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
                 };
             };
         };
@@ -37106,6 +52929,26 @@ export interface operations {
             };
         };
     };
+    project_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     project_getAllowedNatureTypes: {
         parameters: {
             query?: never;
@@ -37335,6 +53178,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    project_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProjectFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    project_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /projects/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No project found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one project matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -37671,7 +53600,10 @@ export interface operations {
     project_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -38019,6 +53951,26 @@ export interface operations {
             };
         };
     };
+    publisher_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     publisher_getAllowedTypes: {
         parameters: {
             query?: never;
@@ -38135,6 +54087,92 @@ export interface operations {
             };
             /** @description Bad request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    publisher_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublisherFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublisherListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    publisher_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /publishers/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Publisher"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No publisher found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one publisher matches */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -38412,7 +54450,10 @@ export interface operations {
     publisher_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -38614,40 +54655,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResearchOutputListResult"];
-                };
-            };
-        };
-    };
-    researchOutput_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The content to create */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResearchOutput"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResearchOutput"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -39256,6 +55263,26 @@ export interface operations {
             };
         };
     };
+    researchOutput_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     researchoutput_getAllowedMainResearchAreas: {
         parameters: {
             query?: never;
@@ -39809,6 +55836,92 @@ export interface operations {
             };
         };
     };
+    researchOutput_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResearchOutputFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResearchOutputListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    researchOutput_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /research-outputs/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResearchOutput"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No research output found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one research output matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     researchOutput_getOrderings: {
         parameters: {
             query?: never;
@@ -40077,7 +56190,10 @@ export interface operations {
     researchOutput_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -40203,6 +56319,47 @@ export interface operations {
                 };
                 content: {
                     "*/*": string;
+                };
+            };
+        };
+    };
+    researchOutput_getFingerprints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the research output */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FingerprintListResult"];
+                };
+            };
+            /** @description Access to requested resource is forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -40354,6 +56511,1807 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AssignableRole"];
+                };
+            };
+        };
+    };
+    semester_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned semesters per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /semesters/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemesterListResult"];
+                };
+            };
+        };
+    };
+    semester_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Semester"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Semester"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    semester_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    semester_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SemesterFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemesterListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /semesters/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Semester"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No semester found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one semester matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    semester_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SemesterQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemesterListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired semester */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Semester"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the semester to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Semester"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Semester"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the semester */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    semester_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the semester */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    specialization_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned specializations per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /specializations/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecializationListResult"];
+                };
+            };
+        };
+    };
+    specialization_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Specialization"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Specialization"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    specialization_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    specialization_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpecializationFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecializationListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /specializations/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Specialization"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No specialization found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one specialization matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    specialization_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpecializationQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecializationListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired specialization */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Specialization"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the specialization to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Specialization"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Specialization"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the specialization */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    specialization_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the specialization */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    studentProject_list: {
+        parameters: {
+            query?: {
+                /** @description Number of returned student projects per request. */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+                /** @description The order of the list, must be a value from /student-projects/orderings */
+                order?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProjectListResult"];
+                };
+            };
+        };
+    };
+    studentProject_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The content to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentProject"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProject"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedAppendixDocumentLicenses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedAppendixDocumentTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedCampuses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedDocumentLicenses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedDocumentTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedExternalCollaboratorRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedGroups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedImageTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedKeywordGroupConfigurations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedKeywordGroupConfigurationClassifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pure id of the keyword group configuration */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedLanguages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedLinkTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedLocales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalesList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedSupervisorTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassificationRefList"];
+                };
+            };
+        };
+    };
+    studentProject_getAllowedWorkflowSteps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkflowListResult"];
+                };
+            };
+        };
+    };
+    studentProject_fileUploads: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Set the mime type for the file */
+                "Content-Type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "*/*": string;
+            };
+        };
+        responses: {
+            /** @description default response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadedFile"];
+                    "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    studentProject_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentProjectFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProjectListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_getOrderings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderingsList"];
+                };
+            };
+        };
+    };
+    studentProject_query: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The query to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentProjectQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProjectListResult"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the desired student project */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProject"];
+                };
+            };
+            /** @description The requested content have changed UUID */
+            301: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the student project to update */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The content to update */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentProject"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProject"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Version conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the student project */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to lock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as locked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already locked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the content to unlock */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Content marked as unlocked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Content already unlocked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_dependents: {
+        parameters: {
+            query?: {
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
+                verbose?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the student project */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentRefListResult"];
+                };
+            };
+        };
+    };
+    studentProject_getFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the student project */
+                uuid: string;
+                /** @description File id */
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    studentProject_listNotes: {
+        parameters: {
+            query?: {
+                /** @description Number of returned notes per request */
+                size?: number;
+                /** @description The offset for the returned list. 0 or null value is from the start */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description UUID of the student project to get notes for */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteListResult"];
+                };
+            };
+            /** @description studentProject not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    studentProject_createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description UUID of the student project to add note to */
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        /** @description The note to create */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Note"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -40703,6 +58661,26 @@ export interface operations {
             };
         };
     };
+    studentThesis_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
     studentthesis_getAllowedSupervisorRoles: {
         parameters: {
             query?: never;
@@ -40787,6 +58765,92 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UploadedFile"];
                     "application/xml": components["schemas"]["UploadedFile"];
+                };
+            };
+        };
+    };
+    studentThesis_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentThesisFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentThesisListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    studentThesis_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /student-theses/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentThesis"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No student thesis found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one student thesis matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -41059,7 +59123,10 @@ export interface operations {
     studentThesis_dependents: {
         parameters: {
             query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution. */
+                /**
+                 * @deprecated
+                 * @description DEPRECATED - Parameter has no effect.
+                 */
                 verbose?: boolean;
             };
             header?: never;
@@ -41228,6 +59295,78 @@ export interface operations {
             };
         };
     };
+    thesaurus_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    thesaurus_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Must be one of the values returned by GET /thesauri/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Thesaurus"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No thesaurus found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one thesaurus matches */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     thesaurus_getOrderings: {
         parameters: {
             query?: never;
@@ -41373,6 +59512,112 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    user_getAllowedLookupSourceIdNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceIdNamesList"];
+                };
+            };
+        };
+    };
+    user_filter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The filter to perform */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserFilter"];
+            };
+        };
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserListResult"];
+                };
+            };
+            /** @description Bad request. Returned, for example, when the filter body contains an unknown property (title 'Unknown property', with the property name in 'detail'). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    user_lookup: {
+        parameters: {
+            query: {
+                /** @description Id-source name. Allowed values can be retrieved from GET /users/allowed-lookup-source-id-names. */
+                idSource: string;
+                /** @description The identifier value to look up. */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description No user found for the given identifier */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The identifier is not unique; more than one user matches */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -41729,1439 +59974,6 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    award_getMilestones: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the award */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MilestoneListResult"];
-                };
-            };
-        };
-    };
-    ethicalReview_list: {
-        parameters: {
-            query?: {
-                /** @description Number of returned ethical reviews per request. */
-                size?: number;
-                /** @description The offset for the returned list. 0 or null value is from the start */
-                offset?: number;
-                /** @description The order of the list, must be a value from ethicalReview_getOrderings */
-                order?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EthicalReviewListResult"];
-                };
-            };
-        };
-    };
-    ethicalReview_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The content to create */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EthicalReview"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EthicalReview"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedClassifiedIdentifierTypes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedCustomDefinedFieldClassifications: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The custom-defined field property name */
-                propertyName: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedDescriptionTypes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedDocumentTypes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedKeywordGroupConfigurations: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AllowedKeywordGroupConfigurationList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedKeywordGroupConfigurationClassifications: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description ID of the keyword group configuration */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedLinkTypes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedLocales: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LocalesList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedPersonsRoles: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedTypes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    ethicalReview_getAllowedWorkflowSteps: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkflowListResult"];
-                };
-            };
-        };
-    };
-    ethicalReview_fileUploads: {
-        parameters: {
-            query?: never;
-            header?: {
-                /** @description Set the mime type for the file */
-                "Content-Type"?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "*/*": string;
-            };
-        };
-        responses: {
-            /** @description default response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UploadedFile"];
-                    "application/xml": components["schemas"]["UploadedFile"];
-                };
-            };
-        };
-    };
-    ethicalReview_getOrderings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrderingsList"];
-                };
-            };
-        };
-    };
-    ethicalReview_query: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The query to perform */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EthicalReviewQuery"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EthicalReviewListResult"];
-                };
-            };
-            /** @description Bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EthicalReview"];
-                };
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        /** @description The content to update */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EthicalReview"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EthicalReview"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Version conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_lock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the content to lock */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Content marked as locked */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_unlock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the content to unlock */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Content marked as unlocked */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    ethicalReview_dependents: {
-        parameters: {
-            query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution. */
-                verbose?: boolean;
-            };
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContentRefListResult"];
-                };
-            };
-        };
-    };
-    ethicalReview_getFile: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review */
-                uuid: string;
-                /** @description File id */
-                fileId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": string;
-                };
-            };
-        };
-    };
-    ethicalReview_getMilestones: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MilestoneListResult"];
-                };
-            };
-        };
-    };
-    ethicalReview_listNotes: {
-        parameters: {
-            query?: {
-                /** @description Number of returned notes per request */
-                size?: number;
-                /** @description The offset for the returned list. 0 or null value is from the start */
-                offset?: number;
-            };
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review to get notes for */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NoteListResult"];
-                };
-            };
-        };
-    };
-    ethicalReview_createNote: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the ethical review to add note to */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        /** @description The note to create */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Note"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Note"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_list: {
-        parameters: {
-            query?: {
-                /** @description Number of returned milestones per request. */
-                size?: number;
-                /** @description The offset for the returned list. 0 or null value is from the start */
-                offset?: number;
-                /** @description The order of the list, must be a value from milestone_getOrderings */
-                order?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MilestoneListResult"];
-                };
-            };
-        };
-    };
-    milestone_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The content to create */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Milestone"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Milestone"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedCategories: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedCompletionStates: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedDocumentTypes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedLocales: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LocalesList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedMilestoneStates: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAcademicRolesRelatedToApplications: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAdministrativeRolesRelatedToApplications: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["APIStringListResult"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAcademicRolesRelatedToAwards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAdministrativeRolesRelatedToAwards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["APIStringListResult"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAcademicRolesRelatedToContract: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAdministrativeRolesRelatedToContract: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["APIStringListResult"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAcademicRolesRelatedToEthicalReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAdministrativeRolesRelatedToEthicalReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["APIStringListResult"];
-                };
-            };
-        };
-    };
-    milestone_fileUploads: {
-        parameters: {
-            query?: never;
-            header?: {
-                /** @description Set the mime type for the file */
-                "Content-Type"?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "*/*": string;
-            };
-        };
-        responses: {
-            /** @description default response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UploadedFile"];
-                    "application/xml": components["schemas"]["UploadedFile"];
-                };
-            };
-        };
-    };
-    milestone_getOrderings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrderingsList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAcademicRolesRelatedToProjects: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassificationRefList"];
-                };
-            };
-        };
-    };
-    milestone_getAllowedAdministrativeRolesRelatedToProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["APIStringListResult"];
-                };
-            };
-        };
-    };
-    milestone_query: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The query to perform */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MilestoneQuery"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MilestoneListResult"];
-                };
-            };
-            /** @description Bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the milestone */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Milestone"];
-                };
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the milestone */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        /** @description The content to update */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Milestone"];
-            };
-        };
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Milestone"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Version conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the milestone */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_lock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the content to lock */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Content marked as locked */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_unlock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the content to unlock */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Content marked as unlocked */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Resource not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ConflictProblemDetails"];
-                };
-            };
-        };
-    };
-    milestone_dependents: {
-        parameters: {
-            query?: {
-                /** @description Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution. */
-                verbose?: boolean;
-            };
-            header?: never;
-            path: {
-                /** @description UUID of the milestone */
-                uuid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContentRefListResult"];
-                };
-            };
-        };
-    };
-    milestone_getFile: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description UUID of the milestone */
-                uuid: string;
-                /** @description File id */
-                fileId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": string;
                 };
             };
         };

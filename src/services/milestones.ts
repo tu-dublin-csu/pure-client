@@ -3,6 +3,11 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { milestonesServiceConfig, invokeOperation } from './service-config'
 
 export type Milestone = components['schemas']['Milestone']
@@ -40,7 +45,7 @@ export class MilestonesService {
      *
      * Lists all milestones in the Pure instance. If you need to filter the milestones returned, see the POST version which supports additional filtering.
      *
-     * @param params Optional query parameters: size - integer (int32), max 1000, default 10. Number of returned milestones per request.; offset - integer (int32), default 0. The offset for the returned list. 0 or null value is from the start; order - string. The order of the list, must be a value from milestone_getOrderings
+     * @param params Optional query parameters: size - integer (int32), max 1000, default 10. Number of returned milestones per request.; offset - integer (int32), default 0. The offset for the returned list. 0 or null value is from the start; order - string. The order of the list, must be a value from /milestones/orderings
      * @param config Axios request configuration overrides.
      */
     async list(params?: MilestoneListParams, config?: AxiosRequestConfig): Promise<MilestoneListResult> {
@@ -51,9 +56,11 @@ export class MilestonesService {
     }
 
     /**
-     * Query operation for milestones
+     * DEPRECATED - use '/filter' - Query operation for milestones
      *
-     * Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists milestones in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -158,12 +165,12 @@ export class MilestonesService {
     }
 
     /**
-     * List dependents
+     * Lists all dependents to a milestone
      *
      * Lists all dependents to a milestone with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the milestone
-     * @param params Optional query parameters: verbose - boolean, default false. Whether to include verbose metadata.
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
      * @param config Axios request configuration overrides.
      */
     async listDependents(
@@ -179,12 +186,12 @@ export class MilestonesService {
     }
 
     /**
-     * Get file
+     * Get file from the milestone
      *
-     * Get file from the milestone.
+     * Get file from the milestone
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the milestone
-     * @param fileId Path parameter "fileId" (string, pattern .+). ID of the file
+     * @param fileId Path parameter "fileId" (string, pattern .+). File id
      * @param config Axios request configuration overrides.
      */
     async getFile(
@@ -199,11 +206,11 @@ export class MilestonesService {
     }
 
     /**
-     * Upload a file
+     * Upload file for a specific milestone
      *
-     * Upload a file to the milestones service.
+     * Uploads file for the milestone
      *
-     * @param body Required request body. File content
+     * @param body Required request body
      * @param config Axios request configuration overrides.
      */
     async uploadFile(body: string, config?: AxiosRequestConfig): Promise<UploadedFile> {
@@ -216,7 +223,7 @@ export class MilestonesService {
     /**
      * Lists available orderings
      *
-     * Lists all orderings available to the milestone endpoint. These values can be used by the order parameter.
+     * Lists all orderings available to the milestones endpoint. These values can be used by the order parameter when listing milestones.
      *
      * @param config Axios request configuration overrides.
      */
@@ -227,9 +234,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed categories
+     * A list of allowed classifications for the category property
      *
-     * Get a list of allowed categories for milestones.
+     * Get a list of classifications that can be used when submitting a category.
      *
      * @param config Axios request configuration overrides.
      */
@@ -242,7 +249,7 @@ export class MilestonesService {
     /**
      * A list of allowed completion states
      *
-     * Get a list of allowed completion states for milestones.
+     * Get a list of allowed completion state types that can be used for the 'completionState' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -260,7 +267,7 @@ export class MilestonesService {
     /**
      * A list of allowed document types
      *
-     * Get a list of allowed types for documents on milestones.
+     * Get a list of allowed license types that can be used for the 'documents.type' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -284,9 +291,11 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed milestone states
+     * DEPRECATED - A list of milestone states
      *
-     * Get a list of allowed milestone states for milestones.
+     * DEPRECATED - The 'milestoneState' attribute is calculated by Pure and is read-only. This endpoint lists the milestone states returned by Pure, but they cannot be used for writing milestones.
+     *
+     * @deprecated
      *
      * @param config Axios request configuration overrides.
      */
@@ -297,7 +306,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed academic roles for applications
+     * A list of allowed academic roles for milestones which have a related application
+     *
+     * Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -311,7 +322,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed administrative roles for applications
+     * A list of allowed administrative roles for milestones which have a related application
+     *
+     * Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related application
      *
      * @param config Axios request configuration overrides.
      */
@@ -325,7 +338,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed academic roles for awards
+     * A list of allowed academic roles for milestones which have a related award
+     *
+     * Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -336,7 +351,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed administrative roles for awards
+     * A list of allowed administrative roles for milestones which have a related award
+     *
+     * Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related award
      *
      * @param config Axios request configuration overrides.
      */
@@ -350,7 +367,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed academic roles for contracts
+     * A list of allowed academic roles for milestones which have a related contract
+     *
+     * Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -364,7 +383,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed administrative roles for contracts
+     * A list of allowed administrative roles for milestones which have a related contract
+     *
+     * Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related contract
      *
      * @param config Axios request configuration overrides.
      */
@@ -378,7 +399,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed academic roles for ethical reviews
+     * A list of allowed academic roles for milestones which have a related ethical review
+     *
+     * Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -392,7 +415,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed administrative roles for ethical reviews
+     * A list of allowed administrative roles for milestones which have a related ethical review
+     *
+     * Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related ethical review
      *
      * @param config Axios request configuration overrides.
      */
@@ -406,7 +431,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed academic roles for projects
+     * A list of allowed academic roles for milestones which have a related project
+     *
+     * Get a list of allowed academic role types that can be used for the 'academicRole' attribute of milestones
      *
      * @param config Axios request configuration overrides.
      */
@@ -420,7 +447,9 @@ export class MilestonesService {
     }
 
     /**
-     * A list of allowed administrative roles for projects
+     * A list of allowed administrative roles for milestones which have a related project
+     *
+     * Get a list of allowed administrative role types that can be used for the 'administrativeRole' attribute of milestones which have a related project
      *
      * @param config Axios request configuration overrides.
      */
@@ -430,6 +459,55 @@ export class MilestonesService {
             this.basePath,
             this.operations.getAllowedAdministrativeRolesRelatedToProject,
             { config }
+        )
+    }
+    /**
+     * Filter operation for milestones
+     *
+     * Lists milestones in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'milestone_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'milestone_filter'>> {
+        return invokeOperation<OperationResponse<'milestone_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /milestones/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'milestone_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'milestone_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up milestones by identifier
+     *
+     * Returns a single milestone matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /milestones/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /milestones/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'milestone_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'milestone_lookup'>> {
+        return invokeOperation<OperationResponse<'milestone_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
         )
     }
 }

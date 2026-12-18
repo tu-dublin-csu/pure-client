@@ -3,6 +3,11 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { conceptsServiceConfig, invokeOperation } from './service-config'
 
 export type Concept = components['schemas']['Concept']
@@ -46,9 +51,11 @@ export class ConceptsService {
 	}
 
 	/**
-	 * Query operation for concept
+	 * DEPRECATED - use '/filter' - Query operation for concept
 	 *
-	 * Lists concept in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+	 * DEPRECATED - use the POST /filter endpoint instead. Lists concept in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+	 *
+	 * @deprecated
 	 *
 	 * @param body Required request body. The query to perform
 	 * @param config Axios request configuration overrides.
@@ -87,4 +94,53 @@ export class ConceptsService {
 			config
 		})
 	}
+    /**
+     * Filter operation for concepts
+     *
+     * Lists concepts in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'concept_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'concept_filter'>> {
+        return invokeOperation<OperationResponse<'concept_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /concepts/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'concept_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'concept_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up concepts by identifier
+     *
+     * Returns a single concept matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /concepts/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /concepts/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'concept_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'concept_lookup'>> {
+        return invokeOperation<OperationResponse<'concept_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
+    }
 }

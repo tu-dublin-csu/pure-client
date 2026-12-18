@@ -3,6 +3,12 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationPathParams,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, researchOutputsServiceConfig } from './service-config'
 
 export type ResearchOutput = components['schemas']['ResearchOutput']
@@ -92,9 +98,11 @@ export class ResearchOutputsService {
     }
 
     /**
-     * Query operation for research outputs
+     * DEPRECATED - use '/filter' - Query operation for research outputs
      *
-     * Lists research outputs in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists research outputs in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -117,21 +125,6 @@ export class ResearchOutputsService {
     async get(uuid: ResearchOutputPathParams['uuid'], config?: AxiosRequestConfig): Promise<ResearchOutput> {
         return invokeOperation<ResearchOutput>(this.client, this.basePath, this.operations.get, {
             pathParams: { uuid },
-            config
-        })
-    }
-
-    /**
-     * Create research output
-     *
-     * Create research output
-     *
-     * @param payload Required request body. The content to create
-     * @param config Axios request configuration overrides.
-     */
-    async create(payload: ResearchOutput, config?: AxiosRequestConfig): Promise<ResearchOutput> {
-        return invokeOperation<ResearchOutput>(this.client, this.basePath, this.operations.create, {
-            body: payload,
             config
         })
     }
@@ -208,7 +201,7 @@ export class ResearchOutputsService {
      * Lists all dependents to a research output with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the research output
-     * @param params Optional query parameters: verbose - boolean, default false. Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution.
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
      * @param config Axios request configuration overrides.
      */
     async listDependents(
@@ -1103,5 +1096,71 @@ export class ResearchOutputsService {
             body: file,
             config: uploadConfig
         })
+    }
+    /**
+     * Filter operation for research outputs
+     *
+     * Lists research outputs in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'researchOutput_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'researchOutput_filter'>> {
+        return invokeOperation<OperationResponse<'researchOutput_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /research-outputs/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'researchOutput_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'researchOutput_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Get the fingerprints for the research output
+     *
+     * Get the fingerprints for the research output with the specified UUID.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the research output
+     * @param config Axios request configuration overrides.
+     */
+    async getFingerprints(uuid: OperationPathParams<'researchOutput_getFingerprints'>['uuid'], config?: AxiosRequestConfig): Promise<OperationResponse<'researchOutput_getFingerprints'>> {
+        return invokeOperation<OperationResponse<'researchOutput_getFingerprints'>>(
+            this.client,
+            this.basePath,
+            this.operations.getFingerprints,
+            { pathParams: { 'uuid': uuid }, config }
+        )
+    }
+
+    /**
+     * Look up research outputs by identifier
+     *
+     * Returns a single research output matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /research-outputs/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /research-outputs/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'researchOutput_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'researchOutput_lookup'>> {
+        return invokeOperation<OperationResponse<'researchOutput_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

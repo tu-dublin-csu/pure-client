@@ -3,6 +3,12 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationPathParams,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, personsServiceConfig } from './service-config'
 
 export type Person = components['schemas']['Person']
@@ -68,9 +74,11 @@ export class PersonsService {
     }
 
     /**
-     * Query operation for persons
+     * DEPRECATED - use '/filter' - Query operation for persons
      *
-     * Lists persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists persons in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -180,7 +188,7 @@ export class PersonsService {
      * Lists all dependents to the person with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the person
-     * @param params Optional query parameters: verbose - boolean, default false. Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. Use with caution.
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
      * @param config Axios request configuration overrides.
      */
     async listDependents(
@@ -904,9 +912,11 @@ export class PersonsService {
     }
 
     /**
-     * A list of allowed country classifications for private address
+     * DEPRECATED - use 'allowed-address-countries' - A list of allowed country classifications for private address
      *
-     * Get a list of allowed country classifications for private address on persons
+     * DEPRECATED - use 'allowed-address-countries' - Get a list of allowed country classifications for private address on persons
+     *
+     * @deprecated
      *
      * @param config Axios request configuration overrides.
      */
@@ -1170,5 +1180,71 @@ export class PersonsService {
             body: file,
             config: uploadConfig
         })
+    }
+    /**
+     * Filter operation for persons
+     *
+     * Lists persons in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'person_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'person_filter'>> {
+        return invokeOperation<OperationResponse<'person_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /persons/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'person_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'person_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Get the fingerprints for the person
+     *
+     * Get the fingerprints for the person with the specified UUID.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the person
+     * @param config Axios request configuration overrides.
+     */
+    async getFingerprints(uuid: OperationPathParams<'person_getFingerprints'>['uuid'], config?: AxiosRequestConfig): Promise<OperationResponse<'person_getFingerprints'>> {
+        return invokeOperation<OperationResponse<'person_getFingerprints'>>(
+            this.client,
+            this.basePath,
+            this.operations.getFingerprints,
+            { pathParams: { 'uuid': uuid }, config }
+        )
+    }
+
+    /**
+     * Look up persons by identifier
+     *
+     * Returns a single person matching a specific identifier. Provide 'idSource' (id-source name) and 'value' for primary/secondary source id lookup. Only primary and secondary source ids are resolved; other identifier types (e.g. ORCID) are not supported. Allowed 'idSource' values can be retrieved from GET /persons/allowed-lookup-source-id-names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Allowed values can be retrieved from GET /persons/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'person_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'person_lookup'>> {
+        return invokeOperation<OperationResponse<'person_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

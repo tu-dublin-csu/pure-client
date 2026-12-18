@@ -3,6 +3,12 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationPathParams,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { equipmentServiceConfig, invokeOperation } from './service-config'
 
 export type Equipment = components['schemas']['Equipment']
@@ -56,9 +62,11 @@ export class EquipmentService {
 	}
 
 	/**
-	 * Query operation for equipment
+	 * DEPRECATED - use '/filter' - Query operation for equipment
 	 *
-	 * Lists equipment in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+	 * DEPRECATED - use the POST /filter endpoint instead. Lists equipment in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+	 *
+	 * @deprecated
 	 *
 	 * @param body Required request body. The query to perform
 	 * @param config Axios request configuration overrides.
@@ -550,4 +558,92 @@ export class EquipmentService {
 			{ config }
 		)
 	}
+    /**
+     * Filter operation for equipment
+     *
+     * Lists equipment in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'equipment_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'equipment_filter'>> {
+        return invokeOperation<OperationResponse<'equipment_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /equipment/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'equipment_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'equipment_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Get the fingerprints for the equipment
+     *
+     * Get the fingerprints for the equipment with the specified UUID.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the equipment
+     * @param config Axios request configuration overrides.
+     */
+    async getFingerprints(uuid: OperationPathParams<'equipment_getFingerprints'>['uuid'], config?: AxiosRequestConfig): Promise<OperationResponse<'equipment_getFingerprints'>> {
+        return invokeOperation<OperationResponse<'equipment_getFingerprints'>>(
+            this.client,
+            this.basePath,
+            this.operations.getFingerprints,
+            { pathParams: { 'uuid': uuid }, config }
+        )
+    }
+
+    /**
+     * Lists all dependents to a piece of equipment
+     *
+     * Lists all dependents to a piece of equipment with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the equipment
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
+     * @param config Axios request configuration overrides.
+     */
+    async listDependents(
+        uuid: OperationPathParams<'equipment_dependents'>['uuid'],
+        params?: OperationQuery<'equipment_dependents'>,
+        config?: AxiosRequestConfig,
+    ): Promise<OperationResponse<'equipment_dependents'>> {
+        return invokeOperation<OperationResponse<'equipment_dependents'>>(
+            this.client,
+            this.basePath,
+            this.operations.listDependents,
+            { pathParams: { 'uuid': uuid }, query: params, config }
+        )
+    }
+
+    /**
+     * Look up equipment by identifier
+     *
+     * Returns a single equipment matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /equipment/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /equipment/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'equipment_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'equipment_lookup'>> {
+        return invokeOperation<OperationResponse<'equipment_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
+    }
 }

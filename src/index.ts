@@ -471,3 +471,55 @@ export type {
 	UserResetPasswordParams,
 	OrderingsList as UserOrderingsList
 } from './services/users'
+
+export { ClassificationSchemesService } from './services/classification-schemes'
+export type {
+	ClassificationSchemesServiceOptions,
+	ClassificationScheme,
+	ClassificationSchemeList,
+	ClassificationSchemeListParams
+} from './services/classification-schemes'
+
+export { StudentThesesService } from './services/student-theses'
+export type {
+	StudentThesesServiceOptions,
+	StudentThesis,
+	StudentThesisListParams,
+	StudentThesisListResult,
+	StudentThesesQuery,
+	StudentThesisDependentsParams,
+	StudentThesisNotesParams
+} from './services/student-theses'
+
+export { ChangesService } from './services/changes'
+export type { ChangesServiceOptions } from './services/changes'
+
+export { ConferenceSeriesService } from './services/conference-series'
+export type { ConferenceSeriesServiceOptions } from './services/conference-series'
+
+export { ContractsService } from './services/contracts'
+export type { ContractsServiceOptions } from './services/contracts'
+
+export { CoursesService } from './services/courses'
+export type { CoursesServiceOptions } from './services/courses'
+
+export { EducationsService } from './services/educations'
+export type { EducationsServiceOptions } from './services/educations'
+
+export { FingerprintsService } from './services/fingerprints'
+export type { FingerprintsServiceOptions } from './services/fingerprints'
+
+export { KeywordGroupConfigurationsService } from './services/keyword-group-configurations'
+export type { KeywordGroupConfigurationsServiceOptions } from './services/keyword-group-configurations'
+
+export { PersonExpertisesService } from './services/person-expertises'
+export type { PersonExpertisesServiceOptions } from './services/person-expertises'
+
+export { SemestersService } from './services/semesters'
+export type { SemestersServiceOptions } from './services/semesters'
+
+export { SpecializationsService } from './services/specializations'
+export type { SpecializationsServiceOptions } from './services/specializations'
+
+export { StudentProjectsService } from './services/student-projects'
+export type { StudentProjectsServiceOptions } from './services/student-projects'

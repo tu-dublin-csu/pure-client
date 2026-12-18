@@ -3,6 +3,11 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { ethicalReviewsServiceConfig, invokeOperation } from './service-config'
 
 export type EthicalReview = components['schemas']['EthicalReview']
@@ -45,11 +50,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Lists all ethical reviews
+     * Lists all ethicalReviews
      *
-     * Lists all ethical reviews in the Pure instance. If you need to filter the ethical reviews returned, see the POST version which supports additional filtering.
+     * Lists all ethicalReviews in the Pure instance. If you need to filter the ethicalReviews returned, see the POST version which supports additional filtering.
      *
-     * @param params Optional query parameters: size - integer (int32), max 1000, default 10. Number of returned ethical reviews per request.; offset - integer (int32), default 0. The offset for the returned list. 0 or null value is from the start; order - string. The order of the list, must be a value from ethicalReview_getOrderings
+     * @param params Optional query parameters: size - integer (int32), max 1000, default 10. Number of returned ethicalReviews per request.; offset - integer (int32), default 0. The offset for the returned list. 0 or null value is from the start; order - string. The order of the list, must be a value from /ethicalReviews/orderings
      * @param config Axios request configuration overrides.
      */
     async list(params?: EthicalReviewListParams, config?: AxiosRequestConfig): Promise<EthicalReviewListResult> {
@@ -60,9 +65,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Query operation for ethical reviews
+     * DEPRECATED - use '/filter' - Query operation for ethicalReviews
      *
-     * Lists ethical reviews in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists ethicalReviews in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -75,11 +82,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Get ethical review
+     * Get ethicalReview
      *
-     * Get ethical review with specific UUID.
+     * Get ethicalReview with specific UUID.
      *
-     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the desired ethical review
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the desired ethicalReview
      * @param config Axios request configuration overrides.
      */
     async get(uuid: EthicalReviewPathParams['uuid'], config?: AxiosRequestConfig): Promise<EthicalReview> {
@@ -90,9 +97,9 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Create ethical review
+     * Create ethicalReview
      *
-     * Create ethical review
+     * Create ethicalReview
      *
      * @param payload Required request body. The content to create
      * @param config Axios request configuration overrides.
@@ -105,11 +112,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Update ethical review
+     * Update ethicalReview
      *
-     * Update ethical review with specific UUID.
+     * Update ethicalReview with specific UUID.
      *
-     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review to update
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethicalReview to update
      * @param payload Required request body. The content to update
      * @param config Axios request configuration overrides.
      */
@@ -122,11 +129,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Delete ethical review
+     * Delete ethicalReview
      *
-     * Delete ethical review with specific UUID.
+     * Delete ethicalReview with specific UUID.
      *
-     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethicalReview
      * @param config Axios request configuration overrides.
      */
     async remove(uuid: EthicalReviewPathParams['uuid'], config?: AxiosRequestConfig): Promise<void> {
@@ -167,12 +174,12 @@ export class EthicalReviewsService {
     }
 
     /**
-     * List dependents
+     * Lists all dependents to an ethical review
      *
      * Lists all dependents to an ethical review with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review
-     * @param params Optional query parameters: verbose - boolean, default false. Whether to include verbose metadata.
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
      * @param config Axios request configuration overrides.
      */
     async listDependents(
@@ -188,12 +195,12 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Get file
+     * Get file from the ethicalReview
      *
-     * Get file from the ethical review.
+     * Get file from the ethicalReview
      *
-     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review
-     * @param fileId Path parameter "fileId" (string, pattern .+). ID of the file
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethicalReview
+     * @param fileId Path parameter "fileId" (string, pattern .+). File id
      * @param config Axios request configuration overrides.
      */
     async getFile(
@@ -208,11 +215,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Upload a file
+     * Upload file for a specific ethicalReview
      *
-     * Upload a file to the ethical review service.
+     * Uploads file for the ethicalReview
      *
-     * @param body Required request body. File content
+     * @param body Required request body
      * @param config Axios request configuration overrides.
      */
     async uploadFile(body: string, config?: AxiosRequestConfig): Promise<UploadedFile> {
@@ -223,12 +230,12 @@ export class EthicalReviewsService {
     }
 
     /**
-     * List notes
+     * Lists notes
      *
-     * Lists notes associated with an ethical review ordered by date (nulls last).
+     * Lists notes associated with an ethicalReview ordered by date (nulls last)
      *
-     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review
-     * @param params Optional query parameters: size - integer (int32), max 1000, default 10. Number of returned notes per request.; offset - integer (int32), default 0. The offset for the returned list. 0 or null value is from the start
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethicalReview to get notes for
+     * @param params Optional query parameters: size - integer (int32), max 1000, default 10. Number of returned notes per request; offset - integer (int32), default 0. The offset for the returned list. 0 or null value is from the start
      * @param config Axios request configuration overrides.
      */
     async listNotes(
@@ -246,9 +253,9 @@ export class EthicalReviewsService {
     /**
      * Create note
      *
-     * Create note and associate it with an ethical review.
+     * Create note and associate it with the ethicalReview
      *
-     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethicalReview to add note to
      * @param payload Required request body. The note to create
      * @param config Axios request configuration overrides.
      */
@@ -261,9 +268,9 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Get milestones for the ethical review
+     * List milestones on an ethical review
      *
-     * Get milestones for the ethical review with the specified UUID.
+     * List milestones on an ethical review.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the ethical review
      * @param config Axios request configuration overrides.
@@ -278,7 +285,7 @@ export class EthicalReviewsService {
     /**
      * A list of allowed classified identifier types
      *
-     * Get a list of allowed classified identifier types that can be used for the 'identifiers.type' attribute of ethical reviews.
+     * Get a list of allowed classified identifier types that can be used for the 'identifiers.type' attribute of ethical reviews
      *
      * @param config Axios request configuration overrides.
      */
@@ -294,9 +301,11 @@ export class EthicalReviewsService {
     }
 
     /**
-     * Get allowed classifications for the custom-defined field associated with the ethical review
+     * Get allowed classifications for the custom-defined field associated with the project
      *
-     * @param propertyName Path parameter "propertyName" (string). Custom-defined field property name
+     * Get allowed classifications for the custom-defined field associated with the project.
+     *
+     * @param propertyName Path parameter "propertyName" (string). PropertyName for the desired custom-defined field
      * @param config Axios request configuration overrides.
      */
     async getAllowedCustomDefinedFieldClassifications(
@@ -330,7 +339,7 @@ export class EthicalReviewsService {
     /**
      * A list of allowed document types
      *
-     * Get a list of allowed types for documents on ethical reviews
+     * Get a list of allowed license types that can be used for the 'documents.type' attribute of ethicalReviews
      *
      * @param config Axios request configuration overrides.
      */
@@ -363,7 +372,7 @@ export class EthicalReviewsService {
      *
      * Get a list of allowed classifications that can be used when submitting a specified keyword group.
      *
-     * @param id Path parameter "id" (integer (int64)). ID of the keyword group configuration
+     * @param id Path parameter "id" (integer (int64)). Pure id of the keyword group configuration
      * @param config Axios request configuration overrides.
      */
     async getAllowedKeywordGroupConfigurationClassifications(
@@ -410,7 +419,7 @@ export class EthicalReviewsService {
     /**
      * A list of allowed person roles
      *
-     * Get a list of allowed roles for persons on ethical reviews.
+     * Get a list of allowed person roles that can be used for the 'persons.role' attribute of the ethical review.
      *
      * @param config Axios request configuration overrides.
      */
@@ -423,7 +432,7 @@ export class EthicalReviewsService {
     /**
      * A list of allowed ethical review types
      *
-     * Get a list of allowed types that can be used for the 'type' attribute of ethical reviews.
+     * Get a list of allowed types that can be used for the 'type' attribute of ethical review
      *
      * @param config Axios request configuration overrides.
      */
@@ -436,7 +445,7 @@ export class EthicalReviewsService {
     /**
      * A list of allowed workflow steps
      *
-     * Get a list of allowed workflow steps that can be used for the 'workflow' attribute of ethical reviews.
+     * Get a list of allowed workflow steps that can be used for the 'workflow' attribute of ethicalReviews
      *
      * @param config Axios request configuration overrides.
      */
@@ -449,7 +458,7 @@ export class EthicalReviewsService {
     /**
      * Lists available orderings
      *
-     * Lists all orderings available to the ethical reviews endpoint. These values can be used by the order parameter.
+     * Lists all orderings available to the ethicalReviews endpoint. These values can be used by the order parameter when listing ethicalReviews.
      *
      * @param config Axios request configuration overrides.
      */
@@ -457,5 +466,54 @@ export class EthicalReviewsService {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, {
             config
         })
+    }
+    /**
+     * Filter operation for ethical reviews
+     *
+     * Lists ethical reviews in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'ethicalReview_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'ethicalReview_filter'>> {
+        return invokeOperation<OperationResponse<'ethicalReview_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /ethical-reviews/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'ethicalReview_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'ethicalReview_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up ethical reviews by identifier
+     *
+     * Returns a single ethical review matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /ethical-reviews/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /ethical-reviews/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'ethicalReview_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'ethicalReview_lookup'>> {
+        return invokeOperation<OperationResponse<'ethicalReview_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

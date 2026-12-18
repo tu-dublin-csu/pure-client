@@ -36,6 +36,10 @@ jobs:
             run: npm test
           - name: Lint Code
             run: npm run lint
+          - name: Check generated OpenAPI types
+            run: npm run types:check
+          - name: Audit service coverage
+            run: npm run audit:service-coverage
 
   build:
       needs: test
@@ -73,7 +77,7 @@ jobs:
             run: npm install -g npm@latest
           - run: npm install
           - name: Publish
-            run: npm publish --tag next --provenance --access public
+            run: npm publish --tag latest --provenance --access public
 
   dry-run-publish:
       needs: build

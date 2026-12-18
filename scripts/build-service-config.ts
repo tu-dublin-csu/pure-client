@@ -19,6 +19,7 @@ type ServiceDefinition = {
 type OperationMeta = {
     method: HttpMethod
     path: string
+    deprecated?: boolean
     summary?: string
     description?: string
     parameters: ParameterMeta[]
@@ -28,6 +29,7 @@ type OperationMeta = {
 type ServiceOperation = {
     method: HttpMethod
     operationId: string
+    deprecated?: boolean
     path?: string
     summary?: string
     description?: string
@@ -75,8 +77,17 @@ const serviceDefinitions: ServiceDefinition[] = [
     { name: 'applications', basePath: '/applications', prefixes: ['application'] },
     { name: 'awards', basePath: '/awards', prefixes: ['award'] },
     { name: 'classificationSchemes', basePath: '/classification-schemes', prefixes: ['classificationScheme'] },
+    { name: 'changes', basePath: '/changes', prefixes: ['changes'] },
     { name: 'concepts', basePath: '/concepts', prefixes: ['concept'] },
+    {
+        name: 'conferenceSeries',
+        basePath: '/conference-series',
+        prefixes: ['conferenceSeries']
+    },
+    { name: 'contracts', basePath: '/contracts', prefixes: ['contract'] },
+    { name: 'courses', basePath: '/courses', prefixes: ['course'] },
     { name: 'dataSets', basePath: '/data-sets', prefixes: ['dataSet'] },
+    { name: 'educations', basePath: '/educations', prefixes: ['education'] },
     { name: 'equipment', basePath: '/equipment', prefixes: ['equipment'] },
     { name: 'ethicalReviews', basePath: '/ethical-reviews', prefixes: ['ethicalReview'] },
     { name: 'events', basePath: '/events', prefixes: ['event', 'events'] },
@@ -96,10 +107,17 @@ const serviceDefinitions: ServiceDefinition[] = [
         basePath: '/funding-opportunities',
         prefixes: ['fundingOpportunity']
     },
+    { name: 'fingerprints', basePath: '/fingerprints', prefixes: ['fingerprint'] },
     { name: 'impacts', basePath: '/impacts', prefixes: ['impact'] },
     { name: 'journals', basePath: '/journals', prefixes: ['journal'] },
+    {
+        name: 'keywordGroupConfigurations',
+        basePath: '/keyword-group-configurations',
+        prefixes: ['keywordGroupConfiguration']
+    },
     { name: 'milestones', basePath: '/milestones', prefixes: ['milestone'] },
     { name: 'organizations', basePath: '/organizations', prefixes: ['organization'] },
+    { name: 'personExpertises', basePath: '/person-expertises', prefixes: ['personExpertise'] },
     { name: 'persons', basePath: '/persons', prefixes: ['person'] },
     { name: 'pressMedia', basePath: '/pressmedia', prefixes: ['pressmedia', 'pressMedia'] },
     { name: 'prizes', basePath: '/prizes', prefixes: ['prize'] },
@@ -107,6 +125,9 @@ const serviceDefinitions: ServiceDefinition[] = [
     { name: 'publishers', basePath: '/publishers', prefixes: ['publisher', 'publishers'] },
     { name: 'researchOutputs', basePath: '/research-outputs', prefixes: ['researchoutput', 'researchOutput'] },
     { name: 'roles', basePath: '/roles', prefixes: ['role'] },
+    { name: 'semesters', basePath: '/semesters', prefixes: ['semester'] },
+    { name: 'specializations', basePath: '/specializations', prefixes: ['specialization'] },
+    { name: 'studentProjects', basePath: '/student-projects', prefixes: ['studentProject'] },
     { name: 'studentTheses', basePath: '/student-theses', prefixes: ['studentthesis', 'studentThesis'] },
     { name: 'thesauri', basePath: '/thesauri', prefixes: ['thesaurus'] },
     { name: 'users', basePath: '/users', prefixes: ['user'] }
@@ -140,29 +161,7 @@ const SUFFIX_ALIASES: Record<string, string | Record<string, string>> = {
     update_roles_for_user: 'updateRoles'
 }
 
-const PATH_OVERRIDES: Record<string, string> = {
-    person_supervisee: '/{uuid}/supervisees',
-    person_getAllowedPersonOrganizationAssociationsEmailTypes: '/allowed-person-organization-associations/email-types',
-    person_getAllowedPersonOrganizationAssociationsEmploymentTypes:
-        '/allowed-person-organization-associations/employment-types',
-    person_getAllowedPersonOrganizationAssociationsJobTitles: '/allowed-person-organization-associations/job-titles',
-    person_getAllowedPersonOrganizationAssociationsPhoneNumberTypes:
-        '/allowed-person-organization-associations/phone-number-types',
-    person_getAllowedPersonOrganizationAssociationsSupervisorRoles:
-        '/allowed-person-organization-associations/supervisor-roles',
-    person_getAllowedPersonOrganizationAssociationsWebAddressTypes:
-        '/allowed-person-organization-associations/web-address-types',
-    person_getAllowedStaffOrganizationAssociationsContractTypes:
-        '/allowed-staff-organization-associations/contract-types',
-    person_getAllowedStaffOrganizationAssociationsStaffTypes:
-        '/allowed-staff-organization-associations/staff-types',
-    person_getAllowedStudentOrganizationAssociationsAttendanceStatus:
-        '/allowed-student-organization-associations/attendance-status',
-    person_getAllowedVisitingScholarAssociationsEmploymentTypes:
-        '/allowed-visiting-scholar-associations/employment-types'
-}
-
-const openApiPath = path.resolve('openapi/pure.yaml')
+const openApiPath = path.resolve('openapi/openapi.yaml')
 const serviceConfigPath = path.resolve('src/services/service-config.ts')
 
 const openApiContent = fs.readFileSync(openApiPath, 'utf8')
@@ -196,6 +195,7 @@ type OpenApiParameter = {
 
 type OpenApiOperation = {
     operationId?: string
+    deprecated?: boolean
     summary?: string
     description?: string
     parameters?: OpenApiParameter[]
@@ -262,6 +262,7 @@ for (const [route, item] of Object.entries(openApi.paths)) {
         operationsById.set(operationId, {
             method: method as HttpMethod,
             path: route,
+            deprecated: operation.deprecated,
             summary: normalizeDocValue(operation.summary),
             description: normalizeDocValue(operation.description),
             parameters: parameterMetas,
@@ -324,8 +325,7 @@ for (const [operationId, meta] of operationsById.entries()) {
     }
 
     const operationName = extractOperationName(lookup.serviceName, operationId, lookup.matchedPrefix)
-    const overridePath = PATH_OVERRIDES[operationId]
-    const relativePath = overridePath ?? createRelativePath(service.basePath, meta.path)
+    const relativePath = createRelativePath(service.basePath, meta.path)
 
     if (service.operations.has(operationName)) {
         throw new Error(
@@ -336,6 +336,7 @@ for (const [operationId, meta] of operationsById.entries()) {
     service.operations.set(operationName, {
         method: meta.method,
         operationId,
+        deprecated: meta.deprecated,
         path: relativePath,
         summary: meta.summary,
         description: meta.description,
@@ -564,12 +565,7 @@ function generateFileContent(serviceNames: string[]): string {
     lines.push('    readonly config?: AxiosRequestConfig')
     lines.push('}')
     lines.push('')
-    lines.push('type PureClientLike = Pick<PureClient, ')
-    lines.push("    'get'")
-    lines.push("    | 'post'")
-    lines.push("    | 'put'")
-    lines.push("    | 'delete'")
-    lines.push('>')
+    lines.push("type PureClientLike = Pick<PureClient, 'get' | 'post'> & Partial<Pick<PureClient, 'put' | 'delete'>>")
     lines.push('')
     lines.push('export function resolveOperationPath(basePath: string, relativePath: string | undefined, params: PathParams = {}): string {')
     lines.push('    const template = relativePath ?? ""')
@@ -607,8 +603,14 @@ function generateFileContent(serviceNames: string[]): string {
     lines.push("        case 'post':")
     lines.push('            return client.post(path, body, query, config) as Promise<TResponse>')
     lines.push("        case 'put':")
+    lines.push('            if (!client.put) {')
+    lines.push("                throw new Error('The HTTP client does not implement PUT')")
+    lines.push('            }')
     lines.push('            return client.put(path, body, query, config) as Promise<TResponse>')
     lines.push("        case 'delete':")
+    lines.push('            if (!client.delete) {')
+    lines.push("                throw new Error('The HTTP client does not implement DELETE')")
+    lines.push('            }')
     lines.push('            return client.delete(path, query, config) as Promise<TResponse>')
     lines.push('        default:')
     lines.push('            throw new Error(`Unsupported HTTP method ${metadata.method}`)')
@@ -737,6 +739,13 @@ function buildDocComment(details: ServiceOperation, methodParameters: MethodPara
             lines.push(' *')
         }
         lines.push(...formatDocSection(sanitizedDescription))
+    }
+
+    if (details.deprecated) {
+        if (sanitizedSummary || sanitizedDescription) {
+            lines.push(' *')
+        }
+        lines.push(' * @deprecated')
     }
 
     if (paramLines.length > 0) {

@@ -3,6 +3,12 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationPathParams,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, organizationsServiceConfig } from './service-config'
 
 export type Organization = components['schemas']['Organization']
@@ -57,9 +63,11 @@ export class OrganizationsService {
     }
 
     /**
-     * Query operation for organizations
+     * DEPRECATED - use '/filter' - Query operation for organizations
      *
-     * Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     * DEPRECATED - use the POST /filter endpoint instead. Lists organizations in the Pure instance that matches the provided query, similar to the GET version, instead of using parameters to alter the response, an JSON document is posted with the request. The JSON document contains fields for all the parameters available for the GET version, but also additional filtering options.
+     *
+     * @deprecated
      *
      * @param body Required request body. The query to perform
      * @param config Axios request configuration overrides.
@@ -169,7 +177,7 @@ export class OrganizationsService {
      * Lists all dependents to the organization with the specified UUID. If the user does not have access to view all the dependent content, an authorization error will be thrown.
      *
      * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the organization
-     * @param params Optional query parameters: verbose - boolean, default false. Default: false. Setting this to true will add links and names to the output but will also have an impact on performance. use with caution.
+     * @param params Optional query parameters: verbose - boolean. DEPRECATED - Parameter has no effect.
      * @param config Axios request configuration overrides.
      */
     async listDependents(
@@ -440,9 +448,11 @@ export class OrganizationsService {
     }
 
     /**
-     * A list of allowed classified identifier types
+     * DEPRECATED - use 'allowed-photo-types' - A list of allowed classified identifier types
      *
-     * Get a list of allowed classified photo types that can be used for the 'photos.type' attribute of organizations
+     * DEPRECATED - use 'allowed-photo-types' - Get a list of allowed classified photo types that can be used for the 'photos.type' attribute of organizations
+     *
+     * @deprecated
      *
      * @param config Axios request configuration overrides.
      */
@@ -695,6 +705,72 @@ export class OrganizationsService {
             this.basePath,
             this.operations.getAllowedWebAddressTypes,
             { config }
+        )
+    }
+    /**
+     * Filter operation for organizations
+     *
+     * Lists organizations in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'organization_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'organization_filter'>> {
+        return invokeOperation<OperationResponse<'organization_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /organizations/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'organization_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'organization_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Get the fingerprints for the organization
+     *
+     * Get the fingerprints for the organization with the specified UUID.
+     *
+     * @param uuid Path parameter "uuid" (string (uuid), pattern .+). UUID of the organization
+     * @param config Axios request configuration overrides.
+     */
+    async getFingerprints(uuid: OperationPathParams<'organization_getFingerprints'>['uuid'], config?: AxiosRequestConfig): Promise<OperationResponse<'organization_getFingerprints'>> {
+        return invokeOperation<OperationResponse<'organization_getFingerprints'>>(
+            this.client,
+            this.basePath,
+            this.operations.getFingerprints,
+            { pathParams: { 'uuid': uuid }, config }
+        )
+    }
+
+    /**
+     * Look up organizations by identifier
+     *
+     * Returns a single organization matching a specific identifier. Provide 'idSource' (the id-source name) and 'value' for primary/secondary source id lookup. Use GET /organizations/allowed-lookup-source-id-names to retrieve the valid id-source names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Must be one of the values returned by GET /organizations/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'organization_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'organization_lookup'>> {
+        return invokeOperation<OperationResponse<'organization_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
         )
     }
 }

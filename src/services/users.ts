@@ -3,6 +3,11 @@ import type { AxiosRequestConfig } from 'axios'
 import type { components, operations } from '../generated/pure'
 import type { PureClient } from '../pure-client'
 
+import type {
+    OperationBody,
+    OperationQuery,
+    OperationResponse,
+} from './operation-types'
 import { invokeOperation, usersServiceConfig } from './service-config'
 
 export type User = components['schemas']['User']
@@ -204,5 +209,54 @@ export class UsersService {
      */
     async getOrderings(config?: AxiosRequestConfig): Promise<OrderingsList> {
         return invokeOperation<OrderingsList>(this.client, this.basePath, this.operations.getOrderings, { config })
+    }
+    /**
+     * Filter operation for users
+     *
+     * Lists users in the Pure instance that match the provided filter. Unlike the GET version, a JSON document is posted with the request containing additional filtering options not available as query parameters. The request body is validated against the filter schema. A body that contains an unknown property, at the top level or inside a nested filter value, is rejected with HTTP 400 and an application/problem+json response that names the first unknown property found.
+     *
+     * @param body Required request body. The filter to perform
+     * @param config Axios request configuration overrides.
+     */
+    async filter(body: OperationBody<'user_filter'>, config?: AxiosRequestConfig): Promise<OperationResponse<'user_filter'>> {
+        return invokeOperation<OperationResponse<'user_filter'>>(
+            this.client,
+            this.basePath,
+            this.operations.filter,
+            { body, config }
+        )
+    }
+
+    /**
+     * A list of allowed source-system names for source identifier lookup
+     *
+     * Get a list of allowed source-system names (id-sources) that can be used as 'idSource' when calling GET /users/lookup.
+     *
+     * @param config Axios request configuration overrides.
+     */
+    async getAllowedLookupSourceIdNames(config?: AxiosRequestConfig): Promise<OperationResponse<'user_getAllowedLookupSourceIdNames'>> {
+        return invokeOperation<OperationResponse<'user_getAllowedLookupSourceIdNames'>>(
+            this.client,
+            this.basePath,
+            this.operations.getAllowedLookupSourceIdNames,
+            { config }
+        )
+    }
+
+    /**
+     * Look up users by identifier
+     *
+     * Returns a single user matching a specific identifier. Provide 'idSource' (id-source name) and 'value' for primary/secondary source id lookup. Only primary and secondary source ids are resolved; other identifier types are not supported. Allowed 'idSource' values can be retrieved from GET /users/allowed-lookup-source-id-names.
+     *
+     * @param params Required query parameters: idSource - string. Id-source name. Allowed values can be retrieved from GET /users/allowed-lookup-source-id-names.; value - string. The identifier value to look up.
+     * @param config Axios request configuration overrides.
+     */
+    async lookup(params: OperationQuery<'user_lookup'>, config?: AxiosRequestConfig): Promise<OperationResponse<'user_lookup'>> {
+        return invokeOperation<OperationResponse<'user_lookup'>>(
+            this.client,
+            this.basePath,
+            this.operations.lookup,
+            { query: params, config }
+        )
     }
 }

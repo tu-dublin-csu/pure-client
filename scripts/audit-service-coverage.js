@@ -88,17 +88,17 @@ function extractOperations(serviceBlock) {
     }
 
     const operationsBlock = serviceBlock.slice(braceStart + 1, endIndex)
-    const operationRegex = /(\w+):\s*{[^}]*?method:\s*'([^']+)'/g
+    const operationRegex = /(\w+):\s*{/g
     let match
 
     while ((match = operationRegex.exec(operationsBlock)) !== null) {
-        operations.push({ key: match[1], method: match[2] })
+        operations.push({ key: match[1] })
     }
 
     return operations
 }
 
-const openApiContent = readFile('openapi/pure.yaml')
+const openApiContent = readFile('openapi/openapi.yaml')
 const serviceConfigContent = readFile('src/services/service-config.ts')
 
 const openApiOperationIds = extractOpenApiOperationIds(openApiContent)
@@ -160,7 +160,6 @@ for (const service of serviceConfigs) {
 
     const serviceContent = fs.readFileSync(serviceFilePath, 'utf8')
     const missingOperations = service.operations
-        .filter(({ method }) => method.toLowerCase() === 'get')
         .filter(({ key }) => !serviceContent.includes(`this.operations.${key}`))
         .map(({ key }) => key)
 
@@ -169,7 +168,7 @@ for (const service of serviceConfigs) {
     }
 }
 
-console.log('\nMissing GET operations in service implementations:')
+console.log('\nMissing operations in service implementations:')
 if (missingServiceOperations.length === 0) {
     console.log('None')
 } else {
@@ -180,4 +179,8 @@ if (missingServiceOperations.length === 0) {
             console.log(`${service}: ${operations.join(', ')}`)
         }
     }
+}
+
+if (missingOperationIds.length || unusedOperationIds.length || missingServiceOperations.length) {
+    process.exitCode = 1
 }

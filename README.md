@@ -56,19 +56,27 @@ The following service wrappers are generated from the OpenAPI document and expor
 - `ApplicationsService`
 - `AuthorCollaborationsService`
 - `AwardsService`
+- `ChangesService`
 - `ClassificationSchemesService`
 - `ConceptsService`
+- `ConferenceSeriesService`
+- `ContractsService`
+- `CoursesService`
 - `DataSetsService`
+- `EducationsService`
 - `EquipmentService`
 - `EventsService`
 - `EthicalReviewsService`
 - `ExternalOrganizationsService`
 - `ExternalPersonsService`
 - `FundingOpportunitiesService`
+- `FingerprintsService`
 - `ImpactsService`
 - `JournalsService`
+- `KeywordGroupConfigurationsService`
 - `MilestonesService`
 - `OrganizationsService`
+- `PersonExpertisesService`
 - `PersonsService`
 - `PressMediaService`
 - `PrizesService`
@@ -76,6 +84,9 @@ The following service wrappers are generated from the OpenAPI document and expor
 - `PublishersService`
 - `ResearchOutputsService`
 - `RolesService`
+- `SemestersService`
+- `SpecializationsService`
+- `StudentProjectsService`
 - `StudentThesesService`
 - `ThesauriService`
 - `UsersService`
@@ -116,12 +127,12 @@ Recommendation is to carry out development in the supplied `.devcontainer` confi
 - copy `.devcontainer/devcontainer.env.EXAMPLE` to `.devcontainer/devcontainer.env` (or add a `.env`) and populate `PURE_URL` and `PURE_API_KEY` before hitting real instances
 - build and start the [devContainer](https://containers.dev/)
 - open a terminal in the devContainer and test with `npm run test`
-- regenerate OpenAPI types with `npm run types:generate` whenever `openapi/pure.yaml` changes; CI-safe check available via `npm run types:check`
+- regenerate OpenAPI types with `npm run types:generate` whenever `openapi/openapi.yaml` changes; CI-safe check available via `npm run types:check`
 - service layer modules live under `src/services` and are exported via the root `index.ts`
 
 ### Update pipeline
 
-- drop the latest Pure OpenAPI document into `openapi/pure.yaml`
+- drop the latest Pure OpenAPI document into `openapi/openapi.yaml`
 - run `npm run types:generate` (orchestrates type generation, post-processing, metadata refresh, and service regeneration with OpenAPI-derived JSDoc)
 - this command runs `scripts/generate-client.mjs`, which executes the full sequence: generate types via `openapi-typescript`, patch helpers, rebuild operation metadata, and rebuilds `src/services/service-config.ts`
 - if you tweak generator logic only, re-run `npx tsx scripts/build-service-config.ts` to sync the service metadata/docs without touching the spec
