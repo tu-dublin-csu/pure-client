@@ -102,13 +102,22 @@ jobs:
             run: npm install -g npm@latest
           - run: npm install
           - name: Validate prerelease version
+            env:
+              NEXT_VERSION: ${{ inputs.next_version }}
             run: |
-              case "${{ inputs.next_version }}" in
-                *-*) ;;
-                *) echo "next_version must contain a prerelease identifier" >&2; exit 1 ;;
-              esac
+              node - <<'NODE'
+              const version = process.env.NEXT_VERSION
+              const prereleasePattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-((?:0|[1-9]\d*|[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|[A-Za-z-][0-9A-Za-z-]*))*)(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
+
+              if (!prereleasePattern.test(version ?? '')) {
+                  console.error('next_version must be a valid SemVer prerelease, for example 0.0.11-rc.0')
+                  process.exit(1)
+              }
+              NODE
           - name: Set prerelease version
-            run: npm version "${{ inputs.next_version }}" --no-git-tag-version
+            env:
+              NEXT_VERSION: ${{ inputs.next_version }}
+            run: npm version "$NEXT_VERSION" --no-git-tag-version
           - name: Publish
             run: npm publish --tag next --provenance --access public
 
